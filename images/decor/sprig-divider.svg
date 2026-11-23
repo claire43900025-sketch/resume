@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" role="img" aria-hidden="true">
+  <defs>
+    <path id="leaf" d="M0 0 C18 -22 58 -22 76 0 C58 22 18 22 0 0 Z" fill="none" stroke="#b09672" stroke-width="1.2"/>
+  </defs>
+  <path d="M0 30 H300" stroke="#c5ad8b" stroke-width="1" fill="none"/>
+  <rect x="142" y="22" width="16" height="16" fill="#f8f6f2" stroke="#c5ad8b" stroke-width="1" transform="rotate(45 150 30)"/>
+  <rect x="146" y="26" width="8" height="8" fill="#c5ad8b" transform="rotate(45 150 30)"/>
+  <use href="#leaf" transform="translate(118 30) rotate(180) scale(0.5)"/>
+  <use href="#leaf" transform="translate(182 30) scale(0.5)"/>
+</svg>

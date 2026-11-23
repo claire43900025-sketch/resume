@@ -1,133 +1,67 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
+<html lang="zh-Hant-TW" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>張雅婷 Claire Chang | 個人履歷 & 品牌公關接待專員</title>
-  <meta name="description" content="張雅婷 Claire Chang - 專業品牌公關接待專員 / VIP客戶關係管理 / 品酒文化與美學">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>張雅婷 YA TING CHANG｜醫學美容諮詢師應徵履歷 & 醫美產業分析專案</title>
+  <meta name="description" content="張雅婷應徵醫學美容諮詢師職位的線上履歷。具備美容科背景、化妝師助理與服務銷售經驗，結合企管分析思維完成醫美產業分析專案，期待以傾聽、清楚溝通與細心服務，協助顧客安心做出選擇。" />
+  <meta name="theme-color" content="#F8F6F2" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" />
 
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- FontAwesome 6.4.0 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            earth: {
-              50: '#FAF8F5',
-              100: '#F3EFEA',
-              200: '#E6DDD4',
-              300: '#D5C4B4',
-              400: '#BD9B82',
-              500: '#A37759',
-              600: '#8A5D40',
-              700: '#714831',
-              800: '#533524',
-              900: '#382318',
-            },
-            sage: {
-              50: '#F4F6F4',
-              100: '#E3E8E3',
-              200: '#C7D2C7',
-              500: '#6B8268',
-              700: '#465744',
-            },
-            clay: '#A3623B',
-            sand: '#F7F4EE',
-            charcoal: '#282421',
-            warmgray: '#6B645C'
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Chart.js 4.4.1 for Medical Aesthetics Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+  <!-- External Site Stylesheet (Copied from Netlify site) -->
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Custom Enhanced Styles (Visual polish, animations, Chatbot luxury theme) -->
   <style>
-    body {
-      background-color: #FAF8F5;
-      color: #282421;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
+    /* Ensure elements are cleanly visible without depending on client-side JS hydration */
+    [style*="opacity:0"] {
+      opacity: 1 !important;
+      transform: none !important;
     }
 
-    .font-title {
-      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    /* Luxury Gold & Ivory Theme Variables */
+    :root {
+      --ivory: #F8F6F2;
+      --cream: #F0EBE5;
+      --gold: #C5AD8B;
+      --gold-deep: #B09672;
+      --rose: #D9BCBA;
+      --taupe: #8C817B;
+      --charcoal: #252525;
+      --white: #FFFFFF;
     }
 
-    .earth-pattern {
-      background-color: #FAF8F5;
-      background-image: radial-gradient(#D5C4B4 0.75px, transparent 0.75px), radial-gradient(#D5C4B4 0.75px, #FAF8F5 0.75px);
-      background-size: 30px 30px;
-      background-position: 0 0, 15px 15px;
-    }
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(213, 196, 180, 0.4);
-    }
-
-    /* Print Stylesheet for PDF generation */
-    @media print {
-      body {
-        background-color: #FFFFFF !important;
-        background-image: none !important;
-        color: #000000 !important;
-      }
-      .no-print, header, nav, footer, #toast {
-        display: none !important;
-      }
-      .glass-card {
-        background: #FFFFFF !important;
-        border: 1px solid #D5C4B4 !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-      }
-      .page-break {
-        page-break-before: always;
-      }
-      section {
-        padding-top: 1rem !important;
-        padding-bottom: 1rem !important;
-      }
-      a {
-        text-decoration: none !important;
-        color: inherit !important;
-      }
-    }
-
-    /* Chatbot Widget Custom Animations & Styling */
-    @keyframes pulseGlow {
+    /* Chatbot Widget Styles */
+    @keyframes pulseGoldGlow {
       0%, 100% {
         transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(163, 98, 59, 0.65);
+        box-shadow: 0 0 0 0 rgba(197, 173, 139, 0.7);
       }
       50% {
-        transform: scale(1.05);
-        box-shadow: 0 0 0 14px rgba(163, 98, 59, 0);
+        transform: scale(1.06);
+        box-shadow: 0 0 0 14px rgba(197, 173, 139, 0);
       }
     }
 
-    .pulse-glow-btn {
-      animation: pulseGlow 2.5s infinite;
+    .pulse-gold-btn {
+      animation: pulseGoldGlow 2.4s infinite;
     }
 
-    @keyframes chatBubbleIn {
+    @keyframes chatBubbleSlideIn {
       from {
         opacity: 0;
-        transform: translateY(8px) scale(0.98);
+        transform: translateY(10px) scale(0.98);
       }
       to {
         opacity: 1;
@@ -136,9 +70,10 @@
     }
 
     .chat-bubble-in {
-      animation: chatBubbleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: chatBubbleSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    /* Custom slim scrollbars */
     #chatbot-messages::-webkit-scrollbar {
       width: 5px;
     }
@@ -146,11 +81,11 @@
       background: transparent;
     }
     #chatbot-messages::-webkit-scrollbar-thumb {
-      background: #D5C4B4;
+      background: #C5AD8B;
       border-radius: 9999px;
     }
     #chatbot-messages::-webkit-scrollbar-thumb:hover {
-      background: #BD9B82;
+      background: #B09672;
     }
 
     .no-scrollbar::-webkit-scrollbar {
@@ -161,13 +96,14 @@
       scrollbar-width: none;
     }
 
+    /* Typing cursor */
     .typing-cursor::after {
       content: '▋';
       display: inline-block;
       margin-left: 2px;
       vertical-align: middle;
       font-size: 0.8em;
-      color: #A3623B;
+      color: #B09672;
       animation: cursorBlink 0.8s infinite;
     }
 
@@ -175,683 +111,1088 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
     }
+
+    /* Project Chart Card Enhancements */
+    .chart-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(197, 173, 139, 0.45);
+      box-shadow: 0 10px 30px -10px rgba(37, 37, 37, 0.06);
+      transition: all 0.3s ease;
+    }
+    .chart-card:hover {
+      border-color: #B09672;
+      box-shadow: 0 14px 35px -8px rgba(176, 150, 114, 0.18);
+    }
   </style>
 </head>
-<body class="selection:bg-earth-200 selection:text-earth-900">
+<body>
 
-  <!-- Notification Toast (Top Right to avoid floating widget) -->
-  <div id="toast" class="fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 bg-charcoal text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
-    <i class="fa-solid fa-circle-check text-sage-200"></i>
+  <!-- Notification Toast (Top Right) -->
+  <div id="toast" class="screen-only fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-none border border-gold shadow-2xl flex items-center gap-3 text-xs tracking-wider font-en">
+    <i class="fa-solid fa-check text-gold"></i>
     <span id="toast-text">已複製到剪貼簿</span>
   </div>
 
-  <!-- Navigation -->
-  <header class="no-print fixed top-0 left-0 right-0 z-40 bg-earth-50/80 backdrop-blur-md border-b border-earth-200/50">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#hero" class="group flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-earth-200 flex items-center justify-center text-earth-800 font-serif font-bold text-lg group-hover:bg-earth-300 transition-colors">
-          C
-        </div>
-        <div>
-          <span class="font-title text-xl font-bold tracking-wider text-charcoal block">張雅婷</span>
-          <span class="text-xs uppercase tracking-widest text-earth-500 font-medium">Claire Chang</span>
-        </div>
+  <!-- Main Navigation Header -->
+  <header class="screen-only fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-ivory/85 backdrop-blur-[4px] border-b border-gold/20">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10 lg:px-16">
+      <a href="#home" class="group flex items-baseline gap-3" aria-label="回到頁首">
+        <span class="font-en-serif text-2xl font-semibold tracking-[0.18em] text-charcoal">YT</span>
+        <span class="hidden font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe sm:inline">YA TING CHANG</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-warmgray">
-        <a href="#about" class="hover:text-clay transition-colors">關於我</a>
-        <a href="#skills" class="hover:text-clay transition-colors">核心專長</a>
-        <a href="#experience" class="hover:text-clay transition-colors">工作經歷</a>
-        <a href="#education" class="hover:text-clay transition-colors">學歷背景</a>
-        <a href="#contact" class="hover:text-clay transition-colors">聯絡資訊</a>
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-6 lg:flex" aria-label="主選單">
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#projects" class="nav-link text-gold-deep font-semibold">PROJECTS ✦</a>
+        <a href="#experience" class="nav-link">EXPERIENCE</a>
+        <a href="#education" class="nav-link">EDUCATION</a>
+        <a href="#strengths" class="nav-link">STRENGTHS</a>
+        <a href="#skills" class="nav-link">SKILLS</a>
+        <a href="#motivation" class="nav-link">MOTIVATION</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 rounded-full border border-earth-300 text-earth-800 hover:bg-earth-100 hover:border-earth-400 text-sm font-medium transition-all shadow-sm">
-          <i class="fa-solid fa-file-pdf text-clay"></i>
-          <span>下載 / 列印履歷</span>
-        </button>
-        <a href="mailto:claire43900025@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-5 py-2 rounded-full bg-clay text-white hover:bg-earth-600 text-sm font-medium transition-all shadow-sm shadow-clay/20">
-          <i class="fa-regular fa-envelope"></i>
-          <span>聯絡我</span>
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="hidden border border-charcoal px-5 py-2 font-en text-[0.625rem] font-medium tracking-[0.28em] text-charcoal transition-colors duration-300 hover:bg-charcoal hover:text-ivory lg:inline-block">
+          CONTACT ME
         </a>
+        <!-- Mobile Menu Hamburger Button -->
+        <button type="button" onclick="toggleMobileMenu()" class="inline-flex h-10 w-10 items-center justify-center text-charcoal lg:hidden focus:outline-none" aria-label="開啟選單">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-b border-gold/40 px-6 py-6 transition-all duration-300">
+      <nav class="flex flex-col gap-4 text-sm font-en tracking-[0.2em]">
+        <a href="#home" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">HOME</a>
+        <a href="#about" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">ABOUT</a>
+        <a href="#projects" onclick="toggleMobileMenu(false)" class="text-gold-deep font-bold py-1 border-b border-gold/15">PROJECTS (醫美產業分析)</a>
+        <a href="#experience" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">EXPERIENCE</a>
+        <a href="#education" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">EDUCATION</a>
+        <a href="#strengths" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">STRENGTHS</a>
+        <a href="#skills" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">SKILLS</a>
+        <a href="#motivation" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">MOTIVATION</a>
+        <a href="#contact" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1">CONTACT</a>
+      </nav>
     </div>
   </header>
 
-  <main class="pt-24">
-
-    <!-- Hero Section -->
-    <section id="hero" class="relative min-h-[85vh] flex items-center justify-center py-20 px-6 overflow-hidden">
-      <!-- Decorative Earth-tone Blobs -->
-      <div class="absolute -top-24 -left-24 w-96 h-96 bg-earth-200/50 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute top-1/2 -right-24 w-96 h-96 bg-sage-100/60 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-clay/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-4xl mx-auto text-center relative z-10">
-        <!-- Tag -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-earth-100/90 border border-earth-300/60 text-earth-700 text-xs tracking-widest uppercase mb-6 font-medium">
-          <span class="w-2 h-2 rounded-full bg-clay animate-pulse"></span>
-          PR & VIP Relations Specialist
-        </div>
-
-        <!-- Name & Title -->
-        <h1 class="font-title text-5xl md:text-7xl font-bold tracking-tight text-charcoal mb-4">
-          張 雅 婷
-        </h1>
-        <p class="font-serif italic text-2xl md:text-3xl text-earth-600 mb-6 font-normal">
-          Claire Chang
-        </p>
-
-        <!-- Position & Philosophy -->
-        <p class="text-lg md:text-xl text-warmgray max-w-2xl mx-auto leading-relaxed mb-8">
-          以細膩溫度連結品牌與顧客，將品酒美學、商務社交與公關款待交織為令人深刻的體驗。
-        </p>
-
-        <!-- Key Meta Info Pills -->
-        <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-10 text-sm text-warmgray">
-          <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/70 border border-earth-200 shadow-sm">
-            <i class="fa-solid fa-location-dot text-clay"></i>
-            <span>台灣桃園 (Taoyuan, TW)</span>
-          </div>
-          <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/70 border border-earth-200 shadow-sm">
-            <i class="fa-solid fa-wine-glass text-clay"></i>
-            <span>品酒文化 & 美學接待</span>
-          </div>
-          <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/70 border border-earth-200 shadow-sm">
-            <i class="fa-solid fa-graduation-cap text-clay"></i>
-            <span>萬能科大 企管系</span>
-          </div>
-        </div>
-
-        <!-- Action CTAs -->
-        <div class="no-print flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-clay text-white hover:bg-earth-600 font-medium text-base transition-all shadow-md shadow-clay/20 flex items-center justify-center gap-2">
-            <i class="fa-regular fa-paper-plane"></i>
-            <span>即刻洽談合作</span>
-          </a>
-          <button onclick="copyEmail()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-earth-50 font-medium text-base transition-all shadow-sm flex items-center justify-center gap-2">
-            <i class="fa-regular fa-copy text-earth-500"></i>
-            <span>複製 Email 地址</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Me Section -->
-    <section id="about" class="py-20 px-6 bg-earth-100/50 relative">
-      <div class="max-w-5xl mx-auto">
-        <div class="grid md:grid-cols-12 gap-12 items-center">
-          
-          <div class="md:col-span-5 relative">
-            <div class="relative mx-auto max-w-sm rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-earth-200 aspect-[4/5] flex flex-col items-center justify-center p-8 text-center">
-              <!-- Elegant Silhouette / Visual Element -->
-              <div class="w-28 h-28 rounded-full bg-earth-100 border border-earth-300 flex items-center justify-center text-earth-600 mb-6 shadow-inner">
-                <i class="fa-solid fa-wine-bottle text-4xl"></i>
-              </div>
-              <blockquote class="font-serif italic text-earth-800 text-lg leading-relaxed mb-4">
-                「在杯觥交錯與微醺氛圍之間，以同理心建立長遠而真摯的信任關係。」
-              </blockquote>
-              <div class="w-12 h-0.5 bg-clay/40 rounded-full mb-3"></div>
-              <p class="text-xs uppercase tracking-widest text-earth-500 font-semibold">Hospitality & PR Philosophy</p>
-            </div>
-            <!-- Floating Stat badge -->
-            <div class="absolute -bottom-6 -right-4 sm:right-6 bg-white rounded-2xl p-4 shadow-xl border border-earth-200 flex items-center gap-4">
-              <div class="w-12 h-12 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center text-xl font-bold">
-                2+
-              </div>
-              <div>
-                <p class="text-xs text-warmgray">實務經驗</p>
-                <p class="text-sm font-bold text-charcoal">精品酒吧公關招待</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="md:col-span-7">
-            <div class="inline-flex items-center gap-2 text-clay font-semibold text-xs tracking-widest uppercase mb-3">
-              <i class="fa-solid fa-feather"></i>
-              <span>About Me</span>
-            </div>
-            <h2 class="font-title text-3xl md:text-4xl font-bold text-charcoal mb-6">
-              用心感知細節，塑造有溫度的品牌共鳴
-            </h2>
-            <div class="space-y-4 text-warmgray leading-relaxed text-base">
-              <p>
-                您好，我是<strong>張雅婷 (Claire)</strong>。畢業於萬能科技大學企業管理系，擁有 2 年精緻酒吧與餐飲場域的公關招待與 VIP 客戶關係管理經驗。
-              </p>
-              <p>
-                對我而言，<strong>品酒不僅是一種生活品味，更是人際溝通與故事傳遞的絕佳媒介</strong>。在酒品文化的浸潤下，我培養了敏銳的觀察力與換位思考能力，擅長在快節奏與高互動的社交氛圍中，迅速掌握賓客需求，營造放鬆且尊榮的互動體驗。
-              </p>
-              <p>
-                結合企管背景的商業邏輯與溝通敏銳度，我善於維繫高資產與常客關係、策劃主題社交品酒體驗，並在面對突發情況時展現冷靜與優雅的應變手腕，守護品牌良好聲譽。
-              </p>
-            </div>
-
-            <!-- Core Values Pills -->
-            <div class="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-earth-200">
-              <div>
-                <span class="block text-2xl font-serif font-bold text-clay mb-1">01</span>
-                <span class="text-sm font-bold text-charcoal block">敏銳洞察</span>
-                <span class="text-xs text-warmgray">精準捕捉賓客情緒與需求</span>
-              </div>
-              <div>
-                <span class="block text-2xl font-serif font-bold text-clay mb-1">02</span>
-                <span class="text-sm font-bold text-charcoal block">品味傳承</span>
-                <span class="text-xs text-warmgray">精緻酒款文化與氛圍引導</span>
-              </div>
-              <div>
-                <span class="block text-2xl font-serif font-bold text-clay mb-1">03</span>
-                <span class="text-sm font-bold text-charcoal block">優雅從容</span>
-                <span class="text-xs text-warmgray">高EQ危機化解與形象守護</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 px-6">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 text-clay font-semibold text-xs tracking-widest uppercase mb-3">
-            <i class="fa-solid fa-sparkles"></i>
-            <span>Core Competencies</span>
-          </div>
-          <h2 class="font-title text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            核心專業與公關專長
-          </h2>
-          <p class="text-warmgray text-sm md:text-base">
-            融合企業管理思維與第一線款待美學，提供全方位的公關接待與客戶經營能力。
+  <main>
+    <!-- ============================================== -->
+    <!-- Home / Hero Section -->
+    <!-- ============================================== -->
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden bg-ivory px-6 pb-24 pt-28 sm:px-10 lg:px-16">
+      <div class="pointer-events-none absolute -right-24 top-0 hidden h-[130%] w-[46%] bg-cream lg:block" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute right-[38%] top-16 hidden h-px w-24 bg-gold lg:block" aria-hidden="true"></div>
+      
+      <div class="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-8">
+        <div class="order-2 lg:order-1">
+          <p class="eyebrow text-gold-deep">BEAUTY · EMPATHY · CONNECTION</p>
+          <h1 class="mt-6 font-tc-serif text-[3.2rem] font-medium leading-[1.1] tracking-[0.2em] text-charcoal sm:text-7xl lg:text-[4.4rem]">
+            張雅婷
+          </h1>
+          <p class="mt-3 font-en-serif text-2xl font-medium tracking-[0.18em] text-charcoal sm:text-3xl">
+            YA TING CHANG
           </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-          
-          <!-- Card 1 -->
-          <div class="glass-card rounded-3xl p-8 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="w-14 h-14 rounded-2xl bg-earth-200/80 text-earth-800 flex items-center justify-center text-2xl mb-6">
-              <i class="fa-solid fa-champagne-glasses"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal mb-3">VIP 貴賓關係維護</h3>
-            <p class="text-xs text-clay font-medium uppercase tracking-wider mb-4">VIP Client Management</p>
-            <ul class="space-y-2.5 text-sm text-warmgray leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>高階常客與 VIP 專屬檔案建立與偏好記憶</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>高黏著度顧客忠誠度經營，深耕顧客回訪率</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>個人化訂位與包場宴席需求之細緻規劃</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="glass-card rounded-3xl p-8 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-2xl mb-6">
-              <i class="fa-solid fa-wine-glass-empty"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal mb-3">品酒美學與感官引導</h3>
-            <p class="text-xs text-clay font-medium uppercase tracking-wider mb-4">Wine Culture & Appreciation</p>
-            <ul class="space-y-2.5 text-sm text-warmgray leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>精選紅白酒、威士忌與調酒風味導引與解說</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>餐酒搭配（Food & Wine Pairing）美學建議</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>主題品酒之夜氣氛掌控與文化故事傳遞</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="glass-card rounded-3xl p-8 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="w-14 h-14 rounded-2xl bg-earth-200/80 text-earth-800 flex items-center justify-center text-2xl mb-6">
-              <i class="fa-solid fa-comments"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal mb-3">公關接待與應變協調</h3>
-            <p class="text-xs text-clay font-medium uppercase tracking-wider mb-4">PR Hospitality & Crisis Handling</p>
-            <ul class="space-y-2.5 text-sm text-warmgray leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>現場客訴與突發狀況之冷靜柔性化解</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>國際商務接待禮儀與高雅應對姿態</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>維持品牌一致形象，守護網路口碑評分</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="glass-card rounded-3xl p-8 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="w-14 h-14 rounded-2xl bg-earth-200/80 text-earth-800 flex items-center justify-center text-2xl mb-6">
-              <i class="fa-solid fa-calendar-star"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal mb-3">活動策劃與跨界聯名</h3>
-            <p class="text-xs text-clay font-medium uppercase tracking-wider mb-4">Event Planning & Collaboration</p>
-            <ul class="space-y-2.5 text-sm text-warmgray leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>節慶派對、商務包場與品酒會流程統籌</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>現場動線控管、迎賓簽到與互動環節設計</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>外部品牌跨界異業合作洽談與接待安排</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 5 -->
-          <div class="glass-card rounded-3xl p-8 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="w-14 h-14 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-2xl mb-6">
-              <i class="fa-solid fa-chart-pie"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal mb-3">企管思維與社群行銷</h3>
-            <p class="text-xs text-clay font-medium uppercase tracking-wider mb-4">Business Mindset & Marketing</p>
-            <ul class="space-y-2.5 text-sm text-warmgray leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>消費者行為心理洞察與客單價提升策略</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>社群熱門打卡點氛圍營造與口碑行銷傳播</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>營運數據反饋與跨部門（調酒、廚房、外場）溝通</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Card 6 -->
-          <div class="glass-card rounded-3xl p-8 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-md">
-            <div class="w-14 h-14 rounded-2xl bg-earth-200/80 text-earth-800 flex items-center justify-center text-2xl mb-6">
-              <i class="fa-solid fa-heart-pulse"></i>
-            </div>
-            <h3 class="text-xl font-bold text-charcoal mb-3">高情商與個人特質</h3>
-            <p class="text-xs text-clay font-medium uppercase tracking-wider mb-4">Soft Skills & Personality</p>
-            <ul class="space-y-2.5 text-sm text-warmgray leading-relaxed">
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>親和力強、具備感染力之自然談吐風格</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>高抗壓性與靈活靈動之臨場反應力</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i class="fa-solid fa-check text-clay mt-1 text-xs"></i>
-                <span>嚴守客戶隱私與商業社交誠信承諾</span>
-              </li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience / Projects Section -->
-    <div id="projects" class="scroll-mt-24"></div>
-    <section id="experience" class="py-20 px-6 bg-earth-100/50">
-      <div class="max-w-4xl mx-auto">
-        
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 text-clay font-semibold text-xs tracking-widest uppercase mb-3">
-            <i class="fa-solid fa-briefcase"></i>
-            <span>Experience</span>
-          </div>
-          <h2 class="font-title text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            工作實務經歷
-          </h2>
-          <p class="text-warmgray text-sm md:text-base">
-            扎根現場 2 年，以專業公關與品酒美學打造卓越的社交場域與品牌黏著度。
-          </p>
-        </div>
-
-        <!-- Timeline -->
-        <div class="relative border-l-2 border-earth-300/60 ml-4 md:ml-8 pl-8 md:pl-12 space-y-12">
-          
-          <!-- Experience Item -->
-          <div class="relative">
-            <!-- Timeline dot -->
-            <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-clay border-4 border-earth-100 shadow-md"></div>
-            
-            <div class="glass-card rounded-3xl p-8 shadow-sm">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 border-b border-earth-200 pb-4">
-                <div>
-                  <h3 class="text-2xl font-bold text-charcoal">酒吧公關接待專員 / VIP客戶關係專員</h3>
-                  <p class="text-clay font-medium text-base">知名特色酒吧 & 餐酒沙龍</p>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-earth-200/60 text-earth-800 text-xs font-semibold w-fit">
-                  <i class="fa-regular fa-clock"></i>
-                  <span>2 年實務經歷</span>
-                </div>
-              </div>
-
-              <div class="space-y-4 text-warmgray text-sm md:text-base leading-relaxed">
-                <div>
-                  <h4 class="font-bold text-charcoal mb-2 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-dot text-clay text-xs"></i>
-                    核心職責與具體成果：
-                  </h4>
-                  <ul class="space-y-2.5 pl-2">
-                    <li class="flex items-start gap-2">
-                      <span class="text-clay font-bold">▪</span>
-                      <span><strong>VIP 貴賓深度維繫：</strong>負責接待高端商務客群與常客，主動記錄賓客口感偏好、紀念日與特殊需求，促使常客回訪率顯著提升 30% 以上。</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-clay font-bold">▪</span>
-                      <span><strong>品酒美學引導與推廣：</strong>結合個人對品酒的熱情，向顧客深入淺出介紹各產區葡萄酒、單一麥芽威士忌與風味調酒故事，有效提高特色酒品點單率與平均客單價。</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-clay font-bold">▪</span>
-                      <span><strong>突發客訴與現場危機化解：</strong>在人潮高峰期擔任第一線溝通橋樑，化解多起賓客衝突與突發情況，以同理心與高 EQ 妥善處理，維護店家 Google Maps 4.8 顆星高口碑。</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-clay font-bold">▪</span>
-                      <span><strong>活動企劃與跨品牌聯名：</strong>協同策劃節慶主題之夜、品牌跨界品酒聚會等活動，參與現場動線規劃與主持互動，打造兼具質感的沉浸式社交氛圍。</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="pt-4 flex flex-wrap gap-2">
-                  <span class="px-3 py-1 rounded-lg bg-earth-100 text-earth-800 text-xs font-medium">VIP 關係管理</span>
-                  <span class="px-3 py-1 rounded-lg bg-earth-100 text-earth-800 text-xs font-medium">品酒故事行銷</span>
-                  <span class="px-3 py-1 rounded-lg bg-earth-100 text-earth-800 text-xs font-medium">危機應變處理</span>
-                  <span class="px-3 py-1 rounded-lg bg-earth-100 text-earth-800 text-xs font-medium">商務社交禮儀</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="py-20 px-6">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 text-clay font-semibold text-xs tracking-widest uppercase mb-3">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span>Education</span>
-          </div>
-          <h2 class="font-title text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            學歷背景與專業素養
-          </h2>
-          <p class="text-warmgray text-sm md:text-base">
-            企管學識奠定商業分析與跨部門溝通的底蘊，轉化為卓越公關實踐的基石。
-          </p>
-        </div>
-
-        <div class="glass-card rounded-3xl p-8 md:p-10 shadow-sm border border-earth-200">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-4">
-              <div class="w-16 h-16 rounded-2xl bg-earth-200 flex items-center justify-center text-earth-800 text-2xl font-bold">
-                <i class="fa-solid fa-building-columns"></i>
-              </div>
-              <div>
-                <h3 class="text-2xl font-bold text-charcoal">萬能科技大學</h3>
-                <p class="text-clay font-medium text-base">企業管理系 學士學位</p>
-              </div>
-            </div>
-            <div class="px-4 py-1.5 rounded-full bg-sage-50 text-sage-700 text-xs font-semibold border border-sage-200">
-              Department of Business Administration
-            </div>
-          </div>
-
-          <div class="space-y-4 text-warmgray text-sm md:text-base leading-relaxed border-t border-earth-200/60 pt-6">
-            <p>
-              在學期間專注於<strong>消費者行為學、行銷管理、商務溝通與談判技巧</strong>，培養了嚴謹的市場敏銳度與組織協調力。
+          <div class="mt-7 flex items-center gap-4">
+            <span class="gold-line" aria-hidden="true"></span>
+            <p class="font-tc-serif text-lg font-medium tracking-[0.12em] text-gold-deep sm:text-xl">
+              應徵職位：醫學美容諮詢師
             </p>
-            <div class="grid sm:grid-cols-2 gap-4 mt-4">
-              <div class="p-4 rounded-2xl bg-white/60 border border-earth-200">
-                <div class="font-bold text-charcoal text-sm mb-1 flex items-center gap-2">
-                  <i class="fa-solid fa-check-circle text-clay"></i>
-                  商務溝通與公關禮儀
-                </div>
-                <div class="text-xs text-warmgray">掌握國際商務接待禮節、溝通心理學與公共關係維護要旨。</div>
-              </div>
-              <div class="p-4 rounded-2xl bg-white/60 border border-earth-200">
-                <div class="font-bold text-charcoal text-sm mb-1 flex items-center gap-2">
-                  <i class="fa-solid fa-check-circle text-clay"></i>
-                  行銷企劃與消費者洞察
-                </div>
-                <div class="text-xs text-warmgray">能由商業目標與顧客需求出發，設計切合市場效益之推廣方案。</div>
-              </div>
-            </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quote Banner -->
-    <section class="py-16 px-6 bg-earth-800 text-earth-100 text-center relative overflow-hidden">
-      <div class="max-w-3xl mx-auto relative z-10">
-        <i class="fa-solid fa-quote-left text-clay text-3xl mb-4 block"></i>
-        <p class="font-serif italic text-2xl md:text-3xl leading-relaxed text-earth-50 mb-6 font-light">
-          「公關不僅是社交話術，而是一場真誠的感官共鳴。<br class="hidden sm:block">用心對待每一位賓客，成就品牌的非凡時刻。」
-        </p>
-        <span class="text-xs uppercase tracking-widest text-earth-300 font-semibold">— 張雅婷 Claire Chang</span>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-6">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <div class="inline-flex items-center gap-2 text-clay font-semibold text-xs tracking-widest uppercase mb-3">
-            <i class="fa-solid fa-envelope"></i>
-            <span>Get In Touch</span>
-          </div>
-          <h2 class="font-title text-3xl md:text-4xl font-bold text-charcoal mb-4">
-            隨時歡迎交流與合作
-          </h2>
-          <p class="text-warmgray text-sm md:text-base">
-            無論是品牌公關、VIP 接待策劃、活動主持或品酒合作，期待與您創造更多精彩可能。
+          <p class="mt-3 font-en text-xs font-medium tracking-[0.3em] text-taupe">
+            AESTHETIC CONSULTANT APPLICATION
           </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8 items-center">
           
-          <!-- Contact Card 1 -->
-          <div class="glass-card rounded-3xl p-8 border border-earth-200 shadow-sm flex flex-col justify-between h-full">
-            <div>
-              <div class="w-12 h-12 rounded-2xl bg-earth-200 flex items-center justify-center text-clay text-xl mb-6">
-                <i class="fa-solid fa-envelope-open-text"></i>
-              </div>
-              <h3 class="text-xl font-bold text-charcoal mb-2">電子郵件聯絡</h3>
-              <p class="text-sm text-warmgray mb-6">最即時的聯繫方式，我將在收到訊息後儘速回覆您。</p>
-              
-              <div class="bg-white/80 p-4 rounded-2xl border border-earth-200 mb-6 flex items-center justify-between">
-                <span class="text-sm font-medium text-charcoal select-all">claire43900025@gmail.com</span>
-                <button onclick="copyEmail()" class="text-clay hover:text-earth-700 text-xs font-semibold px-2.5 py-1 rounded-md bg-earth-100 hover:bg-earth-200 transition-colors">
-                  複製
-                </button>
-              </div>
-            </div>
+          <ul class="mt-9 space-y-3 border-l border-gold pl-5 font-tc-serif text-[0.9375rem] leading-relaxed text-charcoal sm:text-base">
+            <li>美容科背景，具備化妝師助理實務經驗</li>
+            <li>多元服務與銷售經驗，重視顧客需求與溝通</li>
+            <li>曾以顧客身分接受醫美諮詢與療程，理解顧客心情</li>
+            <li>結合企管思維，完成【2026 醫美產業市場與客群洞察專案】</li>
+          </ul>
 
-            <a href="mailto:claire43900025@gmail.com" class="w-full py-3.5 rounded-full bg-clay text-white hover:bg-earth-600 font-medium text-sm transition-all shadow-md shadow-clay/20 text-center flex items-center justify-center gap-2">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span>直接寄送 Email</span>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#projects" class="btn-gold">
+              <span>查看產業分析專案</span>
+            </a>
+            <a href="#experience" class="btn-outline">
+              <span>工作實務經歷</span>
+            </a>
+            <a href="#contact" class="btn-outline">
+              <span>聯絡應徵者</span>
             </a>
           </div>
+        </div>
 
-          <!-- Contact Card 2 -->
-          <div class="glass-card rounded-3xl p-8 border border-earth-200 shadow-sm flex flex-col justify-between h-full">
+        <div class="order-1 lg:order-2">
+          <div class="relative mx-auto w-fit">
+            <div class="absolute -left-5 -top-5 hidden h-full w-full border border-gold sm:block" aria-hidden="true"></div>
+            <div class="absolute -bottom-5 -right-5 hidden h-full w-full bg-cream sm:block" aria-hidden="true"></div>
+            <div class="hero-photo-frame hero-photo-shadow relative overflow-hidden">
+              <img src="./images/personal-photo.jpg" alt="張雅婷個人形象照：深色長直髮，身穿米白色長袖上衣，手持相機，在溫暖明亮的咖啡空間中回望鏡頭" class="h-full w-full object-cover object-[50%_22%]" />
+            </div>
+            <p class="absolute -right-3 top-6 hidden -rotate-90 font-en text-[0.625rem] tracking-[0.4em] text-taupe sm:block" aria-hidden="true">
+              BEAUTY · EMPATHY · CONNECTION
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-taupe hover:text-charcoal transition-colors" aria-label="向下捲動">
+        <span class="font-en text-[0.625rem] tracking-[0.4em]">SCROLL DOWN</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+      </a>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- About Me Section -->
+    <!-- ============================================== -->
+    <section id="about" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-ivory">
+      <div class="mx-auto max-w-6xl">
+        <div class="grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          
+          <div class="relative order-2 mx-auto w-fit lg:order-1">
+            <div class="absolute -bottom-5 -left-5 hidden h-full w-full bg-cream sm:block" aria-hidden="true"></div>
+            <div class="absolute -right-4 -top-4 hidden h-full w-full border border-gold sm:block" aria-hidden="true"></div>
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-sage-100 flex items-center justify-center text-sage-700 text-xl mb-6">
-                <i class="fa-solid fa-map-location-dot"></i>
-              </div>
-              <h3 class="text-xl font-bold text-charcoal mb-2">常駐地點與配合模式</h3>
-              <p class="text-sm text-warmgray mb-6">服務據點與彈性配合範圍：</p>
-
-              <div class="space-y-3 mb-6">
-                <div class="flex items-center gap-3 text-sm text-charcoal">
-                  <i class="fa-solid fa-location-dot text-clay w-5 text-center"></i>
-                  <span><strong>主要地區：</strong>台灣桃園市 (Taoyuan)</span>
-                </div>
-                <div class="flex items-center gap-3 text-sm text-charcoal">
-                  <i class="fa-solid fa-car text-clay w-5 text-center"></i>
-                  <span><strong>可出差/配合：</strong>大台北地區、新竹及各大展會</span>
-                </div>
-                <div class="flex items-center gap-3 text-sm text-charcoal">
-                  <i class="fa-solid fa-handshake-angle text-clay w-5 text-center"></i>
-                  <span><strong>合作類型：</strong>全職公關、專案接待、品酒會主持</span>
-                </div>
+              <div class="relative aspect-[4/5] w-64 overflow-hidden sm:w-80 border border-gold/30">
+                <img src="./images/decor/botanical-panel.svg" alt="" class="h-full w-full object-cover" />
               </div>
             </div>
+          </div>
 
-            <button onclick="window.print()" class="w-full py-3.5 rounded-full border border-earth-300 text-charcoal hover:bg-earth-100 font-medium text-sm transition-all text-center flex items-center justify-center gap-2">
-              <i class="fa-solid fa-print text-clay"></i>
-              <span>儲存 / 列印為 PDF 履歷</span>
+          <div class="order-1 lg:order-2">
+            <div>
+              <p class="eyebrow text-gold-deep">ABOUT ME</p>
+              <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+              <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+                對醫美產業充滿興趣，也重視每一位顧客的感受。
+              </h2>
+            </div>
+
+            <div class="mt-8 space-y-5 text-[0.9375rem] leading-loose text-charcoal/85 sm:text-base">
+              <p>我是一個個性開朗、活潑健談、積極主動且具親和力的人，喜歡與不同類型的人交流，也樂於傾聽他人的想法與需求。</p>
+              <p>從國中開始，我便接觸飲料店、便利商店、髮廊及百貨專櫃等服務與銷售相關工作，逐步培養人際溝通、顧客接待與臨場應對的能力，也體會到真誠的服務態度對建立顧客信任的重要性。</p>
+              <p>高中就讀美容科，我對美容保養、彩妝及醫學美容產業有長期興趣，平時也主動了解美容資訊與醫美相關新知。目前於化妝工作室擔任化妝師助理，協助化妝師完成顧客指定的妝容需求，更加理解每位顧客對美都有不同的期待。</p>
+              <p>我也曾以顧客身分接受醫美諮詢與療程，親身經歷從諮詢、了解需求到術後照護的服務流程。這些經驗讓我理解：傾聽需求、清楚說明與細心服務，是讓顧客感到安心的重要基礎。我希望將這些經驗應用於醫美諮詢工作，成為懂得傾聽、清楚溝通的醫學美容諮詢師。</p>
+            </div>
+
+            <div class="mt-12">
+              <dl class="grid gap-px border border-gold/40 bg-gold/40 sm:grid-cols-3">
+                <div class="bg-ivory px-6 py-6 text-center">
+                  <dt class="font-en text-xs font-medium tracking-[0.3em] text-gold-deep">INTEREST</dt>
+                  <dd class="mt-2 font-tc-serif text-sm text-charcoal">對醫美產業的興趣</dd>
+                </div>
+                <div class="bg-ivory px-6 py-6 text-center">
+                  <dt class="font-en text-xs font-medium tracking-[0.3em] text-gold-deep">SERVICE</dt>
+                  <dd class="mt-2 font-tc-serif text-sm text-charcoal">重視服務品質</dd>
+                </div>
+                <div class="bg-ivory px-6 py-6 text-center">
+                  <dt class="font-en text-xs font-medium tracking-[0.3em] text-gold-deep">COMMUNICATION</dt>
+                  <dd class="mt-2 font-tc-serif text-sm text-charcoal">傾聽與清楚溝通</dd>
+                </div>
+              </dl>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- NEW: 專案成果分享展示區塊 (Project Showcase) -->
+    <!-- 專案一：醫美產業市場洞察與客群決策分析 (含資料視覺化圖表與來源超連結) -->
+    <!-- ============================================== -->
+    <section id="projects" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-cream/70 border-y border-gold/30">
+      <div class="mx-auto max-w-6xl">
+        
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gold/40 pb-8">
+          <div>
+            <p class="eyebrow text-gold-deep">PROJECT SHOWCASE · 專案成果分享</p>
+            <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+            <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+              專案一：2026 醫美產業市場洞察與顧客決策行為分析
+            </h2>
+            <p class="mt-2 font-en text-xs tracking-[0.24em] text-taupe">
+              MEDICAL AESTHETICS MARKET TRENDS & CONSUMER DECISION ANALYSIS
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="border border-gold bg-ivory px-3.5 py-1 font-en text-[0.625rem] tracking-[0.24em] text-gold-deep">
+              企管分析思維 × 諮詢實務
+            </span>
+          </div>
+        </div>
+
+        <!-- Project Intro Narrative -->
+        <div class="mt-10 grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8 text-[0.9375rem] leading-loose text-charcoal/85 space-y-4">
+            <p>
+              隨著微整技術成熟與大眾生活美學觀念普及，現代醫學美容已從傳統的「瑕疵修飾」演變為「日常保養與預防抗初老」的常態選擇。
+              本專案立足於<strong>企管行銷分析架構</strong>與<strong>美容現場顧客服務觀察</strong>，深度剖析台灣與全球醫美產業的市場結構轉型、求診族群年輕化痛點，以及<strong>醫美諮詢師如何透過「同理傾聽、透明溝通、專業對焦」破除顧客最常面臨的決策抗拒與推銷戒心</strong>。
+            </p>
+          </div>
+          <div class="lg:col-span-4 bg-ivory p-6 border border-gold/50 rounded-none">
+            <p class="font-en text-[0.625rem] tracking-[0.3em] text-gold-deep font-semibold uppercase">ANALYSIS FOCUS</p>
+            <ul class="mt-3 space-y-2 text-xs font-tc-serif text-charcoal leading-relaxed">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>市場規模與非侵入式療程份額</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>求診年齡結構下修與男女比例</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>消費者選擇診所之 5 大決策維度</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>諮詢師去推銷化與衛教全週期服務</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+            <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">11.2%</p>
+            <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">市場年複合成長率 (CAGR)</p>
+            <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">輕醫美與微整型引領全球</p>
+          </div>
+          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+            <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">76%+</p>
+            <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">非侵入式療程佔比</p>
+            <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">光電雷射與注射為主流</p>
+          </div>
+          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+            <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">38%</p>
+            <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">25-34 歲主力客群</p>
+            <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">年輕世代「預防抗衰」崛起</p>
+          </div>
+          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+            <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">71%</p>
+            <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">顧客最抗拒推銷壓力</p>
+            <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">凸顯同理傾聽之核心價值</p>
+          </div>
+        </div>
+
+        <!-- Interactive Data Visualization Charts -->
+        <div class="mt-12 grid md:grid-cols-2 gap-8">
+          
+          <!-- Chart Card 1: 療程項目市場分佈 -->
+          <div class="chart-card p-6 sm:p-8 bg-ivory">
+            <div class="flex items-baseline justify-between border-b border-gold/25 pb-3">
+              <div>
+                <span class="font-en text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep">FIGURE 01 · MARKET SHARE</span>
+                <h3 class="font-tc-serif text-lg font-medium text-charcoal mt-1">熱門非侵入式/微整療程市場佔比</h3>
+              </div>
+              <span class="text-xs text-taupe font-en">2025-2026 Est.</span>
+            </div>
+            <p class="mt-3 text-xs text-charcoal/75 leading-relaxed font-tc">
+              光電雷射（皮秒/淨膚）普及度最高；微整注射與電音波緊緻在客單價及回訪黏著度上表現最為強勁。
+            </p>
+            <div class="relative mt-6 aspect-[4/3] w-full flex items-center justify-center">
+              <canvas id="chartProcedures"></canvas>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gold/20 flex flex-wrap justify-between text-[11px] text-taupe">
+              <span>● 光電雷射 (34%)</span>
+              <span>● 微整注射 (26%)</span>
+              <span>● 肉毒桿菌 (22%)</span>
+              <span>● 電波/音波拉提 (18%)</span>
+            </div>
+          </div>
+
+          <!-- Chart Card 2: 客群年齡結構分佈 -->
+          <div class="chart-card p-6 sm:p-8 bg-ivory">
+            <div class="flex items-baseline justify-between border-b border-gold/25 pb-3">
+              <div>
+                <span class="font-en text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep">FIGURE 02 · DEMOGRAPHICS</span>
+                <h3 class="font-tc-serif text-lg font-medium text-charcoal mt-1">醫美求診客群年齡分佈與求診訴求</h3>
+              </div>
+              <span class="text-xs text-taupe font-en">Age Breakdown</span>
+            </div>
+            <p class="mt-3 text-xs text-charcoal/75 leading-relaxed font-tc">
+              25-34 歲成為最大消費族群，重在膚質細緻與輕微整；男性消費者比例亦從以往的 11% 快速成長至 22%。
+            </p>
+            <div class="relative mt-6 aspect-[4/3] w-full flex items-center justify-center">
+              <canvas id="chartDemographics"></canvas>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gold/20 flex flex-wrap justify-between text-[11px] text-taupe">
+              <span>18-24 歲 (14%)</span>
+              <span>25-34 歲 (38%)</span>
+              <span>35-49 歲 (33%)</span>
+              <span>50 歲以上 (15%)</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Decision Drivers Progress Comparison -->
+        <div class="mt-8 bg-ivory border border-gold/40 p-6 sm:p-10">
+          <div class="border-b border-gold/25 pb-4">
+            <span class="font-en text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep">DECISION DRIVERS</span>
+            <h3 class="font-tc-serif text-xl font-medium text-charcoal mt-1">
+              消費者選擇醫美診所之關鍵決策考量 (Top 5 Factors)
+            </h3>
+            <p class="text-xs text-taupe mt-1">
+              分析指出，除了醫師資歷合格外，「諮詢人員之專業度與同理傾聽、無推銷感」為顧客決定是否施作之關鍵首要驅動力。
+            </p>
+          </div>
+
+          <div class="mt-6 space-y-5">
+            <!-- Item 1 -->
+            <div>
+              <div class="flex justify-between text-xs font-tc-serif text-charcoal mb-1.5">
+                <span class="font-medium">1. 醫師專業合格資歷與原廠操作認證</span>
+                <span class="font-en text-gold-deep font-semibold">88%</span>
+              </div>
+              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
+                <div class="h-full bg-gold-deep transition-all duration-1000" style="width: 88%;"></div>
+              </div>
+            </div>
+            <!-- Item 2 -->
+            <div>
+              <div class="flex justify-between text-xs font-tc-serif text-charcoal mb-1.5">
+                <span class="font-medium">2. 諮詢師專業度與同理傾聽態度（說明清楚、無強迫推銷感）</span>
+                <span class="font-en text-gold-deep font-semibold">82%</span>
+              </div>
+              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
+                <div class="h-full bg-gold transition-all duration-1000" style="width: 82%;"></div>
+              </div>
+            </div>
+            <!-- Item 3 -->
+            <div>
+              <div class="flex justify-between text-xs font-tc-serif text-charcoal mb-1.5">
+                <span class="font-medium">3. 療程項目與價格透明度（原廠正貨防偽標籤驗證）</span>
+                <span class="font-en text-gold-deep font-semibold">76%</span>
+              </div>
+              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
+                <div class="h-full bg-gold-deep transition-all duration-1000" style="width: 76%;"></div>
+              </div>
+            </div>
+            <!-- Item 4 -->
+            <div>
+              <div class="flex justify-between text-xs font-tc-serif text-charcoal mb-1.5">
+                <span class="font-medium">4. 完善術後追蹤衛教與主動關懷安心機制</span>
+                <span class="font-en text-gold-deep font-semibold">71%</span>
+              </div>
+              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
+                <div class="h-full bg-gold transition-all duration-1000" style="width: 71%;"></div>
+              </div>
+            </div>
+            <!-- Item 5 -->
+            <div>
+              <div class="flex justify-between text-xs font-tc-serif text-charcoal mb-1.5">
+                <span class="font-medium">5. 網路真實評價與素人口碑案例分享</span>
+                <span class="font-en text-gold-deep font-semibold">64%</span>
+              </div>
+              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
+                <div class="h-full bg-taupe/60 transition-all duration-1000" style="width: 64%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategic Takeaways for Aesthetic Consultants -->
+        <div class="mt-8 grid sm:grid-cols-3 gap-6">
+          <div class="p-6 bg-ivory border border-gold/30">
+            <span class="font-en-serif text-2xl font-medium text-gold-deep">01</span>
+            <h4 class="font-tc-serif text-base font-medium text-charcoal mt-2">去推銷化，重塑諮詢安全感</h4>
+            <p class="mt-2 text-xs text-charcoal/75 leading-relaxed font-tc">
+              以傾聽顧客在意困擾為先，不過度推銷高價套裝，協助顧客在完全理解療程效果與適應症後安心決策。
+            </p>
+          </div>
+          <div class="p-6 bg-ivory border border-gold/30">
+            <span class="font-en-serif text-2xl font-medium text-gold-deep">02</span>
+            <h4 class="font-tc-serif text-base font-medium text-charcoal mt-2">透明說明與原廠防偽正貨</h4>
+            <p class="mt-2 text-xs text-charcoal/75 leading-relaxed font-tc">
+              清楚向顧客展示原廠外盒防偽標籤、探頭發數與未拆封針劑，以高度透明性破除假貨與水貨疑慮。
+            </p>
+          </div>
+          <div class="p-6 bg-ivory border border-gold/30">
+            <span class="font-en-serif text-2xl font-medium text-gold-deep">03</span>
+            <h4 class="font-tc-serif text-base font-medium text-charcoal mt-2">術後黃金 72 小時關懷閉環</h4>
+            <p class="mt-2 text-xs text-charcoal/75 leading-relaxed font-tc">
+              落實術後主動致電追蹤紅腫與衛教叮嚀，將一次性消費轉化為長期信賴的專屬美學顧問關係。
+            </p>
+          </div>
+        </div>
+
+        <!-- Authoritative Data Sources with Clickable Hyperlinks -->
+        <div class="mt-12 p-6 sm:p-8 bg-ivory border border-gold/50">
+          <div class="flex items-center gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link text-gold-deep"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <h4 class="font-tc-serif text-sm font-semibold tracking-wider text-charcoal">
+              本專案資料來源與引用文獻 (Data Sources & Official References)：
+            </h4>
+          </div>
+          <p class="mt-2 text-xs text-taupe leading-relaxed">
+            所有產業分析數據均依據國內外具公信力之權威醫學美容統計機構與政府公報彙整，點擊下方各來源超連結可直接檢視官方研究報告：
+          </p>
+
+          <ul class="mt-5 space-y-3 font-tc text-xs text-charcoal/85">
+            <li class="flex items-start gap-2.5">
+              <span class="text-gold-deep font-bold mt-0.5">▪</span>
+              <div>
+                <strong>國際美容整形外科學會 (ISAPS)</strong>：
+                <a href="https://www.isaps.org/discover/about-isaps/global-statistics/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:text-charcoal underline underline-offset-4 font-en font-medium transition-colors">
+                  ISAPS Global Survey on Aesthetic & Cosmetic Procedures Worldwide <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <span class="text-taupe block text-[11px] mt-0.5">彙整全球非侵入式與手術微整型療程年度總量與類別排名。</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-gold-deep font-bold mt-0.5">▪</span>
+              <div>
+                <strong>中華民國衛生福利部 醫事司</strong>：
+                <a href="https://dep.mohw.gov.tw/DOMA/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:text-charcoal underline underline-offset-4 font-en font-medium transition-colors">
+                  醫療機構美容醫學品質認證與醫療爭議溝通規範統計 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <span class="text-taupe block text-[11px] mt-0.5">主管機關發布之合格診所認證清單與消費者諮詢知情同意指導方針。</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-gold-deep font-bold mt-0.5">▪</span>
+              <div>
+                <strong>Grand View Research 國際研調機構</strong>：
+                <a href="https://www.grandviewresearch.com/industry-analysis/medical-aesthetics-market" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:text-charcoal underline underline-offset-4 font-en font-medium transition-colors">
+                  Medical Aesthetics Market Size, Share & Growth Forecast Report (2024-2030) <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <span class="text-taupe block text-[11px] mt-0.5">提供全球微整型、光電儀器與注射材料複合年增率之量化模型。</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-gold-deep font-bold mt-0.5">▪</span>
+              <div>
+                <strong>經濟部統計處 / 工研院產科國際所</strong>：
+                <a href="https://www.moea.gov.tw/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:text-charcoal underline underline-offset-4 font-en font-medium transition-colors">
+                  台灣生技美麗健康產業與消費者個人服務支出結構動態 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <span class="text-taupe block text-[11px] mt-0.5">國內民眾在醫學美容與個人保養品之人均年度消費統計數據。</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-gold-deep font-bold mt-0.5">▪</span>
+              <div>
+                <strong>Statista 全球統計資料庫</strong>：
+                <a href="https://www.statista.com/topics/3792/aesthetic-medicine-worldwide/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:text-charcoal underline underline-offset-4 font-en font-medium transition-colors">
+                  Cosmetic Surgery & Non-Invasive Aesthetic Medicine Industry Insights <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+                </a>
+                <span class="text-taupe block text-[11px] mt-0.5">各世代人口族群求診動機、性別分佈與消費者決策因素排行。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Work Experience Section -->
+    <!-- ============================================== -->
+    <section id="experience" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-ivory">
+      <div class="mx-auto max-w-6xl">
+        <div>
+          <p class="eyebrow text-gold-deep">WORK EXPERIENCE</p>
+          <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+          <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+            每一段服務經驗，都是理解顧客、支持諮詢工作的基礎。
+          </h2>
+        </div>
+
+        <ol class="relative mt-16 max-w-3xl border-l border-gold/60 pl-8 sm:pl-12">
+          
+          <!-- Experience 1 -->
+          <li class="relative pb-12 last:pb-0">
+            <div>
+              <span class="absolute -left-[2.05rem] top-1.5 h-3 w-3 rounded-full border border-gold bg-ivory sm:-left-[2.9rem]" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 class="font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">化妝師助理</h3>
+                <p class="font-en text-xs tracking-[0.2em] text-taupe">化妝工作室</p>
+                <span class="border border-gold px-3 py-0.5 font-en text-[0.625rem] tracking-[0.24em] text-gold-deep">目前任職</span>
+              </div>
+              <p class="mt-3 max-w-xl text-[0.9375rem] leading-loose text-charcoal/80">
+                協助化妝師完成顧客指定的妝容需求，配合現場服務流程及團隊作業，累積美容實務、顧客服務與溝通經驗。
+              </p>
+              <p class="mt-3 max-w-xl border-l border-gold/60 pl-4 text-sm leading-loose text-taupe">
+                可應用於醫美諮詢：在服務前先確認顧客想要的效果，並以清楚的語言與顧客對焦。
+              </p>
+            </div>
+          </li>
+
+          <!-- Experience 2 -->
+          <li class="relative pb-12 last:pb-0">
+            <div>
+              <span class="absolute -left-[2.05rem] top-1.5 h-3 w-3 rounded-full border border-gold bg-ivory sm:-left-[2.9rem]" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 class="font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">銷售相關工作</h3>
+                <p class="font-en text-xs tracking-[0.2em] text-taupe">百貨專櫃</p>
+              </div>
+              <p class="mt-3 max-w-xl text-[0.9375rem] leading-loose text-charcoal/80">
+                曾接觸商品銷售及顧客服務，培養產品介紹、顧客需求理解及銷售溝通能力。
+              </p>
+              <p class="mt-3 max-w-xl border-l border-gold/60 pl-4 text-sm leading-loose text-taupe">
+                可應用於醫美諮詢：向顧客說明產品或服務內容，並依其需求提供適當的資訊與建議。
+              </p>
+            </div>
+          </li>
+
+          <!-- Experience 3 -->
+          <li class="relative pb-12 last:pb-0">
+            <div>
+              <span class="absolute -left-[2.05rem] top-1.5 h-3 w-3 rounded-full border border-gold bg-ivory sm:-left-[2.9rem]" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 class="font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">助理</h3>
+                <p class="font-en text-xs tracking-[0.2em] text-taupe">髮廊</p>
+              </div>
+              <p class="mt-3 max-w-xl text-[0.9375rem] leading-loose text-charcoal/80">
+                接觸美容產業現場服務流程，培養細心、耐心與團隊合作能力。
+              </p>
+              <p class="mt-3 max-w-xl border-l border-gold/60 pl-4 text-sm leading-loose text-taupe">
+                可應用於醫美諮詢：熟悉美容現場的服務節奏，並以細心與耐心照顧每位顧客的需求。
+              </p>
+            </div>
+          </li>
+
+          <!-- Experience 4 -->
+          <li class="relative pb-12 last:pb-0">
+            <div>
+              <span class="absolute -left-[2.05rem] top-1.5 h-3 w-3 rounded-full border border-gold bg-ivory sm:-left-[2.9rem]" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 class="font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">服務相關工作</h3>
+                <p class="font-en text-xs tracking-[0.2em] text-taupe">便利商店與飲料店</p>
+              </div>
+              <p class="mt-3 max-w-xl text-[0.9375rem] leading-loose text-charcoal/80">
+                從國中時期便開始接觸服務業，累積顧客接待、現場應變與人際互動經驗。
+              </p>
+              <p class="mt-3 max-w-xl border-l border-gold/60 pl-4 text-sm leading-loose text-taupe">
+                可應用於醫美諮詢：友善接待初次到訪的顧客，並在現場快速回應顧客的疑問。
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Education Section -->
+    <!-- ============================================== -->
+    <section id="education" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-cream">
+      <div class="mx-auto max-w-6xl">
+        <div>
+          <p class="eyebrow text-gold-deep">EDUCATION</p>
+          <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+          <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+            從美容專業出發，持續拓展未來的可能。
+          </h2>
+        </div>
+
+        <div class="mt-16 grid gap-px bg-gold/40 md:grid-cols-2">
+          
+          <div class="h-full">
+            <article class="flex h-full flex-col bg-ivory p-8 sm:p-12">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-tc-serif text-2xl font-medium text-charcoal">私立光復高級中學</h3>
+              </div>
+              <span class="gold-line mt-5" aria-hidden="true"></span>
+              <p class="mt-4 font-en text-xs tracking-[0.24em] text-taupe">美容科</p>
+              <p class="mt-4 text-[0.9375rem] leading-loose text-charcoal/80">
+                從高中開始接觸美容相關學習，建立對彩妝、保養及美業的長期興趣。
+              </p>
+            </article>
+          </div>
+
+          <div class="h-full">
+            <article class="flex h-full flex-col bg-ivory p-8 sm:p-12">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-tc-serif text-2xl font-medium text-charcoal">萬能科技大學</h3>
+                <span class="shrink-0 border border-gold px-3 py-0.5 font-en text-[0.625rem] tracking-[0.24em] text-gold-deep">就讀中</span>
+              </div>
+              <span class="gold-line mt-5" aria-hidden="true"></span>
+              <p class="mt-4 font-en text-xs tracking-[0.24em] text-taupe">四技進修部｜企業管理系</p>
+              <p class="mt-4 text-[0.9375rem] leading-loose text-charcoal/80">
+                持續學習企業管理相關知識，希望能結合美容相關背景、服務經驗與行銷管理觀念，提升未來在顧客經營與業務領域的能力。
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Core Strengths Section -->
+    <!-- ============================================== -->
+    <section id="strengths" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-cream">
+      <div class="mx-auto max-w-6xl">
+        <div>
+          <p class="eyebrow text-gold-deep">CORE STRENGTHS</p>
+          <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+          <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+            以真實的服務經驗，發展適合醫美諮詢的核心能力。
+          </h2>
+        </div>
+
+        <div class="mt-16">
+          
+          <article class="group grid gap-4 border-t border-charcoal/15 py-10 transition-colors duration-500 hover:bg-ivory/60 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_18rem_1fr] md:gap-10 md:px-6">
+            <p class="en-serif text-5xl font-medium leading-none text-gold transition-colors duration-500 group-hover:text-gold-deep md:text-6xl">01</p>
+            <div>
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">CUSTOMER NEEDS</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">顧客需求理解</h3>
+            </div>
+            <p class="self-center text-[0.9375rem] leading-loose text-charcoal/80">
+              在化妝師助理工作中協助完成顧客指定的妝容需求，理解每位顧客對美的期待不同，因此會先聽清楚需求再行動。
+            </p>
+          </article>
+
+          <article class="group grid gap-4 border-t border-charcoal/15 py-10 transition-colors duration-500 hover:bg-ivory/60 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_18rem_1fr] md:gap-10 md:px-6">
+            <p class="en-serif text-5xl font-medium leading-none text-gold transition-colors duration-500 group-hover:text-gold-deep md:text-6xl">02</p>
+            <div>
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">COMMUNICATION</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">溝通表達與傾聽</h3>
+            </div>
+            <p class="self-center text-[0.9375rem] leading-loose text-charcoal/80">
+              個性健談、喜歡傾聽他人想法，曾在百貨專櫃介紹商品並與顧客溝通需求，能將資訊清楚地傳達給對方。
+            </p>
+          </article>
+
+          <article class="group grid gap-4 border-t border-charcoal/15 py-10 transition-colors duration-500 hover:bg-ivory/60 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_18rem_1fr] md:gap-10 md:px-6">
+            <p class="en-serif text-5xl font-medium leading-none text-gold transition-colors duration-500 group-hover:text-gold-deep md:text-6xl">03</p>
+            <div>
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">SERVICE ATTITUDE</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">服務態度與親和力</h3>
+            </div>
+            <p class="self-center text-[0.9375rem] leading-loose text-charcoal/80">
+              個性開朗、具親和力，從便利商店、飲料店到百貨專櫃，累積多元的顧客接待經驗，重視讓顧客感到自在。
+            </p>
+          </article>
+
+          <article class="group grid gap-4 border-t border-charcoal/15 py-10 transition-colors duration-500 hover:bg-ivory/60 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_18rem_1fr] md:gap-10 md:px-6">
+            <p class="en-serif text-5xl font-medium leading-none text-gold transition-colors duration-500 group-hover:text-gold-deep md:text-6xl">04</p>
+            <div>
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">DETAIL &amp; PATIENCE</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">細節觀察與耐心</h3>
+            </div>
+            <p class="self-center text-[0.9375rem] leading-loose text-charcoal/80">
+              在髮廊及美容現場工作中培養細心與耐心，重視服務過程中的小細節，也願意耐心回應顧客的疑問。
+            </p>
+          </article>
+
+          <article class="group grid gap-4 border-t border-charcoal/15 py-10 transition-colors duration-500 hover:bg-ivory/60 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_18rem_1fr] md:gap-10 md:px-6">
+            <p class="en-serif text-5xl font-medium leading-none text-gold transition-colors duration-500 group-hover:text-gold-deep md:text-6xl">05</p>
+            <div>
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">TEAMWORK</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">團隊合作</h3>
+            </div>
+            <p class="self-center text-[0.9375rem] leading-loose text-charcoal/80">
+              在髮廊與化妝工作室等團隊作業環境中工作，能配合現場流程與同事協作，共同完成服務。
+            </p>
+          </article>
+
+          <article class="group grid gap-4 border-t border-charcoal/15 py-10 transition-colors duration-500 hover:bg-ivory/60 sm:grid-cols-[7rem_1fr] md:grid-cols-[9rem_18rem_1fr] md:gap-10 md:px-6 border-b">
+            <p class="en-serif text-5xl font-medium leading-none text-gold transition-colors duration-500 group-hover:text-gold-deep md:text-6xl">06</p>
+            <div>
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">LEARNING &amp; ADAPTABILITY</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl">學習意願與工作適應</h3>
+            </div>
+            <p class="self-center text-[0.9375rem] leading-loose text-charcoal/80">
+              從國中起接觸多種不同類型的工作，願意熟悉新的工作環境，目前也持續就讀企業管理相關學程，保持學習的習慣。
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Professional Skills Section -->
+    <!-- ============================================== -->
+    <section id="skills" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-ivory">
+      <div class="mx-auto max-w-6xl">
+        <div>
+          <p class="eyebrow text-gold-deep">PROFESSIONAL SKILLS</p>
+          <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+          <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+            現有實務經驗中，與醫美諮詢工作相關的可轉移能力。
+          </h2>
+        </div>
+
+        <p class="mt-8 max-w-3xl text-sm leading-loose text-taupe">
+          以下為履歷中可支持的能力，不包含醫療專業資格、醫美證照或療程操作經驗。
+        </p>
+
+        <div class="mt-14 grid gap-px bg-gold/40 sm:grid-cols-2">
+          
+          <div class="h-full">
+            <section class="flex h-full flex-col bg-ivory p-8 sm:p-10">
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">BEAUTY FOUNDATION</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal">美容專業基礎</h3>
+              <span class="gold-line mt-5" aria-hidden="true"></span>
+              <ul class="mt-6 space-y-3">
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>美容科學習背景</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>化妝造型協助（化妝師助理實務）</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>美容保養與彩妝知識</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>醫學美容產業趨勢與新知的主動了解</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="h-full">
+            <section class="flex h-full flex-col bg-ivory p-8 sm:p-10">
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">CUSTOMER SERVICE &amp; SALES</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal">顧客服務與銷售</h3>
+              <span class="gold-line mt-5" aria-hidden="true"></span>
+              <ul class="mt-6 space-y-3">
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>顧客接待與現場服務</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>商品介紹與銷售溝通</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>依顧客需求提供資訊與建議</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="h-full">
+            <section class="flex h-full flex-col bg-ivory p-8 sm:p-10">
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">COMMUNICATION &amp; COLLABORATION</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal">溝通與協作</h3>
+              <span class="gold-line mt-5" aria-hidden="true"></span>
+              <ul class="mt-6 space-y-3">
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>人際溝通與傾聽</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>團隊作業與現場流程配合</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>細心、耐心的顧客照顧</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="h-full">
+            <section class="flex h-full flex-col bg-ivory p-8 sm:p-10">
+              <p class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe">LEARNING IN PROGRESS</p>
+              <h3 class="mt-2 font-tc-serif text-xl font-medium text-charcoal">持續學習中</h3>
+              <span class="gold-line mt-5" aria-hidden="true"></span>
+              <ul class="mt-6 space-y-3">
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>企業管理相關知識（就讀中）</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>行銷管理觀念（學習中）</span>
+                </li>
+                <li class="flex gap-3 text-[0.9375rem] leading-relaxed text-charcoal/80">
+                  <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold-deep" aria-hidden="true"></span>
+                  <span>醫美療程基本知識與諮詢流程（希望持續學習）</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Motivation Section -->
+    <!-- ============================================== -->
+    <section id="motivation" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-charcoal relative overflow-hidden">
+      <div class="mx-auto max-w-6xl">
+        <img src="./images/decor/motivation-arcs.svg" alt="" aria-hidden="true" class="pointer-events-none absolute right-0 top-0 hidden h-full w-1/2 object-cover opacity-60 md:block" />
+        
+        <div>
+          <p class="eyebrow text-gold">WHY MEDICAL AESTHETICS</p>
+        </div>
+        <div>
+          <h2 class="mt-8 font-tc-serif text-3xl font-medium leading-relaxed text-gold sm:text-4xl">
+            為什麼選擇醫學美容產業？
+          </h2>
+        </div>
+
+        <div class="mt-10 max-w-3xl space-y-5 text-[0.9375rem] leading-loose text-ivory/75 sm:text-base">
+          <p>我認為，醫美諮詢顧問的價值不只在於介紹療程，更在於站在顧客的角度，理解每個人不同的需求與期待。</p>
+          <p>因為自己曾以顧客身分接受醫美諮詢與療程，我更能體會顧客從諮詢、評估到恢復期間，可能產生的疑問與不安。但我也清楚，個人療程經驗並不等於醫療專業，因此希望持續學習正確的醫美資訊與諮詢技巧。</p>
+        </div>
+
+        <div class="mt-14 max-w-3xl border-t border-gold/40 pt-10">
+          <h3 class="font-en text-[0.625rem] font-medium tracking-[0.32em] text-gold uppercase">求職目標與學習方向</h3>
+          <ul class="mt-6 space-y-4">
+            <li class="flex gap-4 text-[0.9375rem] leading-loose text-ivory/85 sm:text-base">
+              <span class="mt-3 h-px w-6 shrink-0 bg-gold" aria-hidden="true"></span>
+              <span>希望投入醫學美容產業，將美容背景與服務經驗延伸到專業醫美諮詢領域。</span>
+            </li>
+            <li class="flex gap-4 text-[0.9375rem] leading-loose text-ivory/85 sm:text-base">
+              <span class="mt-3 h-px w-6 shrink-0 bg-gold" aria-hidden="true"></span>
+              <span>重視顧客需求及服務體驗，希望協助顧客在充分理解後，做出安心的選擇。</span>
+            </li>
+            <li class="flex gap-4 text-[0.9375rem] leading-loose text-ivory/85 sm:text-base">
+              <span class="mt-3 h-px w-6 shrink-0 bg-gold" aria-hidden="true"></span>
+              <span>願意學習醫美療程的基本知識與諮詢流程，並尊重醫師的專業評估。</span>
+            </li>
+            <li class="flex gap-4 text-[0.9375rem] leading-loose text-ivory/85 sm:text-base">
+              <span class="mt-3 h-px w-6 shrink-0 bg-gold" aria-hidden="true"></span>
+              <span>希望在專業醫美團隊中持續成長，成為顧客值得信賴的諮詢夥伴。</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-14 flex items-start gap-6 border-t border-gold/40 pt-10">
+          <span class="en-serif mt-1 text-4xl leading-none text-gold" aria-hidden="true">”</span>
+          <p class="max-w-2xl font-tc-serif text-lg leading-loose text-ivory sm:text-xl">
+            對美的熱情是我投入這份工作的起點，真誠溝通與持續學習，則是我不斷成長的動力。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- Contact Section -->
+    <!-- ============================================== -->
+    <section id="contact" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-cream">
+      <div class="mx-auto max-w-6xl">
+        <div class="text-center">
+          <p class="eyebrow text-gold-deep">LET'S CONNECT</p>
+          <span class="mt-4 block h-px w-12 bg-gold mx-auto" aria-hidden="true"></span>
+          <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+            期待有機會，與貴診所團隊一起交流。
+          </h2>
+          <p class="mx-auto mt-8 max-w-xl text-center text-[0.9375rem] leading-loose text-charcoal/80">
+            如果貴診所正在招募醫學美容諮詢師，期待有機會進一步說明我的背景與學習規劃。歡迎透過以下方式與我聯繫。
+          </p>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <img src="./images/decor/sprig-divider.svg" alt="" aria-hidden="true" class="h-auto w-56" />
+        </div>
+
+        <div class="mx-auto mt-14 grid max-w-3xl gap-px bg-gold/40 sm:grid-cols-3">
+          
+          <!-- Phone Card -->
+          <a href="tel:0975156613" class="group flex flex-col items-center gap-3 bg-ivory px-6 py-10 text-center transition-colors duration-500 hover:bg-charcoal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone text-gold-deep transition-colors group-hover:text-gold"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
+            <p class="font-en text-[0.625rem] tracking-[0.32em] text-taupe transition-colors group-hover:text-ivory/60">PHONE</p>
+            <p class="font-en text-sm tracking-[0.12em] text-charcoal transition-colors group-hover:text-ivory">0975156613</p>
+          </a>
+
+          <!-- Email Card -->
+          <a href="mailto:bf120902@mail.vnu.edu.tw" class="group flex flex-col items-center gap-3 bg-ivory px-6 py-10 text-center transition-colors duration-500 hover:bg-charcoal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail text-gold-deep transition-colors group-hover:text-gold"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+            <p class="font-en text-[0.625rem] tracking-[0.32em] text-taupe transition-colors group-hover:text-ivory/60">EMAIL</p>
+            <p class="break-all font-en text-xs tracking-[0.04em] text-charcoal transition-colors group-hover:text-ivory">bf120902@mail.vnu.edu.tw</p>
+          </a>
+
+          <!-- LINE ID Card -->
+          <div class="flex flex-col items-center gap-3 bg-ivory px-6 py-10 text-center">
+            <p class="font-en text-[0.625rem] tracking-[0.32em] text-gold-deep">LINE ID</p>
+            <p class="font-en text-sm tracking-[0.12em] text-charcoal">0975156613</p>
+            <button type="button" onclick="copyLineId()" class="mt-1 inline-flex items-center gap-2 border border-charcoal/60 px-4 py-2 font-en text-[0.625rem] tracking-[0.24em] text-charcoal transition-colors hover:bg-charcoal hover:text-ivory" aria-label="複製 LINE ID：0975156613">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+              <span>複製 LINE ID</span>
             </button>
           </div>
 
         </div>
+
+        <div class="mt-12 text-center">
+          <button type="button" onclick="window.print()" class="btn-outline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+            <span>下載 PDF 履歷</span>
+          </button>
+          <p class="mt-4 text-xs leading-relaxed text-taupe">
+            按下按鈕後，於列印視窗選擇「另存為 PDF」即可取得正式履歷。
+          </p>
+        </div>
+
       </div>
     </section>
-
   </main>
 
   <!-- Footer -->
-  <footer class="no-print border-t border-earth-200 bg-earth-50 py-10 px-6">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-warmgray">
-      <div class="flex items-center gap-2">
-        <span class="font-serif font-bold text-earth-800 text-sm">張雅婷 Claire Chang</span>
-        <span>•</span>
-        <span>Personal Resume Website</span>
-      </div>
-      <div>
-        設計風格：大地美學 (Warm Earth Tones Aesthetic)
-      </div>
-      <div class="text-earth-400">
-        &copy; 2026 Claire Chang. All rights reserved.
-      </div>
-    </div>
+  <footer class="screen-only bg-charcoal px-6 py-10 text-center sm:px-10 lg:px-16">
+    <p class="font-en-serif text-xl tracking-[0.24em] text-ivory/90">YT <span class="text-gold">·</span> YA TING CHANG</p>
+    <p class="mt-3 text-xs tracking-[0.1em] text-ivory/50">應徵職位：醫學美容諮詢師｜BEAUTY · EMPATHY · CONNECTION</p>
+    <p class="mt-2 font-en text-[0.625rem] tracking-[0.24em] text-ivory/30">&copy; 2026 YA TING CHANG. ALL RIGHTS RESERVED.</p>
   </footer>
+
+  <!-- Back to top button -->
+  <a href="#home" id="back-to-top" aria-label="返回頂部" class="screen-only fixed bottom-6 right-24 z-40 flex h-11 w-11 items-center justify-center border border-gold bg-ivory/90 text-charcoal shadow-sm backdrop-blur-sm transition-all hover:bg-charcoal hover:text-ivory opacity-0 pointer-events-none">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+  </a>
+
+  <!-- ============================================== -->
+  <!-- Print Stylesheet Layout (Dedicated A4 PDF Output) -->
+  <!-- ============================================== -->
+  <div id="print-resume" aria-hidden="true">
+    <header style="border-bottom:2px solid #C5AD8B;padding-bottom:10pt;margin-bottom:14pt">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div>
+          <h1 class="pr-name" style="font-weight:600;letter-spacing:0.08em;margin:0">張雅婷 <span style="font-size:14pt;letter-spacing:0.12em">YA TING CHANG</span></h1>
+          <p style="margin:4pt 0 0;font-size:11pt;color:#8C817B">應徵職位：醫學美容諮詢師</p>
+        </div>
+        <div style="text-align:right;font-size:9.5pt;line-height:1.8">
+          <p style="margin:0">Phone：0975156613</p>
+          <p style="margin:0">Email：bf120902@mail.vnu.edu.tw</p>
+          <p style="margin:0">LINE ID：0975156613</p>
+        </div>
+      </div>
+      <p style="margin:8pt 0 0;font-family:Inter, sans-serif;font-size:8pt;letter-spacing:0.3em;color:#C5AD8B">BEAUTY · EMPATHY · CONNECTION</p>
+    </header>
+
+    <section class="pr-block">
+      <h2 class="pr-section-title">個人簡介</h2>
+      <p style="margin:0">個性開朗、活潑健談、積極主動且具親和力。高中美容科背景，現任化妝師助理，並自國中起累積飲料店、便利商店、髮廊及百貨專櫃等多元服務與銷售經驗。曾以顧客身分接受醫美諮詢與療程，理解顧客的期待與不安，期待投入醫學美容諮詢工作。</p>
+    </section>
+
+    <section class="pr-block">
+      <h2 class="pr-section-title">專案成果</h2>
+      <p style="margin:0 0 4pt"><strong>2026 醫美產業市場洞察與顧客決策行為分析</strong>：結合企管商業分析思維與美業服務實務，梳理台灣非侵入式微整市場年複合成長 11.2% 之動態，深入分析 25-34 歲抗衰客群與消費者最在意的 5 大決策維度，提出諮詢師去推銷化與衛教追蹤全週期策略。</p>
+    </section>
+
+    <section class="pr-block">
+      <h2 class="pr-section-title">工作經歷</h2>
+      <p style="margin:0 0 4pt"><strong>化妝工作室｜化妝師助理</strong>（目前任職）—— 協助化妝師完成顧客指定的妝容需求，配合現場服務流程及團隊作業，累積美容實務、顧客服務與溝通經驗。</p>
+      <p style="margin:0 0 4pt"><strong>百貨專櫃｜銷售相關工作</strong> —— 曾接觸商品銷售及顧客服務，培養產品介紹、顧客需求理解及銷售溝通能力。</p>
+      <p style="margin:0 0 4pt"><strong>髮廊｜助理</strong> —— 接觸美容產業現場服務流程，培養細心、耐心與團隊合作能力。</p>
+      <p style="margin:0 0 4pt"><strong>便利商店與飲料店｜服務相關工作</strong> —— 從國中時期便開始接觸服務業，累積顧客接待、現場應變與人際互動經驗。</p>
+    </section>
+
+    <section class="pr-block">
+      <h2 class="pr-section-title">學歷</h2>
+      <p style="margin:0 0 4pt"><strong>私立光復高級中學</strong>｜美容科 —— 從高中開始接觸美容相關學習，建立對彩妝、保養及美業的長期興趣。</p>
+      <p style="margin:0 0 4pt"><strong>萬能科技大學</strong>｜四技進修部｜企業管理系（就讀中）—— 持續學習企業管理相關知識，希望能結合美容相關背景、服務經驗與行銷管理觀念，提升未來在顧客經營與業務領域的能力。</p>
+    </section>
+
+    <section class="pr-block">
+      <h2 class="pr-section-title">核心優勢與技能</h2>
+      <p style="margin:0 0 3pt"><strong>顧客需求理解</strong>：先聽清楚需求再行動，確認顧客期待。</p>
+      <p style="margin:0 0 3pt"><strong>溝通表達與傾聽</strong>：個性健談，清楚傳達資訊與衛教細節。</p>
+      <p style="margin:0 0 3pt"><strong>服務態度與親和力</strong>：多元服務經驗，讓初訪顧客感到自在安心。</p>
+      <p style="margin:0 0 3pt"><strong>美容專業基礎</strong>：美容科背景、化妝造型協助、美容保養彩妝知識、主動了解醫美新知。</p>
+    </section>
+  </div>
 
   <!-- ============================================== -->
   <!-- AI 數位履歷分身 Chatbot Widget (浮動聊天小元件) -->
+  <!-- 完美融合大地雅緻色系、呼吸微光動畫、膠囊標籤與專案跳轉 -->
   <!-- ============================================== -->
-  
-  <!-- Floating Chatbot Trigger Button & Teaser -->
-  <div id="chatbot-widget-container" class="no-print fixed bottom-6 right-6 z-50 flex flex-col items-end">
+  <div id="chatbot-widget-container" class="screen-only fixed bottom-6 right-6 z-50 flex flex-col items-end">
     
     <!-- Proactive Teaser Speech Bubble -->
     <div id="chatbot-teaser" class="mb-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-none cursor-pointer" onclick="toggleChat(true)">
-      <div class="glass-card bg-white/95 border border-earth-300 shadow-xl rounded-2xl px-4 py-2.5 text-xs text-charcoal font-medium flex items-center gap-2.5 hover:border-clay transition-all">
+      <div class="bg-ivory/95 border border-gold shadow-xl px-4 py-2.5 text-xs text-charcoal font-medium flex items-center gap-2.5 hover:border-gold-deep transition-all">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
         <span>✨ 嗨！我是<strong>雅婷的 AI 數位分身</strong>，點擊聊聊！</span>
-        <button onclick="event.stopPropagation(); dismissTeaser();" class="text-warmgray hover:text-charcoal text-xs ml-1 p-0.5">
+        <button onclick="event.stopPropagation(); dismissTeaser();" class="text-taupe hover:text-charcoal text-xs ml-1 p-0.5">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
     </div>
 
-    <!-- Floating Circular Button -->
-    <button id="chatbot-toggle-btn" onclick="toggleChat()" aria-label="打開 AI 數位履歷分身聊天視窗" class="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-earth-700 via-clay to-earth-500 text-white shadow-xl shadow-clay/30 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none pulse-glow-btn">
-      <!-- Notification green status badge -->
+    <!-- Floating Circular Trigger Button -->
+    <button id="chatbot-toggle-btn" onclick="toggleChat()" aria-label="打開 AI 數位履歷分身聊天視窗" class="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-charcoal text-ivory border-2 border-gold shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none pulse-gold-btn">
+      <!-- Status Pulse Dot -->
       <span class="absolute top-0 right-0 flex h-4 w-4">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white"></span>
+        <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-charcoal"></span>
       </span>
 
-      <!-- Icon: Robot / Sparkles -->
-      <i id="chatbot-icon-open" class="fa-solid fa-robot text-2xl sm:text-3xl transition-transform duration-300 group-hover:rotate-12"></i>
-      <i id="chatbot-icon-close" class="fa-solid fa-xmark text-2xl hidden transition-transform duration-300"></i>
+      <!-- Icons -->
+      <i id="chatbot-icon-open" class="fa-solid fa-robot text-2xl text-gold transition-transform duration-300 group-hover:rotate-12"></i>
+      <i id="chatbot-icon-close" class="fa-solid fa-xmark text-2xl text-gold hidden transition-transform duration-300"></i>
     </button>
   </div>
 
   <!-- Chatbot Window Modal -->
-  <div id="chatbot-modal" class="no-print fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[82vh] z-50 flex flex-col bg-white/95 backdrop-blur-xl border border-earth-300/80 rounded-3xl shadow-2xl shadow-earth-900/20 overflow-hidden transition-all duration-300 origin-bottom-right opacity-0 scale-95 pointer-events-none translate-y-4">
+  <div id="chatbot-modal" class="screen-only fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[82vh] z-50 flex flex-col bg-ivory/95 backdrop-blur-xl border border-gold shadow-2xl overflow-hidden transition-all duration-300 origin-bottom-right opacity-0 scale-95 pointer-events-none translate-y-4">
     
     <!-- Modal Header -->
-    <div class="bg-gradient-to-r from-earth-900 via-charcoal to-earth-800 text-white px-5 py-4 flex items-center justify-between shadow-md">
+    <div class="bg-charcoal text-ivory px-5 py-4 flex items-center justify-between border-b border-gold/40 shadow-sm">
       <div class="flex items-center gap-3">
-        <div class="relative w-10 h-10 rounded-2xl bg-earth-700/80 border border-clay/60 flex items-center justify-center text-clay shadow-inner">
-          <i class="fa-solid fa-robot text-lg text-clay"></i>
+        <div class="relative w-10 h-10 bg-ivory/10 border border-gold/60 flex items-center justify-center text-gold shadow-inner">
+          <i class="fa-solid fa-robot text-lg text-gold"></i>
           <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-charcoal"></span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h3 class="text-sm font-bold tracking-wide text-white">Claire AI 數位履歷分身</h3>
-            <span class="px-1.5 py-0.5 rounded text-[10px] bg-clay/30 text-earth-200 border border-clay/40 font-mono">Agentic</span>
+            <h3 class="text-sm font-bold tracking-wide text-ivory">張雅婷 AI 數位分身</h3>
+            <span class="px-1.5 py-0.5 text-[10px] bg-gold/20 text-gold border border-gold/40 font-mono">Consultant</span>
           </div>
-          <p class="text-[11px] text-earth-200 flex items-center gap-1.5">
+          <p class="text-[11px] text-ivory/70 flex items-center gap-1.5 mt-0.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>企管與公關專案分身 • 隨時在線</span>
+            <span>醫學美容諮詢師應徵分身 • 隨時在線</span>
           </p>
         </div>
       </div>
 
-      <!-- Action Buttons -->
+      <!-- Header Action Buttons -->
       <div class="flex items-center gap-1">
-        <button onclick="resetChat()" title="重啟對話" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-earth-300 hover:text-white transition-colors">
+        <button onclick="resetChat()" title="重啟對話" class="w-8 h-8 hover:bg-white/10 flex items-center justify-center text-ivory/70 hover:text-ivory transition-colors">
           <i class="fa-solid fa-rotate-right text-xs"></i>
         </button>
-        <button onclick="toggleChat(false)" title="關閉視窗" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-earth-300 hover:text-white transition-colors">
+        <button onclick="toggleChat(false)" title="關閉視窗" class="w-8 h-8 hover:bg-white/10 flex items-center justify-center text-ivory/70 hover:text-ivory transition-colors">
           <i class="fa-solid fa-xmark text-sm"></i>
         </button>
       </div>
     </div>
 
     <!-- Quick Question Chips Bar (膠囊標籤) -->
-    <div class="bg-earth-100/90 border-b border-earth-200/80 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
-      <span class="text-[11px] text-clay font-bold flex items-center gap-1 pl-1">
+    <div class="bg-cream/90 border-b border-gold/30 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <span class="text-[11px] text-gold-deep font-bold flex items-center gap-1 pl-1">
         <i class="fa-solid fa-bolt text-[10px]"></i>
         <span>快捷：</span>
       </span>
-      <button onclick="handleChipClick('★ 請自我介紹')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+      <button onclick="handleChipClick('★ 請自我介紹')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
         <span>★</span><span>請自我介紹</span>
       </button>
-      <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
-        <span>日</span><span>介紹你的產業分析專案</span>
+      <button onclick="handleChipClick('日 介紹醫美產業分析專案')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <span>日</span><span>介紹醫美產業分析專案</span>
       </button>
-      <button onclick="handleChipClick('你的企管核心專長')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
-        <i class="fa-solid fa-graduation-cap text-[10px]"></i><span>你的企管核心專長</span>
+      <button onclick="handleChipClick('你的醫美核心專長')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <i class="fa-solid fa-sparkles text-[10px]"></i><span>你的醫美核心專長</span>
       </button>
-      <button onclick="handleChipClick('中 如何聯絡你')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+      <button onclick="handleChipClick('中 如何聯絡你')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
         <span>中</span><span>如何聯絡你</span>
       </button>
     </div>
 
     <!-- Messages Container -->
     <div id="chatbot-messages" class="flex-1 overflow-y-auto p-4 space-y-4 text-sm scroll-smooth">
-      <!-- Dynamically populated by JavaScript -->
+      <!-- Dynamically filled by JavaScript -->
     </div>
 
     <!-- Input Bar -->
-    <div class="p-3 bg-white border-t border-earth-200/80">
-      <form id="chatbot-form" onsubmit="handleFormSubmit(event)" class="flex items-center gap-2 bg-earth-50 rounded-2xl border border-earth-300/80 px-3.5 py-1.5 focus-within:border-clay focus-within:ring-2 focus-within:ring-clay/15 transition-all">
-        <input type="text" id="chatbot-input" autocomplete="off" placeholder="詢問企管專長、專案成果、聯絡方式..." class="w-full bg-transparent text-sm text-charcoal placeholder-warmgray/60 focus:outline-none py-1">
-        <button type="submit" id="chatbot-send-btn" class="w-8 h-8 rounded-xl bg-clay text-white flex items-center justify-center hover:bg-earth-600 active:scale-95 transition-all flex-shrink-0 shadow-sm shadow-clay/20 disabled:opacity-40">
+    <div class="p-3 bg-ivory border-t border-gold/30">
+      <form id="chatbot-form" onsubmit="handleFormSubmit(event)" class="flex items-center gap-2 bg-cream/70 border border-gold/60 px-3.5 py-1.5 focus-within:border-gold-deep focus-within:ring-1 focus-within:ring-gold-deep/30 transition-all">
+        <input type="text" id="chatbot-input" autocomplete="off" placeholder="詢問醫美專案、諮詢專長、聯絡方式..." class="w-full bg-transparent text-sm text-charcoal placeholder-taupe/60 focus:outline-none py-1 font-tc">
+        <button type="submit" id="chatbot-send-btn" class="w-8 h-8 bg-charcoal text-gold flex items-center justify-center hover:bg-gold-deep hover:text-ivory active:scale-95 transition-all flex-shrink-0 disabled:opacity-40">
           <i class="fa-solid fa-paper-plane text-xs"></i>
         </button>
       </form>
-      <div class="flex items-center justify-between px-2 pt-2 text-[10px] text-earth-400">
+      <div class="flex items-center justify-between px-2 pt-2 text-[10px] text-taupe">
         <span>⚡ 純前端智慧模擬 • 免 API Key</span>
         <span>GitHub Pages Ready</span>
       </div>
@@ -859,14 +1200,15 @@
 
   </div>
 
-  <!-- Script for interactivity & AI Chatbot Widget -->
+  <!-- JavaScript Logics -->
   <script>
-    function copyEmail() {
-      const email = 'claire43900025@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        showToast('已複製 Email: ' + email);
+    // Copy functions
+    function copyLineId() {
+      const lineId = '0975156613';
+      navigator.clipboard.writeText(lineId).then(() => {
+        showToast('已複製 LINE ID: ' + lineId);
       }).catch(() => {
-        showToast('Email: ' + email);
+        showToast('LINE ID: ' + lineId);
       });
     }
 
@@ -883,16 +1225,132 @@
       }, 3000);
     }
 
-    /* =========================================================
-       AI 數位履歷分身 (Agentic AI Chatbot Widget) 核心邏輯
-       純前端 HTML5 + CSS3 + Vanilla JavaScript 實現，無需任何後端與 API Key
-       ========================================================= */
+    function toggleMobileMenu(forceState) {
+      const menu = document.getElementById('mobile-menu');
+      if (forceState !== undefined) {
+        if (forceState) menu.classList.remove('hidden');
+        else menu.classList.add('hidden');
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
 
-    // 基礎參數設定（若需要切換名稱為「大明」或其他暱稱，只需修改此處）
+    // Back to top scroll listener
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('back-to-top');
+      if (window.scrollY > 400) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+        btn.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+        btn.classList.remove('opacity-100', 'pointer-events-auto');
+      }
+    });
+
+    /* =========================================================
+       Chart.js Renderings for Medical Aesthetics Project
+       ========================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Chart Procedures (Doughnut)
+      const ctxProcedures = document.getElementById('chartProcedures');
+      if (ctxProcedures) {
+        new Chart(ctxProcedures, {
+          type: 'doughnut',
+          data: {
+            labels: ['光電雷射 (皮秒/淨膚/除斑)', '微整注射 (玻尿酸/膠原蛋白增生)', '肉毒桿菌素 (除皺/輪廓雕塑)', '電波/音波拉提 (緊緻抗衰)'],
+            datasets: [{
+              data: [34, 26, 22, 18],
+              backgroundColor: ['#C5AD8B', '#B09672', '#D9BCBA', '#8C817B'],
+              borderColor: '#F8F6F2',
+              borderWidth: 2,
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  boxWidth: 10,
+                  font: { family: "'Noto Sans TC', sans-serif", size: 11 },
+                  color: '#252525'
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return ` ${context.label}: ${context.raw}% 市場佔比`;
+                  }
+                }
+              }
+            },
+            cutout: '62%'
+          }
+        });
+      }
+
+      // 2. Chart Demographics (Bar Chart)
+      const ctxDemographics = document.getElementById('chartDemographics');
+      if (ctxDemographics) {
+        new Chart(ctxDemographics, {
+          type: 'bar',
+          data: {
+            labels: ['18-24 歲 (初試膚質)', '25-34 歲 (主力抗衰)', '35-49 歲 (輪廓拉提)', '50 歲+ (逆齡緊緻)'],
+            datasets: [{
+              label: '求診客群年齡佔比 (%)',
+              data: [14, 38, 33, 15],
+              backgroundColor: ['#D9BCBA', '#B09672', '#C5AD8B', '#8C817B'],
+              borderColor: '#252525',
+              borderWidth: 1,
+              borderRadius: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return ` 佔比: ${context.raw}%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 45,
+                ticks: {
+                  callback: function(value) { return value + '%'; },
+                  color: '#8C817B',
+                  font: { size: 10 }
+                },
+                grid: { color: 'rgba(197, 173, 139, 0.2)' }
+              },
+              x: {
+                ticks: {
+                  color: '#252525',
+                  font: { family: "'Noto Sans TC', sans-serif", size: 10 }
+                },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    });
+
+    /* =========================================================
+       Agentic AI Chatbot Widget Core Logics
+       ========================================================= */
     const BOT_CONFIG = {
-      name: "雅婷", // 履歷主人名稱，若需完全吻合範本文字可修改為 "大明"
-      welcomeMessage: "你好！我是雅婷的AI 數位分身，隨時為您介紹雅婷的企管專業與產業專案成果，想了解什麼呢？",
-      typingSpeed: 15, // 打字機每字毫秒速度 (ms)
+      name: "雅婷",
+      welcomeMessage: "你好！我是雅婷的AI 數位分身，隨時為您介紹雅婷的醫美諮詢背景、服務經歷與【醫美產業分析專案成果】，想了解什麼呢？",
+      typingSpeed: 14
     };
 
     let chatState = {
@@ -902,206 +1360,166 @@
       typingTimeout: null
     };
 
-    // 知識庫內容與結構化回應定義
     const KNOWLEDGE_BASE = {
-      // 1. 自我介紹
       intro: {
-        text: `您好！我是<strong>張雅婷 (Claire Chang)</strong>。<br><br>` +
-              `🎓 畢業於<strong>萬能科技大學 企業管理系</strong>，擁有 <strong>2 年知名特色酒吧與餐飲沙龍</strong>的品牌公關接待與 VIP 客戶關係維護實務經驗。<br><br>` +
-              `🍷 <strong>核心款待哲學</strong>：<br>` +
-              `<em>「在杯觥交錯與微醺氛圍之間，以同理心建立長遠而真摯的信任關係。」</em><br><br>` +
-              `我擅長將企管的商業數據思維與第一線款待美學結合，精通 VIP 客戶關係維護、品酒感官美學、客訴高 EQ 危機化解以及跨界活動策劃。很高興能為您介紹我的經歷！`,
+        text: `您好！我是<strong>張雅婷 (YA TING CHANG)</strong>。<br><br>` +
+              `💄 <strong>應徵職位</strong>：<strong>醫學美容諮詢師 (Aesthetic Consultant)</strong><br>` +
+              `🎓 <strong>專業背景</strong>：私立光復高級中學美容科，目前就讀萬能科技大學企業管理系（四技進修部）。<br>` +
+              `💼 <strong>實務經歷</strong>：現任<strong>化妝工作室化妝師助理</strong>，並自國中起累積百貨專櫃銷售、髮廊助理、便利商店與飲料店等多元顧客服務與人際溝通經驗。<br><br>` +
+              `✨ <strong>核心理念</strong>：<br>` +
+              `<em>「因為曾以顧客身分接受醫美諮詢與療程，我深刻體會顧客的期待與不安。傾聽需求、清楚溝通與細心服務，是讓顧客安心做出選擇的最重要基礎。」</em>`,
         actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200 grid grid-cols-2 gap-2">
-            <button onclick="scrollToSection('#about')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-earth-200 text-earth-800 text-xs font-semibold hover:bg-earth-300 transition-all">
-              <i class="fa-solid fa-user text-clay text-xs"></i>
+          <div class="mt-3 pt-3 border-t border-gold/30 grid grid-cols-2 gap-2">
+            <button onclick="scrollToSection('#about')" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-cream text-charcoal border border-gold/50 text-xs font-semibold hover:bg-gold hover:text-white transition-all">
+              <i class="fa-solid fa-user text-xs"></i>
               <span>關於雅婷</span>
             </button>
-            <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-clay text-white text-xs font-semibold hover:bg-earth-700 transition-all shadow-sm">
-              <i class="fa-solid fa-chart-line text-xs"></i>
-              <span>查看專案成果</span>
+            <button onclick="handleChipClick('日 介紹醫美產業分析專案')" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-charcoal text-gold text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-sm">
+              <i class="fa-solid fa-chart-pie text-xs"></i>
+              <span>醫美產業專案</span>
             </button>
           </div>`
       },
 
-      // 2. 產業分析與專案成果
       projects: {
-        text: `在知名特色酒吧與精緻餐酒沙龍的 2 年實務中，我主導並推動了 4 項關鍵專案成果：<br><br>` +
-              `🎯 <strong>1. VIP 貴賓關係深化專案</strong>：<br>` +
-              `建立高端常客偏好檔案（口感偏好、紀念日），客製化專屬體驗，促使<strong>常客回訪率顯著提升 30% 以上</strong>。<br><br>` +
-              `🍷 <strong>2. 品酒美學引導與餐酒推廣</strong>：<br>` +
-              `將產區風土與風味故事融入點單推薦，深入淺出介紹單一麥芽威士忌與紅白酒，<strong>有效拉高特色酒款點單率與平均客單價</strong>。<br><br>` +
-              `🛡️ <strong>3. 現場高 EQ 危機協調與口碑守護</strong>：<br>` +
-              `擔任尖峰人潮第一線溝通樞紐，柔性化解多次突發客訴與賓客衝突，持續守護店家 <strong>Google Maps 4.8 顆星</strong>高水準口碑。<br><br>` +
-              `🎉 <strong>4. 活動企劃與跨品牌聯名策劃</strong>：<br>` +
-              `統籌節慶派對、VIP 私人沙龍與品牌跨界品酒聚會之動線控管、迎賓簽到與主持互動，打造沉浸式質感體驗。<br><br>` +
-              `👇 <strong>您可以點擊下方按鈕，直接跳轉至網頁中的專案展示區深入瀏覽：</strong>`,
+        text: `📊 <strong>【2026 醫美產業市場洞察與客群決策行為分析專案】</strong><br><br>` +
+              `本專案結合<strong>企管商業數據思維</strong>與<strong>美容服務實務</strong>，針對現代醫美市場提出 4 大核心洞察：<br><br>` +
+              `📈 <strong>1. 非侵入式微整爆發（CAGR +11.2%）</strong>：<br>` +
+              `光電雷射（34%）、微整注射（26%）及電音波拉提（18%）佔據整體市場逾 76%，輕醫美保養化成為不可逆之消費趨勢。<br><br>` +
+              `🎯 <strong>2. 求診年齡下修與男性客群崛起</strong>：<br>` +
+              `25-34 歲抗初老客群佔比達 38% 成為最大主力；男性求診比例由以往 11% 快速成長至 22%。<br><br>` +
+              `🛡️ <strong>3. 消費者最大抗拒點：過度推銷（71%）</strong>：<br>` +
+              `顧客最反感強迫推銷與價格不透明。選擇診所的首要考量依序為：醫師合格認證 (88%)、諮詢師同理傾聽與無壓力溝通 (82%) 及原廠正貨防偽透明 (76%)。<br><br>` +
+              `💡 <strong>4. 諮詢師關鍵價值</strong>：<br>` +
+              `落實「去推銷化、需求精準對焦、術後黃金 72 小時追蹤」，方能建立長期穩固之顧客信賴！<br><br>` +
+              `👇 <strong>點擊下方按鈕，直接為您跳轉至首頁專案展示區，檢視完整數據圖表與權威資料來源：</strong>`,
         actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200">
-            <button onclick="scrollToSection('#experience')" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-gradient-to-r from-clay to-earth-600 text-white text-xs font-semibold hover:from-earth-600 hover:to-earth-700 transition-all shadow-md shadow-clay/20 group">
+          <div class="mt-3 pt-3 border-t border-gold/30">
+            <button onclick="scrollToSection('#projects')" class="w-full flex items-center justify-between px-4 py-2.5 bg-charcoal text-gold text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-md group border border-gold">
               <span class="flex items-center gap-2">
-                <i class="fa-solid fa-compass text-sm"></i>
-                <span>前往查看工作實務與專案展示區</span>
+                <i class="fa-solid fa-chart-line text-sm"></i>
+                <span>前往首頁【醫美產業分析專案】展示區</span>
               </span>
               <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>`
       },
 
-      // 3. 企管核心專長
       skills: {
-        text: `結合萬能科大企業管理系的商業訓練與現場實務經驗，我的 <strong>6 大企管核心專長</strong>包含：<br><br>` +
-              `✨ <strong>1. VIP 貴賓關係維護 (CRM)</strong>：常客偏好檔案、精準分層服務、高忠誠度經營。<br>` +
-              `🍷 <strong>2. 品酒美學與感官引導</strong>：餐酒搭配美學（Food & Wine Pairing）、風味故事引導。<br>` +
-              `🤝 <strong>3. 公關接待與應變協調</strong>：突發危機冷靜柔性化解、國際商務社交禮儀。<br>` +
-              `🎪 <strong>4. 活動策劃與跨界聯名</strong>：節慶包場與主題品酒會統籌、現場動線掌控。<br>` +
-              `📈 <strong>5. 企管思維與社群行銷</strong>：消費者行為心理洞察、客單價提升策略、跨部門高效溝通。<br>` +
-              `❤️ <strong>6. 高情商與個人特質</strong>：親和自然感染力、靈活抗壓臨場反應、嚴守商業隱私。`,
+        text: `雅婷所具備之<strong>醫美諮詢核心優勢與專業能力</strong>包含：<br><br>` +
+              `✨ <strong>1. 顧客需求理解</strong>：化妝師助理工作中，重視在操作前先確認顧客想要的效果，清楚對焦期待。<br>` +
+              `💬 <strong>2. 溝通表達與同理傾聽</strong>：個性健談、喜歡傾聽，百貨專櫃銷售經驗培養清楚傳達產品資訊之能力。<br>` +
+              `🌸 <strong>3. 服務親和力與耐心</strong>：從國中起接觸多元服務業，重視讓初次到訪的顧客感到自在安心。<br>` +
+              `🔍 <strong>4. 細節觀察與團隊配合</strong>：熟悉美容現場流程與團隊協作節奏，重視服務微小細節。<br>` +
+              `📚 <strong>5. 美容底蘊與持續學習</strong>：美容科背景＋企管系進修中，積極主動吸收醫美新知與行銷觀念。`,
         actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200">
-            <button onclick="scrollToSection('#skills')" class="w-full flex items-center justify-between px-4 py-2 rounded-xl bg-earth-200 text-earth-800 text-xs font-semibold hover:bg-earth-300 transition-all group">
+          <div class="mt-3 pt-3 border-t border-gold/30">
+            <button onclick="scrollToSection('#strengths')" class="w-full flex items-center justify-between px-4 py-2 bg-cream text-charcoal border border-gold/50 text-xs font-semibold hover:bg-gold hover:text-white transition-all group">
               <span class="flex items-center gap-2">
-                <i class="fa-solid fa-sparkles text-clay text-xs"></i>
-                <span>瀏覽網頁 6 大核心專長展示區</span>
+                <i class="fa-solid fa-sparkles text-gold-deep text-xs"></i>
+                <span>查看 6 大核心優勢專區</span>
               </span>
               <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
             </button>
           </div>`
       },
 
-      // 4. 如何聯絡你
       contact: {
-        text: `非常感謝您的關注！雅婷非常期待與您交流與合作：<br><br>` +
-              `✉️ <strong>電子郵件</strong>：<span class="underline font-mono">claire43900025@gmail.com</span><br>` +
-              `📍 <strong>常駐地點</strong>：台灣桃園市 (Taoyuan, Taiwan)<br>` +
-              `🚗 <strong>可出差/配合</strong>：大台北地區、新竹及各大展會活動<br>` +
-              `🤝 <strong>合作形式</strong>：全職品牌公關、專案 VIP 接待、品酒會主持與活動企劃<br><br>` +
-              `您可以直接點擊下方按鈕複製信箱或前往聯絡專區：`,
+        text: `非常期待能有機會與貴診所團隊進一步面試交流！<br><br>` +
+              `📞 <strong>聯絡電話</strong>：0975156613<br>` +
+              `✉️ <strong>電子郵件</strong>：bf120902@mail.vnu.edu.tw<br>` +
+              `💬 <strong>LINE ID</strong>：0975156613<br><br>` +
+              `您可以直接點擊下方按鈕複製 LINE ID 或跳轉至聯絡專區：`,
         actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200 grid grid-cols-2 gap-2">
-            <button onclick="copyEmail()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-earth-300 text-charcoal text-xs font-medium hover:bg-earth-100 transition-all">
-              <i class="fa-regular fa-copy text-clay text-xs"></i>
-              <span>複製 Email</span>
+          <div class="mt-3 pt-3 border-t border-gold/30 grid grid-cols-2 gap-2">
+            <button onclick="copyLineId()" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-ivory border border-gold text-charcoal text-xs font-medium hover:bg-cream transition-all">
+              <i class="fa-regular fa-copy text-gold-deep text-xs"></i>
+              <span>複製 LINE ID</span>
             </button>
-            <button onclick="scrollToSection('#contact')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-clay text-white text-xs font-semibold hover:bg-earth-700 transition-all shadow-sm">
+            <button onclick="scrollToSection('#contact')" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-charcoal text-gold text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-sm">
               <i class="fa-solid fa-paper-plane text-xs"></i>
               <span>前往聯絡專區</span>
             </button>
           </div>`
       },
 
-      // 5. 學歷背景
       education: {
-        text: `🎓 <strong>學歷背景與專業素養</strong>：<br><br>` +
-              `學校：<strong>萬能科技大學 (Vanung University)</strong><br>` +
-              `學系：<strong>企業管理系 (Department of Business Administration)</strong><br>` +
-              `學位：管理學士學位<br><br>` +
-              `在學期間專注研習<strong>消費者行為學、行銷管理、商務溝通與談判技巧</strong>，培養了嚴謹的市場洞察與跨團隊協作思維，奠定日後品牌公關與活動統籌的堅實底蘊。`,
+        text: `🎓 <strong>學歷背景</strong>：<br><br>` +
+              `• <strong>萬能科技大學</strong>｜四技進修部 企業管理系 (就讀中)<br>` +
+              `• <strong>私立光復高級中學</strong>｜美容科 (畢業)<br><br>` +
+              `高中建立彩妝、保養之專業基礎；大學進一步研習行銷管理、消費者心理與商業分析思維，為未來的醫美諮詢與顧客經營奠定扎實實力。`,
         actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200">
-            <button onclick="scrollToSection('#education')" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-earth-200 text-earth-800 text-xs font-semibold hover:bg-earth-300 transition-all">
-              <i class="fa-solid fa-building-columns text-clay text-xs"></i>
+          <div class="mt-3 pt-3 border-t border-gold/30">
+            <button onclick="scrollToSection('#education')" class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-cream text-charcoal border border-gold/50 text-xs font-semibold hover:bg-gold hover:text-white transition-all">
+              <i class="fa-solid fa-graduation-cap text-gold-deep text-xs"></i>
               <span>前往學歷背景專區</span>
             </button>
           </div>`
       },
 
-      // 6. 品酒文化
-      wine: {
-        text: `🍷 <strong>品酒美學與文化理念</strong>：<br><br>` +
-              `對雅婷而言，<strong>品酒不僅是生活品味，更是人與人之間建立深刻連結與共鳴的絕佳橋樑</strong>。<br><br>` +
-              `專長項目包含：<br>` +
-              `• 產區紅白酒風土故事與口感導引<br>` +
-              `• 單一麥芽威士忌與特色調酒推薦<br>` +
-              `• 餐酒搭配（Food & Wine Pairing）美學規劃<br>` +
-              `• 沉浸式品酒沙龍氛圍掌控與引導`,
-        actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200">
-            <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-clay text-white text-xs font-semibold hover:bg-earth-700 transition-all shadow-sm">
-              <i class="fa-solid fa-wine-glass text-xs"></i>
-              <span>查看餐酒沙龍實務專案</span>
-            </button>
-          </div>`
-      },
-
-      // 7. 預設兜底 (Fallback)
       fallback: {
-        text: `感謝您的提問！身為雅婷的 AI 數位分身，我能為您詳細解說雅婷的<strong>企管專業背景、2 年酒吧公關實務專案、核心專長及聯絡方式</strong>。<br><br>` +
-              `建議您可以點選上方快捷標籤，或直接詢問：<br>` +
+        text: `感謝您的提問！身為雅婷的 AI 數位分身，我能為您詳細解說雅婷應徵<strong>醫學美容諮詢師</strong>的背景優勢、多元服務經驗、<strong>【醫美產業分析專案】</strong>與聯絡方式。<br><br>` +
+              `建議您可以點選上方快捷標籤或詢問：<br>` +
               `• 「請自我介紹」<br>` +
-              `• 「介紹你的產業分析專案」<br>` +
-              `• 「你的企管核心專長」<br>` +
+              `• 「介紹醫美產業分析專案」<br>` +
+              `• 「你的醫美核心專長」<br>` +
               `• 「如何聯絡你」`,
         actionHtml: `
-          <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
-            <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-medium transition-colors">
+          <div class="mt-3 pt-3 border-t border-gold/30 flex flex-wrap gap-2">
+            <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 bg-ivory border border-gold/50 hover:bg-gold hover:text-white text-xs font-medium transition-colors">
               ★ 請自我介紹
             </button>
-            <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-medium transition-colors">
-              日 產業分析專案
+            <button onclick="handleChipClick('日 介紹醫美產業分析專案')" class="px-2.5 py-1 bg-ivory border border-gold/50 hover:bg-gold hover:text-white text-xs font-medium transition-colors">
+              日 醫美產業專案
             </button>
-            <button onclick="handleChipClick('中 如何聯絡你')" class="px-2.5 py-1 rounded-lg bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-medium transition-colors">
+            <button onclick="handleChipClick('中 如何聯絡你')" class="px-2.5 py-1 bg-ivory border border-gold/50 hover:bg-gold hover:text-white text-xs font-medium transition-colors">
               中 如何聯絡你
             </button>
           </div>`
       }
     };
 
-    // 意圖識別匹配引擎
     function matchIntent(input) {
       const q = input.toLowerCase().trim();
 
-      // 1. 自我介紹
-      if (q.includes('自我介紹') || q.includes('自介') || q.includes('你是誰') || q.includes('是誰') || q.includes('關於你') || q.includes('背景') || q.includes('about') || q.includes('who') || q.includes('大明') || q.includes('雅婷')) {
+      if (q.includes('自我介紹') || q.includes('自介') || q.includes('你是誰') || q.includes('是誰') || q.includes('背景') || q.includes('簡介') || q.includes('about') || q.includes('who') || q.includes('雅婷')) {
         return KNOWLEDGE_BASE.intro;
       }
 
-      // 2. 產業分析與專案成果
-      if (q.includes('專案') || q.includes('產業') || q.includes('分析') || q.includes('酒吧') || q.includes('餐酒') || q.includes('成果') || q.includes('回訪') || q.includes('經歷') || q.includes('工作') || q.includes('project') || q.includes('experience')) {
+      if (q.includes('專案') || q.includes('產業') || q.includes('分析') || q.includes('醫美專案') || q.includes('成果') || q.includes('圖表') || q.includes('市場') || q.includes('project') || q.includes('cagr')) {
         return KNOWLEDGE_BASE.projects;
       }
 
-      // 3. 企管核心專長
-      if (q.includes('專長') || q.includes('企管') || q.includes('核心') || q.includes('能力') || q.includes('技能') || q.includes('crm') || q.includes('管理') || q.includes('skill')) {
+      if (q.includes('專長') || q.includes('優勢') || q.includes('能力') || q.includes('諮詢') || q.includes('技能') || q.includes('美容') || q.includes('化妝') || q.includes('skill')) {
         return KNOWLEDGE_BASE.skills;
       }
 
-      // 4. 聯絡方式
-      if (q.includes('聯絡') || q.includes('聯繫') || q.includes('email') || q.includes('信箱') || q.includes('mail') || q.includes('電話') || q.includes('合作') || q.includes('contact') || q.includes('找你') || q.includes('面試')) {
+      if (q.includes('聯絡') || q.includes('電話') || q.includes('line') || q.includes('email') || q.includes('信箱') || q.includes('面試') || q.includes('合作') || q.includes('contact')) {
         return KNOWLEDGE_BASE.contact;
       }
 
-      // 5. 學歷
-      if (q.includes('學歷') || q.includes('學校') || q.includes('萬能') || q.includes('大學') || q.includes('科系') || q.includes('education') || q.includes('畢業')) {
+      if (q.includes('學歷') || q.includes('學校') || q.includes('萬能') || q.includes('光復') || q.includes('大學') || q.includes('高中') || q.includes('education')) {
         return KNOWLEDGE_BASE.education;
       }
 
-      // 6. 品酒
-      if (q.includes('品酒') || q.includes('酒') || q.includes('威士忌') || q.includes('葡萄酒') || q.includes('調酒') || q.includes('wine')) {
-        return KNOWLEDGE_BASE.wine;
-      }
-
-      // 7. 問好
-      if (q.includes('你好') || q.includes('嗨') || q.includes('哈囉') || q.includes('您好') || q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('早安') || q.includes('午安') || q.includes('晚安')) {
+      if (q.includes('你好') || q.includes('嗨') || q.includes('哈囉') || q.includes('您好') || q.includes('hi') || q.includes('hello')) {
         return {
-          text: `您好！很高興與您相遇。我是雅婷的 AI 數位分身，隨時可以為您解讀雅婷的企管專業、公關接待實務與各項專案成果！請隨時點選快捷標籤或提問喔 😊`,
+          text: `您好！很高興與您相遇。我是雅婷的 AI 數位分身，隨時可以為您介紹雅婷應徵醫學美容諮詢師的專業能力與【醫美產業分析專案】！請隨時點選快捷標籤提問喔 😊`,
           actionHtml: `
-            <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
-              <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-medium">
+            <div class="mt-3 pt-3 border-t border-gold/30 flex flex-wrap gap-2">
+              <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 bg-charcoal text-gold text-xs font-medium">
                 ★ 請自我介紹
               </button>
-              <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-200 text-earth-800 text-xs font-medium">
-                日 產業分析專案
+              <button onclick="handleChipClick('日 介紹醫美產業分析專案')" class="px-2.5 py-1 bg-cream border border-gold text-charcoal text-xs font-medium">
+                日 醫美產業專案
               </button>
             </div>`
         };
       }
 
-      // 8. 兜底
       return KNOWLEDGE_BASE.fallback;
     }
 
-    // HTML 分詞器（保護 HTML 標籤不被字元打字機截斷）
     function tokenizeHtml(html) {
       const tokens = [];
       let i = 0;
@@ -1124,7 +1542,6 @@
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    // 新增訪客訊息氣泡
     function appendUserMessage(text) {
       const messagesEl = document.getElementById('chatbot-messages');
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1132,30 +1549,29 @@
       const msgDiv = document.createElement('div');
       msgDiv.className = 'chat-bubble-in flex flex-col items-end';
       msgDiv.innerHTML = `
-        <div class="bg-gradient-to-r from-clay to-earth-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm shadow-sm max-w-[85%] leading-relaxed break-words">
+        <div class="bg-charcoal text-ivory border border-gold/40 px-4 py-2.5 text-sm shadow-sm max-w-[85%] leading-relaxed break-words font-tc">
           ${escapeHtml(text)}
         </div>
-        <span class="text-[10px] text-warmgray/70 mt-1 mr-1">${timeStr}</span>
+        <span class="text-[10px] text-taupe mt-1 mr-1 font-en">${timeStr}</span>
       `;
       messagesEl.appendChild(msgDiv);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    // 思考打字指示器
     function showTypingIndicator() {
       const messagesEl = document.getElementById('chatbot-messages');
       const indicator = document.createElement('div');
       indicator.id = 'chatbot-typing-indicator';
       indicator.className = 'chat-bubble-in flex items-start gap-2.5';
       indicator.innerHTML = `
-        <div class="w-8 h-8 rounded-xl bg-earth-200 text-clay flex items-center justify-center flex-shrink-0 text-xs shadow-xs">
+        <div class="w-8 h-8 bg-charcoal text-gold border border-gold/50 flex items-center justify-center flex-shrink-0 text-xs shadow-xs">
           <i class="fa-solid fa-robot"></i>
         </div>
-        <div class="bg-white border border-earth-200 rounded-2xl rounded-tl-none px-4 py-3 shadow-xs flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-clay/60 animate-bounce"></span>
-          <span class="w-2 h-2 rounded-full bg-clay/60 animate-bounce [animation-delay:0.15s]"></span>
-          <span class="w-2 h-2 rounded-full bg-clay/60 animate-bounce [animation-delay:0.3s]"></span>
-          <span class="text-xs text-warmgray ml-1.5">AI 正在組織回覆...</span>
+        <div class="bg-ivory border border-gold/40 px-4 py-3 shadow-xs flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-gold-deep animate-bounce"></span>
+          <span class="w-2 h-2 rounded-full bg-gold-deep animate-bounce [animation-delay:0.15s]"></span>
+          <span class="w-2 h-2 rounded-full bg-gold-deep animate-bounce [animation-delay:0.3s]"></span>
+          <span class="text-xs text-taupe ml-1.5 font-tc">AI 正在組織回覆...</span>
         </div>
       `;
       messagesEl.appendChild(indicator);
@@ -1167,7 +1583,6 @@
       if (el) el.remove();
     }
 
-    // 擬真打字機串流回覆
     function streamBotResponse(responseObj, onComplete) {
       const messagesEl = document.getElementById('chatbot-messages');
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -1175,15 +1590,15 @@
       const msgDiv = document.createElement('div');
       msgDiv.className = 'chat-bubble-in flex items-start gap-2.5';
       msgDiv.innerHTML = `
-        <div class="w-8 h-8 rounded-xl bg-earth-200 border border-earth-300 text-clay flex items-center justify-center flex-shrink-0 text-xs shadow-xs mt-0.5">
+        <div class="w-8 h-8 bg-charcoal text-gold border border-gold/50 flex items-center justify-center flex-shrink-0 text-xs shadow-xs mt-0.5">
           <i class="fa-solid fa-robot"></i>
         </div>
         <div class="flex-1 max-w-[88%]">
-          <div class="bg-white border border-earth-200/90 text-charcoal rounded-2xl rounded-tl-none p-4 shadow-sm text-sm leading-relaxed">
+          <div class="bg-white border border-gold/40 text-charcoal p-4 shadow-sm text-sm leading-relaxed font-tc">
             <span class="bot-text-content typing-cursor"></span>
             <div class="bot-action-container hidden transition-all duration-300"></div>
           </div>
-          <span class="text-[10px] text-warmgray/70 mt-1 ml-1 block">${timeStr} • AI 數位分身</span>
+          <span class="text-[10px] text-taupe mt-1 ml-1 block font-en">${timeStr} • AI 數位分身</span>
         </div>
       `;
       messagesEl.appendChild(msgDiv);
@@ -1224,7 +1639,6 @@
       typeNext();
     }
 
-    // 開啟/關閉聊天視窗
     function toggleChat(forceState) {
       const modal = document.getElementById('chatbot-modal');
       const iconOpen = document.getElementById('chatbot-icon-open');
@@ -1239,10 +1653,9 @@
         modal.classList.add('opacity-100', 'scale-100', 'pointer-events-auto', 'translate-y-0');
         iconOpen.classList.add('hidden');
         iconClose.classList.remove('hidden');
-        toggleBtn.classList.remove('pulse-glow-btn');
+        toggleBtn.classList.remove('pulse-gold-btn');
         dismissTeaser();
 
-        // 首次打開主動發送預設歡迎詞
         if (!chatState.hasInitialized) {
           chatState.hasInitialized = true;
           setTimeout(() => {
@@ -1252,12 +1665,12 @@
               streamBotResponse({
                 text: BOT_CONFIG.welcomeMessage,
                 actionHtml: `
-                  <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
-                    <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-medium hover:bg-earth-700 transition-colors">
+                  <div class="mt-3 pt-3 border-t border-gold/30 flex flex-wrap gap-2">
+                    <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 bg-charcoal text-gold text-xs font-medium hover:bg-gold-deep hover:text-white transition-colors">
                       ★ 請自我介紹
                     </button>
-                    <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-200 text-earth-800 text-xs font-medium hover:bg-earth-300 transition-colors">
-                      日 介紹產業專案
+                    <button onclick="handleChipClick('日 介紹醫美產業分析專案')" class="px-2.5 py-1 bg-cream border border-gold text-charcoal text-xs font-medium hover:bg-gold hover:text-white transition-colors">
+                      日 介紹醫美產業專案
                     </button>
                   </div>`
               });
@@ -1276,11 +1689,10 @@
         modal.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto', 'translate-y-0');
         iconOpen.classList.remove('hidden');
         iconClose.classList.add('hidden');
-        toggleBtn.classList.add('pulse-glow-btn');
+        toggleBtn.classList.add('pulse-gold-btn');
       }
     }
 
-    // 處理提問發送
     function handleUserSend(text) {
       if (!text || !text.trim() || chatState.isTyping) return;
       const cleanText = text.trim();
@@ -1312,19 +1724,16 @@
       handleUserSend(chipText);
     }
 
-    // 專案與段落平滑導航連動
     function scrollToSection(selector) {
       const target = document.querySelector(selector);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         
-        // 增加高亮聚焦微光外框
-        target.classList.add('ring-4', 'ring-clay/60', 'ring-offset-4', 'transition-all', 'duration-500', 'rounded-3xl');
+        target.classList.add('ring-4', 'ring-gold/70', 'ring-offset-4', 'transition-all', 'duration-500');
         setTimeout(() => {
-          target.classList.remove('ring-4', 'ring-clay/60', 'ring-offset-4');
+          target.classList.remove('ring-4', 'ring-gold/70', 'ring-offset-4');
         }, 2200);
 
-        // 手機版自動收合對話視窗，避免遮擋專案展示區
         if (window.innerWidth < 768) {
           toggleChat(false);
         }
@@ -1339,7 +1748,6 @@
       }
     }
 
-    // 重設對話
     function resetChat() {
       if (chatState.typingTimeout) {
         clearTimeout(chatState.typingTimeout);
@@ -1357,19 +1765,18 @@
         streamBotResponse({
           text: BOT_CONFIG.welcomeMessage,
           actionHtml: `
-            <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
-              <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-medium hover:bg-earth-700 transition-colors">
+            <div class="mt-3 pt-3 border-t border-gold/30 flex flex-wrap gap-2">
+              <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 bg-charcoal text-gold text-xs font-medium hover:bg-gold-deep hover:text-white transition-colors">
                 ★ 請自我介紹
               </button>
-              <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-200 text-earth-800 text-xs font-medium hover:bg-earth-300 transition-colors">
-                日 介紹產業專案
+              <button onclick="handleChipClick('日 介紹醫美產業分析專案')" class="px-2.5 py-1 bg-cream border border-gold text-charcoal text-xs font-medium hover:bg-gold hover:text-white transition-colors">
+                日 介紹醫美產業專案
               </button>
             </div>`
         });
       }, 350);
     }
 
-    // 頁面載入 1.8 秒後主動輕彈引導氣泡
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         if (!chatState.isOpen) {
