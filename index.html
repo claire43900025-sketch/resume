@@ -107,12 +107,80 @@
         color: inherit !important;
       }
     }
+
+    /* Chatbot Widget Custom Animations & Styling */
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(163, 98, 59, 0.65);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 14px rgba(163, 98, 59, 0);
+      }
+    }
+
+    .pulse-glow-btn {
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    @keyframes chatBubbleIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .chat-bubble-in {
+      animation: chatBubbleIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #chatbot-messages::-webkit-scrollbar {
+      width: 5px;
+    }
+    #chatbot-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #chatbot-messages::-webkit-scrollbar-thumb {
+      background: #D5C4B4;
+      border-radius: 9999px;
+    }
+    #chatbot-messages::-webkit-scrollbar-thumb:hover {
+      background: #BD9B82;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .typing-cursor::after {
+      content: '▋';
+      display: inline-block;
+      margin-left: 2px;
+      vertical-align: middle;
+      font-size: 0.8em;
+      color: #A3623B;
+      animation: cursorBlink 0.8s infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
   </style>
 </head>
 <body class="selection:bg-earth-200 selection:text-earth-900">
 
-  <!-- Notification Toast -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-charcoal text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+  <!-- Notification Toast (Top Right to avoid floating widget) -->
+  <div id="toast" class="fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 bg-charcoal text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium">
     <i class="fa-solid fa-circle-check text-sage-200"></i>
     <span id="toast-text">已複製到剪貼簿</span>
   </div>
@@ -443,7 +511,8 @@
       </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- Experience / Projects Section -->
+    <div id="projects" class="scroll-mt-24"></div>
     <section id="experience" class="py-20 px-6 bg-earth-100/50">
       <div class="max-w-4xl mx-auto">
         
@@ -684,7 +753,113 @@
     </div>
   </footer>
 
-  <!-- Script for interactivity -->
+  <!-- ============================================== -->
+  <!-- AI 數位履歷分身 Chatbot Widget (浮動聊天小元件) -->
+  <!-- ============================================== -->
+  
+  <!-- Floating Chatbot Trigger Button & Teaser -->
+  <div id="chatbot-widget-container" class="no-print fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    
+    <!-- Proactive Teaser Speech Bubble -->
+    <div id="chatbot-teaser" class="mb-3 transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-none cursor-pointer" onclick="toggleChat(true)">
+      <div class="glass-card bg-white/95 border border-earth-300 shadow-xl rounded-2xl px-4 py-2.5 text-xs text-charcoal font-medium flex items-center gap-2.5 hover:border-clay transition-all">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        <span>✨ 嗨！我是<strong>雅婷的 AI 數位分身</strong>，點擊聊聊！</span>
+        <button onclick="event.stopPropagation(); dismissTeaser();" class="text-warmgray hover:text-charcoal text-xs ml-1 p-0.5">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Circular Button -->
+    <button id="chatbot-toggle-btn" onclick="toggleChat()" aria-label="打開 AI 數位履歷分身聊天視窗" class="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-earth-700 via-clay to-earth-500 text-white shadow-xl shadow-clay/30 hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none pulse-glow-btn">
+      <!-- Notification green status badge -->
+      <span class="absolute top-0 right-0 flex h-4 w-4">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white"></span>
+      </span>
+
+      <!-- Icon: Robot / Sparkles -->
+      <i id="chatbot-icon-open" class="fa-solid fa-robot text-2xl sm:text-3xl transition-transform duration-300 group-hover:rotate-12"></i>
+      <i id="chatbot-icon-close" class="fa-solid fa-xmark text-2xl hidden transition-transform duration-300"></i>
+    </button>
+  </div>
+
+  <!-- Chatbot Window Modal -->
+  <div id="chatbot-modal" class="no-print fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[82vh] z-50 flex flex-col bg-white/95 backdrop-blur-xl border border-earth-300/80 rounded-3xl shadow-2xl shadow-earth-900/20 overflow-hidden transition-all duration-300 origin-bottom-right opacity-0 scale-95 pointer-events-none translate-y-4">
+    
+    <!-- Modal Header -->
+    <div class="bg-gradient-to-r from-earth-900 via-charcoal to-earth-800 text-white px-5 py-4 flex items-center justify-between shadow-md">
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-2xl bg-earth-700/80 border border-clay/60 flex items-center justify-center text-clay shadow-inner">
+          <i class="fa-solid fa-robot text-lg text-clay"></i>
+          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-charcoal"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-bold tracking-wide text-white">Claire AI 數位履歷分身</h3>
+            <span class="px-1.5 py-0.5 rounded text-[10px] bg-clay/30 text-earth-200 border border-clay/40 font-mono">Agentic</span>
+          </div>
+          <p class="text-[11px] text-earth-200 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>企管與公關專案分身 • 隨時在線</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-1">
+        <button onclick="resetChat()" title="重啟對話" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-earth-300 hover:text-white transition-colors">
+          <i class="fa-solid fa-rotate-right text-xs"></i>
+        </button>
+        <button onclick="toggleChat(false)" title="關閉視窗" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-earth-300 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Question Chips Bar (膠囊標籤) -->
+    <div class="bg-earth-100/90 border-b border-earth-200/80 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap">
+      <span class="text-[11px] text-clay font-bold flex items-center gap-1 pl-1">
+        <i class="fa-solid fa-bolt text-[10px]"></i>
+        <span>快捷：</span>
+      </span>
+      <button onclick="handleChipClick('★ 請自我介紹')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <span>★</span><span>請自我介紹</span>
+      </button>
+      <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <span>日</span><span>介紹你的產業分析專案</span>
+      </button>
+      <button onclick="handleChipClick('你的企管核心專長')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <i class="fa-solid fa-graduation-cap text-[10px]"></i><span>你的企管核心專長</span>
+      </button>
+      <button onclick="handleChipClick('中 如何聯絡你')" class="text-xs px-2.5 py-1.5 rounded-full bg-white border border-earth-300 text-charcoal hover:bg-clay hover:text-white hover:border-clay font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <span>中</span><span>如何聯絡你</span>
+      </button>
+    </div>
+
+    <!-- Messages Container -->
+    <div id="chatbot-messages" class="flex-1 overflow-y-auto p-4 space-y-4 text-sm scroll-smooth">
+      <!-- Dynamically populated by JavaScript -->
+    </div>
+
+    <!-- Input Bar -->
+    <div class="p-3 bg-white border-t border-earth-200/80">
+      <form id="chatbot-form" onsubmit="handleFormSubmit(event)" class="flex items-center gap-2 bg-earth-50 rounded-2xl border border-earth-300/80 px-3.5 py-1.5 focus-within:border-clay focus-within:ring-2 focus-within:ring-clay/15 transition-all">
+        <input type="text" id="chatbot-input" autocomplete="off" placeholder="詢問企管專長、專案成果、聯絡方式..." class="w-full bg-transparent text-sm text-charcoal placeholder-warmgray/60 focus:outline-none py-1">
+        <button type="submit" id="chatbot-send-btn" class="w-8 h-8 rounded-xl bg-clay text-white flex items-center justify-center hover:bg-earth-600 active:scale-95 transition-all flex-shrink-0 shadow-sm shadow-clay/20 disabled:opacity-40">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+      <div class="flex items-center justify-between px-2 pt-2 text-[10px] text-earth-400">
+        <span>⚡ 純前端智慧模擬 • 免 API Key</span>
+        <span>GitHub Pages Ready</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Script for interactivity & AI Chatbot Widget -->
   <script>
     function copyEmail() {
       const email = 'claire43900025@gmail.com';
@@ -699,14 +874,513 @@
       const toast = document.getElementById('toast');
       const toastText = document.getElementById('toast-text');
       toastText.innerText = text;
-      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.remove('-translate-y-24', 'opacity-0');
       toast.classList.add('translate-y-0', 'opacity-100');
       
       setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.add('-translate-y-24', 'opacity-0');
       }, 3000);
     }
+
+    /* =========================================================
+       AI 數位履歷分身 (Agentic AI Chatbot Widget) 核心邏輯
+       純前端 HTML5 + CSS3 + Vanilla JavaScript 實現，無需任何後端與 API Key
+       ========================================================= */
+
+    // 基礎參數設定（若需要切換名稱為「大明」或其他暱稱，只需修改此處）
+    const BOT_CONFIG = {
+      name: "雅婷", // 履歷主人名稱，若需完全吻合範本文字可修改為 "大明"
+      welcomeMessage: "你好！我是雅婷的AI 數位分身，隨時為您介紹雅婷的企管專業與產業專案成果，想了解什麼呢？",
+      typingSpeed: 15, // 打字機每字毫秒速度 (ms)
+    };
+
+    let chatState = {
+      isOpen: false,
+      isTyping: false,
+      hasInitialized: false,
+      typingTimeout: null
+    };
+
+    // 知識庫內容與結構化回應定義
+    const KNOWLEDGE_BASE = {
+      // 1. 自我介紹
+      intro: {
+        text: `您好！我是<strong>張雅婷 (Claire Chang)</strong>。<br><br>` +
+              `🎓 畢業於<strong>萬能科技大學 企業管理系</strong>，擁有 <strong>2 年知名特色酒吧與餐飲沙龍</strong>的品牌公關接待與 VIP 客戶關係維護實務經驗。<br><br>` +
+              `🍷 <strong>核心款待哲學</strong>：<br>` +
+              `<em>「在杯觥交錯與微醺氛圍之間，以同理心建立長遠而真摯的信任關係。」</em><br><br>` +
+              `我擅長將企管的商業數據思維與第一線款待美學結合，精通 VIP 客戶關係維護、品酒感官美學、客訴高 EQ 危機化解以及跨界活動策劃。很高興能為您介紹我的經歷！`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200 grid grid-cols-2 gap-2">
+            <button onclick="scrollToSection('#about')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-earth-200 text-earth-800 text-xs font-semibold hover:bg-earth-300 transition-all">
+              <i class="fa-solid fa-user text-clay text-xs"></i>
+              <span>關於雅婷</span>
+            </button>
+            <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-clay text-white text-xs font-semibold hover:bg-earth-700 transition-all shadow-sm">
+              <i class="fa-solid fa-chart-line text-xs"></i>
+              <span>查看專案成果</span>
+            </button>
+          </div>`
+      },
+
+      // 2. 產業分析與專案成果
+      projects: {
+        text: `在知名特色酒吧與精緻餐酒沙龍的 2 年實務中，我主導並推動了 4 項關鍵專案成果：<br><br>` +
+              `🎯 <strong>1. VIP 貴賓關係深化專案</strong>：<br>` +
+              `建立高端常客偏好檔案（口感偏好、紀念日），客製化專屬體驗，促使<strong>常客回訪率顯著提升 30% 以上</strong>。<br><br>` +
+              `🍷 <strong>2. 品酒美學引導與餐酒推廣</strong>：<br>` +
+              `將產區風土與風味故事融入點單推薦，深入淺出介紹單一麥芽威士忌與紅白酒，<strong>有效拉高特色酒款點單率與平均客單價</strong>。<br><br>` +
+              `🛡️ <strong>3. 現場高 EQ 危機協調與口碑守護</strong>：<br>` +
+              `擔任尖峰人潮第一線溝通樞紐，柔性化解多次突發客訴與賓客衝突，持續守護店家 <strong>Google Maps 4.8 顆星</strong>高水準口碑。<br><br>` +
+              `🎉 <strong>4. 活動企劃與跨品牌聯名策劃</strong>：<br>` +
+              `統籌節慶派對、VIP 私人沙龍與品牌跨界品酒聚會之動線控管、迎賓簽到與主持互動，打造沉浸式質感體驗。<br><br>` +
+              `👇 <strong>您可以點擊下方按鈕，直接跳轉至網頁中的專案展示區深入瀏覽：</strong>`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200">
+            <button onclick="scrollToSection('#experience')" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-gradient-to-r from-clay to-earth-600 text-white text-xs font-semibold hover:from-earth-600 hover:to-earth-700 transition-all shadow-md shadow-clay/20 group">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-compass text-sm"></i>
+                <span>前往查看工作實務與專案展示區</span>
+              </span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </button>
+          </div>`
+      },
+
+      // 3. 企管核心專長
+      skills: {
+        text: `結合萬能科大企業管理系的商業訓練與現場實務經驗，我的 <strong>6 大企管核心專長</strong>包含：<br><br>` +
+              `✨ <strong>1. VIP 貴賓關係維護 (CRM)</strong>：常客偏好檔案、精準分層服務、高忠誠度經營。<br>` +
+              `🍷 <strong>2. 品酒美學與感官引導</strong>：餐酒搭配美學（Food & Wine Pairing）、風味故事引導。<br>` +
+              `🤝 <strong>3. 公關接待與應變協調</strong>：突發危機冷靜柔性化解、國際商務社交禮儀。<br>` +
+              `🎪 <strong>4. 活動策劃與跨界聯名</strong>：節慶包場與主題品酒會統籌、現場動線掌控。<br>` +
+              `📈 <strong>5. 企管思維與社群行銷</strong>：消費者行為心理洞察、客單價提升策略、跨部門高效溝通。<br>` +
+              `❤️ <strong>6. 高情商與個人特質</strong>：親和自然感染力、靈活抗壓臨場反應、嚴守商業隱私。`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200">
+            <button onclick="scrollToSection('#skills')" class="w-full flex items-center justify-between px-4 py-2 rounded-xl bg-earth-200 text-earth-800 text-xs font-semibold hover:bg-earth-300 transition-all group">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-clay text-xs"></i>
+                <span>瀏覽網頁 6 大核心專長展示區</span>
+              </span>
+              <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+            </button>
+          </div>`
+      },
+
+      // 4. 如何聯絡你
+      contact: {
+        text: `非常感謝您的關注！雅婷非常期待與您交流與合作：<br><br>` +
+              `✉️ <strong>電子郵件</strong>：<span class="underline font-mono">claire43900025@gmail.com</span><br>` +
+              `📍 <strong>常駐地點</strong>：台灣桃園市 (Taoyuan, Taiwan)<br>` +
+              `🚗 <strong>可出差/配合</strong>：大台北地區、新竹及各大展會活動<br>` +
+              `🤝 <strong>合作形式</strong>：全職品牌公關、專案 VIP 接待、品酒會主持與活動企劃<br><br>` +
+              `您可以直接點擊下方按鈕複製信箱或前往聯絡專區：`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200 grid grid-cols-2 gap-2">
+            <button onclick="copyEmail()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-earth-300 text-charcoal text-xs font-medium hover:bg-earth-100 transition-all">
+              <i class="fa-regular fa-copy text-clay text-xs"></i>
+              <span>複製 Email</span>
+            </button>
+            <button onclick="scrollToSection('#contact')" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-clay text-white text-xs font-semibold hover:bg-earth-700 transition-all shadow-sm">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
+              <span>前往聯絡專區</span>
+            </button>
+          </div>`
+      },
+
+      // 5. 學歷背景
+      education: {
+        text: `🎓 <strong>學歷背景與專業素養</strong>：<br><br>` +
+              `學校：<strong>萬能科技大學 (Vanung University)</strong><br>` +
+              `學系：<strong>企業管理系 (Department of Business Administration)</strong><br>` +
+              `學位：管理學士學位<br><br>` +
+              `在學期間專注研習<strong>消費者行為學、行銷管理、商務溝通與談判技巧</strong>，培養了嚴謹的市場洞察與跨團隊協作思維，奠定日後品牌公關與活動統籌的堅實底蘊。`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200">
+            <button onclick="scrollToSection('#education')" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-earth-200 text-earth-800 text-xs font-semibold hover:bg-earth-300 transition-all">
+              <i class="fa-solid fa-building-columns text-clay text-xs"></i>
+              <span>前往學歷背景專區</span>
+            </button>
+          </div>`
+      },
+
+      // 6. 品酒文化
+      wine: {
+        text: `🍷 <strong>品酒美學與文化理念</strong>：<br><br>` +
+              `對雅婷而言，<strong>品酒不僅是生活品味，更是人與人之間建立深刻連結與共鳴的絕佳橋樑</strong>。<br><br>` +
+              `專長項目包含：<br>` +
+              `• 產區紅白酒風土故事與口感導引<br>` +
+              `• 單一麥芽威士忌與特色調酒推薦<br>` +
+              `• 餐酒搭配（Food & Wine Pairing）美學規劃<br>` +
+              `• 沉浸式品酒沙龍氛圍掌控與引導`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200">
+            <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-clay text-white text-xs font-semibold hover:bg-earth-700 transition-all shadow-sm">
+              <i class="fa-solid fa-wine-glass text-xs"></i>
+              <span>查看餐酒沙龍實務專案</span>
+            </button>
+          </div>`
+      },
+
+      // 7. 預設兜底 (Fallback)
+      fallback: {
+        text: `感謝您的提問！身為雅婷的 AI 數位分身，我能為您詳細解說雅婷的<strong>企管專業背景、2 年酒吧公關實務專案、核心專長及聯絡方式</strong>。<br><br>` +
+              `建議您可以點選上方快捷標籤，或直接詢問：<br>` +
+              `• 「請自我介紹」<br>` +
+              `• 「介紹你的產業分析專案」<br>` +
+              `• 「你的企管核心專長」<br>` +
+              `• 「如何聯絡你」`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
+            <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-medium transition-colors">
+              ★ 請自我介紹
+            </button>
+            <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-medium transition-colors">
+              日 產業分析專案
+            </button>
+            <button onclick="handleChipClick('中 如何聯絡你')" class="px-2.5 py-1 rounded-lg bg-earth-100 hover:bg-earth-200 text-earth-800 text-xs font-medium transition-colors">
+              中 如何聯絡你
+            </button>
+          </div>`
+      }
+    };
+
+    // 意圖識別匹配引擎
+    function matchIntent(input) {
+      const q = input.toLowerCase().trim();
+
+      // 1. 自我介紹
+      if (q.includes('自我介紹') || q.includes('自介') || q.includes('你是誰') || q.includes('是誰') || q.includes('關於你') || q.includes('背景') || q.includes('about') || q.includes('who') || q.includes('大明') || q.includes('雅婷')) {
+        return KNOWLEDGE_BASE.intro;
+      }
+
+      // 2. 產業分析與專案成果
+      if (q.includes('專案') || q.includes('產業') || q.includes('分析') || q.includes('酒吧') || q.includes('餐酒') || q.includes('成果') || q.includes('回訪') || q.includes('經歷') || q.includes('工作') || q.includes('project') || q.includes('experience')) {
+        return KNOWLEDGE_BASE.projects;
+      }
+
+      // 3. 企管核心專長
+      if (q.includes('專長') || q.includes('企管') || q.includes('核心') || q.includes('能力') || q.includes('技能') || q.includes('crm') || q.includes('管理') || q.includes('skill')) {
+        return KNOWLEDGE_BASE.skills;
+      }
+
+      // 4. 聯絡方式
+      if (q.includes('聯絡') || q.includes('聯繫') || q.includes('email') || q.includes('信箱') || q.includes('mail') || q.includes('電話') || q.includes('合作') || q.includes('contact') || q.includes('找你') || q.includes('面試')) {
+        return KNOWLEDGE_BASE.contact;
+      }
+
+      // 5. 學歷
+      if (q.includes('學歷') || q.includes('學校') || q.includes('萬能') || q.includes('大學') || q.includes('科系') || q.includes('education') || q.includes('畢業')) {
+        return KNOWLEDGE_BASE.education;
+      }
+
+      // 6. 品酒
+      if (q.includes('品酒') || q.includes('酒') || q.includes('威士忌') || q.includes('葡萄酒') || q.includes('調酒') || q.includes('wine')) {
+        return KNOWLEDGE_BASE.wine;
+      }
+
+      // 7. 問好
+      if (q.includes('你好') || q.includes('嗨') || q.includes('哈囉') || q.includes('您好') || q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('早安') || q.includes('午安') || q.includes('晚安')) {
+        return {
+          text: `您好！很高興與您相遇。我是雅婷的 AI 數位分身，隨時可以為您解讀雅婷的企管專業、公關接待實務與各項專案成果！請隨時點選快捷標籤或提問喔 😊`,
+          actionHtml: `
+            <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
+              <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-medium">
+                ★ 請自我介紹
+              </button>
+              <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-200 text-earth-800 text-xs font-medium">
+                日 產業分析專案
+              </button>
+            </div>`
+        };
+      }
+
+      // 8. 兜底
+      return KNOWLEDGE_BASE.fallback;
+    }
+
+    // HTML 分詞器（保護 HTML 標籤不被字元打字機截斷）
+    function tokenizeHtml(html) {
+      const tokens = [];
+      let i = 0;
+      while (i < html.length) {
+        if (html[i] === '<') {
+          const closeIdx = html.indexOf('>', i);
+          if (closeIdx !== -1) {
+            tokens.push(html.substring(i, closeIdx + 1));
+            i = closeIdx + 1;
+            continue;
+          }
+        }
+        tokens.push(html[i]);
+        i++;
+      }
+      return tokens;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // 新增訪客訊息氣泡
+    function appendUserMessage(text) {
+      const messagesEl = document.getElementById('chatbot-messages');
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'chat-bubble-in flex flex-col items-end';
+      msgDiv.innerHTML = `
+        <div class="bg-gradient-to-r from-clay to-earth-600 text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-sm shadow-sm max-w-[85%] leading-relaxed break-words">
+          ${escapeHtml(text)}
+        </div>
+        <span class="text-[10px] text-warmgray/70 mt-1 mr-1">${timeStr}</span>
+      `;
+      messagesEl.appendChild(msgDiv);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    // 思考打字指示器
+    function showTypingIndicator() {
+      const messagesEl = document.getElementById('chatbot-messages');
+      const indicator = document.createElement('div');
+      indicator.id = 'chatbot-typing-indicator';
+      indicator.className = 'chat-bubble-in flex items-start gap-2.5';
+      indicator.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-earth-200 text-clay flex items-center justify-center flex-shrink-0 text-xs shadow-xs">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="bg-white border border-earth-200 rounded-2xl rounded-tl-none px-4 py-3 shadow-xs flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-clay/60 animate-bounce"></span>
+          <span class="w-2 h-2 rounded-full bg-clay/60 animate-bounce [animation-delay:0.15s]"></span>
+          <span class="w-2 h-2 rounded-full bg-clay/60 animate-bounce [animation-delay:0.3s]"></span>
+          <span class="text-xs text-warmgray ml-1.5">AI 正在組織回覆...</span>
+        </div>
+      `;
+      messagesEl.appendChild(indicator);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('chatbot-typing-indicator');
+      if (el) el.remove();
+    }
+
+    // 擬真打字機串流回覆
+    function streamBotResponse(responseObj, onComplete) {
+      const messagesEl = document.getElementById('chatbot-messages');
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'chat-bubble-in flex items-start gap-2.5';
+      msgDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-earth-200 border border-earth-300 text-clay flex items-center justify-center flex-shrink-0 text-xs shadow-xs mt-0.5">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="flex-1 max-w-[88%]">
+          <div class="bg-white border border-earth-200/90 text-charcoal rounded-2xl rounded-tl-none p-4 shadow-sm text-sm leading-relaxed">
+            <span class="bot-text-content typing-cursor"></span>
+            <div class="bot-action-container hidden transition-all duration-300"></div>
+          </div>
+          <span class="text-[10px] text-warmgray/70 mt-1 ml-1 block">${timeStr} • AI 數位分身</span>
+        </div>
+      `;
+      messagesEl.appendChild(msgDiv);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      const textSpan = msgDiv.querySelector('.bot-text-content');
+      const actionContainer = msgDiv.querySelector('.bot-action-container');
+      const tokens = tokenizeHtml(responseObj.text);
+
+      chatState.isTyping = true;
+      let tokenIdx = 0;
+
+      function typeNext() {
+        if (tokenIdx < tokens.length) {
+          const token = tokens[tokenIdx];
+          textSpan.innerHTML += token;
+          tokenIdx++;
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+
+          if (token.startsWith('<')) {
+            typeNext();
+          } else {
+            chatState.typingTimeout = setTimeout(typeNext, BOT_CONFIG.typingSpeed);
+          }
+        } else {
+          textSpan.classList.remove('typing-cursor');
+          chatState.isTyping = false;
+
+          if (responseObj.actionHtml) {
+            actionContainer.innerHTML = responseObj.actionHtml;
+            actionContainer.classList.remove('hidden');
+          }
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          if (onComplete) onComplete();
+        }
+      }
+
+      typeNext();
+    }
+
+    // 開啟/關閉聊天視窗
+    function toggleChat(forceState) {
+      const modal = document.getElementById('chatbot-modal');
+      const iconOpen = document.getElementById('chatbot-icon-open');
+      const iconClose = document.getElementById('chatbot-icon-close');
+      const toggleBtn = document.getElementById('chatbot-toggle-btn');
+
+      const nextState = forceState !== undefined ? forceState : !chatState.isOpen;
+      chatState.isOpen = nextState;
+
+      if (chatState.isOpen) {
+        modal.classList.remove('opacity-0', 'scale-95', 'pointer-events-none', 'translate-y-4');
+        modal.classList.add('opacity-100', 'scale-100', 'pointer-events-auto', 'translate-y-0');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        toggleBtn.classList.remove('pulse-glow-btn');
+        dismissTeaser();
+
+        // 首次打開主動發送預設歡迎詞
+        if (!chatState.hasInitialized) {
+          chatState.hasInitialized = true;
+          setTimeout(() => {
+            showTypingIndicator();
+            setTimeout(() => {
+              removeTypingIndicator();
+              streamBotResponse({
+                text: BOT_CONFIG.welcomeMessage,
+                actionHtml: `
+                  <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
+                    <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-medium hover:bg-earth-700 transition-colors">
+                      ★ 請自我介紹
+                    </button>
+                    <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-200 text-earth-800 text-xs font-medium hover:bg-earth-300 transition-colors">
+                      日 介紹產業專案
+                    </button>
+                  </div>`
+              });
+            }, 450);
+          }, 200);
+        }
+
+        if (window.innerWidth >= 768) {
+          setTimeout(() => {
+            const input = document.getElementById('chatbot-input');
+            if (input) input.focus();
+          }, 300);
+        }
+      } else {
+        modal.classList.add('opacity-0', 'scale-95', 'pointer-events-none', 'translate-y-4');
+        modal.classList.remove('opacity-100', 'scale-100', 'pointer-events-auto', 'translate-y-0');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        toggleBtn.classList.add('pulse-glow-btn');
+      }
+    }
+
+    // 處理提問發送
+    function handleUserSend(text) {
+      if (!text || !text.trim() || chatState.isTyping) return;
+      const cleanText = text.trim();
+
+      const input = document.getElementById('chatbot-input');
+      if (input) input.value = '';
+
+      appendUserMessage(cleanText);
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        const responseObj = matchIntent(cleanText);
+        streamBotResponse(responseObj);
+      }, 400);
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatbot-input');
+      if (input) handleUserSend(input.value);
+    }
+
+    function handleChipClick(chipText) {
+      if (chatState.isTyping) return;
+      if (!chatState.isOpen) {
+        toggleChat(true);
+      }
+      handleUserSend(chipText);
+    }
+
+    // 專案與段落平滑導航連動
+    function scrollToSection(selector) {
+      const target = document.querySelector(selector);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+        // 增加高亮聚焦微光外框
+        target.classList.add('ring-4', 'ring-clay/60', 'ring-offset-4', 'transition-all', 'duration-500', 'rounded-3xl');
+        setTimeout(() => {
+          target.classList.remove('ring-4', 'ring-clay/60', 'ring-offset-4');
+        }, 2200);
+
+        // 手機版自動收合對話視窗，避免遮擋專案展示區
+        if (window.innerWidth < 768) {
+          toggleChat(false);
+        }
+      }
+    }
+
+    function dismissTeaser() {
+      const teaser = document.getElementById('chatbot-teaser');
+      if (teaser) {
+        teaser.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        setTimeout(() => teaser.remove(), 300);
+      }
+    }
+
+    // 重設對話
+    function resetChat() {
+      if (chatState.typingTimeout) {
+        clearTimeout(chatState.typingTimeout);
+        chatState.typingTimeout = null;
+      }
+      chatState.isTyping = false;
+      const messagesEl = document.getElementById('chatbot-messages');
+      messagesEl.innerHTML = '';
+      chatState.hasInitialized = false;
+      
+      showTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        chatState.hasInitialized = true;
+        streamBotResponse({
+          text: BOT_CONFIG.welcomeMessage,
+          actionHtml: `
+            <div class="mt-3 pt-3 border-t border-earth-200 flex flex-wrap gap-2">
+              <button onclick="handleChipClick('★ 請自我介紹')" class="px-2.5 py-1 rounded-lg bg-clay text-white text-xs font-medium hover:bg-earth-700 transition-colors">
+                ★ 請自我介紹
+              </button>
+              <button onclick="handleChipClick('日 介紹你的產業分析專案')" class="px-2.5 py-1 rounded-lg bg-earth-200 text-earth-800 text-xs font-medium hover:bg-earth-300 transition-colors">
+                日 介紹產業專案
+              </button>
+            </div>`
+        });
+      }, 350);
+    }
+
+    // 頁面載入 1.8 秒後主動輕彈引導氣泡
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        if (!chatState.isOpen) {
+          const teaser = document.getElementById('chatbot-teaser');
+          if (teaser) {
+            teaser.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            teaser.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          }
+        }
+      }, 1800);
+    });
   </script>
 </body>
 </html>
