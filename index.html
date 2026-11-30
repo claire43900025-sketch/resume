@@ -114,48 +114,61 @@
 
     /* Project Chart Card Enhancements */
     .chart-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(197, 173, 139, 0.45);
-      box-shadow: 0 10px 30px -10px rgba(37, 37, 37, 0.06);
-      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(197, 173, 139, 0.25);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 32px -8px rgba(176, 150, 114, 0.08);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .chart-card:hover {
-      border-color: #B09672;
-      box-shadow: 0 14px 35px -8px rgba(176, 150, 114, 0.18);
+      border-color: rgba(176, 150, 114, 0.45);
+      box-shadow: 0 16px 40px -8px rgba(176, 150, 114, 0.16);
+      transform: translateY(-2px);
     }
+
+    /* Fallback and utility guarantees for gold borders (prevents falling back to black/charcoal) */
+    .border-gold { border-color: #C5AD8B !important; }
+    .border-gold\/10 { border-color: rgba(197, 173, 139, 0.10) !important; }
+    .border-gold\/15 { border-color: rgba(197, 173, 139, 0.15) !important; }
+    .border-gold\/20 { border-color: rgba(197, 173, 139, 0.20) !important; }
+    .border-gold\/25 { border-color: rgba(197, 173, 139, 0.25) !important; }
+    .border-gold\/30 { border-color: rgba(197, 173, 139, 0.30) !important; }
+    .border-gold\/40 { border-color: rgba(197, 173, 139, 0.40) !important; }
+    .border-gold\/50 { border-color: rgba(197, 173, 139, 0.50) !important; }
+    .border-gold\/60 { border-color: rgba(197, 173, 139, 0.60) !important; }
   </style>
 </head>
 <body>
 
   <!-- Notification Toast (Top Right) -->
-  <div id="toast" class="screen-only fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-none border border-gold shadow-2xl flex items-center gap-3 text-xs tracking-wider font-en">
+  <div id="toast" class="screen-only fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-xl border border-gold/40 shadow-2xl flex items-center gap-3 text-xs tracking-wider font-en">
     <i class="fa-solid fa-check text-gold"></i>
     <span id="toast-text">已複製到剪貼簿</span>
   </div>
 
   <!-- Main Navigation Header -->
-  <header class="screen-only fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-ivory/85 backdrop-blur-[4px] border-b border-gold/20">
+  <header class="screen-only fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-ivory/80 backdrop-blur-md shadow-[0_2px_15px_-4px_rgba(37,37,37,0.03)] border-b border-gold/10">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10 lg:px-16">
       <a href="#home" class="group flex items-baseline gap-3" aria-label="回到頁首">
         <span class="font-en-serif text-2xl font-semibold tracking-[0.18em] text-charcoal">YT</span>
-        <span class="hidden font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe sm:inline">YA TING CHANG</span>
+        <span class="hidden font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe whitespace-nowrap sm:inline">YA TING CHANG</span>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden items-center gap-6 lg:flex" aria-label="主選單">
-        <a href="#home" class="nav-link">HOME</a>
-        <a href="#about" class="nav-link">ABOUT</a>
-        <a href="#projects" class="nav-link text-gold-deep font-semibold">PROJECTS ✦</a>
-        <a href="#experience" class="nav-link">EXPERIENCE</a>
-        <a href="#education" class="nav-link">EDUCATION</a>
-        <a href="#strengths" class="nav-link">STRENGTHS</a>
-        <a href="#skills" class="nav-link">SKILLS</a>
-        <a href="#motivation" class="nav-link">MOTIVATION</a>
-        <a href="#contact" class="nav-link">CONTACT</a>
+      <nav class="hidden items-center gap-4 xl:gap-6 lg:flex" aria-label="主選單">
+        <a href="#home" class="nav-link whitespace-nowrap">HOME</a>
+        <a href="#about" class="nav-link whitespace-nowrap">ABOUT</a>
+        <a href="#projects" class="nav-link text-gold-deep font-semibold whitespace-nowrap">PROJECTS ✦</a>
+        <a href="#experience" class="nav-link whitespace-nowrap">EXPERIENCE</a>
+        <a href="#education" class="nav-link whitespace-nowrap">EDUCATION</a>
+        <a href="#strengths" class="nav-link whitespace-nowrap">STRENGTHS</a>
+        <a href="#skills" class="nav-link whitespace-nowrap">SKILLS</a>
+        <a href="#motivation" class="nav-link whitespace-nowrap">MOTIVATION</a>
+        <a href="#contact" class="nav-link whitespace-nowrap">CONTACT</a>
       </nav>
 
       <div class="flex items-center gap-4">
-        <a href="#contact" class="hidden border border-charcoal px-5 py-2 font-en text-[0.625rem] font-medium tracking-[0.28em] text-charcoal transition-colors duration-300 hover:bg-charcoal hover:text-ivory lg:inline-block">
+        <a href="#contact" class="hidden border border-gold-deep/60 px-5 py-1.5 rounded-full font-en text-[0.625rem] font-medium tracking-[0.28em] text-charcoal transition-all duration-300 hover:bg-gold-deep hover:text-ivory hover:border-gold-deep lg:inline-block whitespace-nowrap">
           CONTACT ME
         </a>
         <!-- Mobile Menu Hamburger Button -->
@@ -166,17 +179,17 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-b border-gold/40 px-6 py-6 transition-all duration-300">
-      <nav class="flex flex-col gap-4 text-sm font-en tracking-[0.2em]">
-        <a href="#home" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">HOME</a>
-        <a href="#about" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">ABOUT</a>
-        <a href="#projects" onclick="toggleMobileMenu(false)" class="text-gold-deep font-bold py-1 border-b border-gold/15">PROJECTS (醫美產業分析)</a>
-        <a href="#experience" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">EXPERIENCE</a>
-        <a href="#education" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">EDUCATION</a>
-        <a href="#strengths" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">STRENGTHS</a>
-        <a href="#skills" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">SKILLS</a>
-        <a href="#motivation" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1 border-b border-gold/15">MOTIVATION</a>
-        <a href="#contact" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1">CONTACT</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory/95 backdrop-blur-md border-b border-gold/20 px-6 py-6 shadow-xl transition-all duration-300">
+      <nav class="flex flex-col gap-3 text-sm font-en tracking-[0.2em]">
+        <a href="#home" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">HOME</a>
+        <a href="#about" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">ABOUT</a>
+        <a href="#projects" onclick="toggleMobileMenu(false)" class="text-gold-deep font-semibold py-2 transition-colors">PROJECTS (醫美產業分析)</a>
+        <a href="#experience" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">EXPERIENCE</a>
+        <a href="#education" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">EDUCATION</a>
+        <a href="#strengths" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">STRENGTHS</a>
+        <a href="#skills" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">SKILLS</a>
+        <a href="#motivation" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">MOTIVATION</a>
+        <a href="#contact" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">CONTACT</a>
       </nav>
     </div>
   </header>
@@ -307,14 +320,14 @@
     <!-- NEW: 專案成果分享展示區塊 (Project Showcase) -->
     <!-- 專案一：醫美產業市場洞察與客群決策分析 (含資料視覺化圖表與來源超連結) -->
     <!-- ============================================== -->
-    <section id="projects" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-cream/70 border-y border-gold/30">
+    <section id="projects" class="scroll-mt-20 px-6 py-20 sm:px-10 md:py-28 lg:px-16 bg-cream/50">
       <div class="mx-auto max-w-6xl">
         
         <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gold/40 pb-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-gold/15">
           <div>
             <p class="eyebrow text-gold-deep">PROJECT SHOWCASE · 專案成果分享</p>
-            <span class="mt-4 block h-px w-12 bg-gold" aria-hidden="true"></span>
+            <span class="mt-4 block h-0.5 w-12 bg-gold/70 rounded-full" aria-hidden="true"></span>
             <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
               專案一：2026 醫美產業市場洞察與顧客決策行為分析
             </h2>
@@ -323,7 +336,7 @@
             </p>
           </div>
           <div class="flex items-center gap-3">
-            <span class="border border-gold bg-ivory px-3.5 py-1 font-en text-[0.625rem] tracking-[0.24em] text-gold-deep">
+            <span class="inline-flex items-center rounded-full bg-gold/15 border border-gold/30 px-4 py-1.5 font-en text-[0.625rem] tracking-[0.24em] text-gold-deep font-medium">
               企管分析思維 × 諮詢實務
             </span>
           </div>
@@ -337,9 +350,9 @@
               本專案立足於<strong>企管行銷分析架構</strong>與<strong>美容現場顧客服務觀察</strong>，深度剖析台灣與全球醫美產業的市場結構轉型、求診族群年輕化痛點，以及<strong>醫美諮詢師如何透過「同理傾聽、透明溝通、專業對焦」破除顧客最常面臨的決策抗拒與推銷戒心</strong>。
             </p>
           </div>
-          <div class="lg:col-span-4 bg-ivory p-6 border border-gold/50 rounded-none">
+          <div class="lg:col-span-4 bg-white/90 backdrop-blur-sm p-6 sm:p-7 rounded-2xl border border-gold/25 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.08)]">
             <p class="font-en text-[0.625rem] tracking-[0.3em] text-gold-deep font-semibold uppercase">ANALYSIS FOCUS</p>
-            <ul class="mt-3 space-y-2 text-xs font-tc-serif text-charcoal leading-relaxed">
+            <ul class="mt-3 space-y-2.5 text-xs font-tc-serif text-charcoal leading-relaxed">
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>市場規模與非侵入式療程份額</span></li>
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>求診年齡結構下修與男女比例</span></li>
               <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>消費者選擇診所之 5 大決策維度</span></li>
@@ -349,23 +362,23 @@
         </div>
 
         <!-- Metric KPI Cards -->
-        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 text-center shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:shadow-[0_8px_30px_-6px_rgba(176,150,114,0.15)] hover:border-gold/50 hover:-translate-y-1 transition-all duration-300">
             <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">11.2%</p>
             <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">市場年複合成長率 (CAGR)</p>
             <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">輕醫美與微整型引領全球</p>
           </div>
-          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+          <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 text-center shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:shadow-[0_8px_30px_-6px_rgba(176,150,114,0.15)] hover:border-gold/50 hover:-translate-y-1 transition-all duration-300">
             <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">76%+</p>
             <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">非侵入式療程佔比</p>
             <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">光電雷射與注射為主流</p>
           </div>
-          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+          <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 text-center shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:shadow-[0_8px_30px_-6px_rgba(176,150,114,0.15)] hover:border-gold/50 hover:-translate-y-1 transition-all duration-300">
             <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">38%</p>
             <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">25-34 歲主力客群</p>
             <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">年輕世代「預防抗衰」崛起</p>
           </div>
-          <div class="bg-ivory border border-gold/40 p-6 text-center hover:border-gold transition-colors">
+          <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 text-center shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:shadow-[0_8px_30px_-6px_rgba(176,150,114,0.15)] hover:border-gold/50 hover:-translate-y-1 transition-all duration-300">
             <p class="font-en text-3xl sm:text-4xl font-semibold text-gold-deep">71%</p>
             <p class="mt-2 font-tc-serif text-sm font-medium text-charcoal">顧客最抗拒推銷壓力</p>
             <p class="mt-1 font-en text-[0.625rem] text-taupe tracking-wider">凸顯同理傾聽之核心價值</p>
@@ -376,8 +389,8 @@
         <div class="mt-12 grid md:grid-cols-2 gap-8">
           
           <!-- Chart Card 1: 療程項目市場分佈 -->
-          <div class="chart-card p-6 sm:p-8 bg-ivory">
-            <div class="flex items-baseline justify-between border-b border-gold/25 pb-3">
+          <div class="chart-card p-6 sm:p-8">
+            <div class="flex items-baseline justify-between border-b border-gold/15 pb-4">
               <div>
                 <span class="font-en text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep">FIGURE 01 · MARKET SHARE</span>
                 <h3 class="font-tc-serif text-lg font-medium text-charcoal mt-1">熱門非侵入式/微整療程市場佔比</h3>
@@ -390,7 +403,7 @@
             <div class="relative mt-6 aspect-[4/3] w-full flex items-center justify-center">
               <canvas id="chartProcedures"></canvas>
             </div>
-            <div class="mt-4 pt-3 border-t border-gold/20 flex flex-wrap justify-between text-[11px] text-taupe">
+            <div class="mt-4 pt-3.5 border-t border-gold/15 flex flex-wrap justify-between text-[11px] text-taupe">
               <span>● 光電雷射 (34%)</span>
               <span>● 微整注射 (26%)</span>
               <span>● 肉毒桿菌 (22%)</span>
@@ -399,8 +412,8 @@
           </div>
 
           <!-- Chart Card 2: 客群年齡結構分佈 -->
-          <div class="chart-card p-6 sm:p-8 bg-ivory">
-            <div class="flex items-baseline justify-between border-b border-gold/25 pb-3">
+          <div class="chart-card p-6 sm:p-8">
+            <div class="flex items-baseline justify-between border-b border-gold/15 pb-4">
               <div>
                 <span class="font-en text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep">FIGURE 02 · DEMOGRAPHICS</span>
                 <h3 class="font-tc-serif text-lg font-medium text-charcoal mt-1">醫美求診客群年齡分佈與求診訴求</h3>
@@ -413,7 +426,7 @@
             <div class="relative mt-6 aspect-[4/3] w-full flex items-center justify-center">
               <canvas id="chartDemographics"></canvas>
             </div>
-            <div class="mt-4 pt-3 border-t border-gold/20 flex flex-wrap justify-between text-[11px] text-taupe">
+            <div class="mt-4 pt-3.5 border-t border-gold/15 flex flex-wrap justify-between text-[11px] text-taupe">
               <span>18-24 歲 (14%)</span>
               <span>25-34 歲 (38%)</span>
               <span>35-49 歲 (33%)</span>
@@ -424,8 +437,8 @@
         </div>
 
         <!-- Decision Drivers Progress Comparison -->
-        <div class="mt-8 bg-ivory border border-gold/40 p-6 sm:p-10">
-          <div class="border-b border-gold/25 pb-4">
+        <div class="mt-10 bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/25 p-6 sm:p-10 shadow-[0_6px_28px_-6px_rgba(176,150,114,0.08)]">
+          <div class="border-b border-gold/15 pb-4">
             <span class="font-en text-[0.625rem] font-medium tracking-[0.28em] text-gold-deep">DECISION DRIVERS</span>
             <h3 class="font-tc-serif text-xl font-medium text-charcoal mt-1">
               消費者選擇醫美診所之關鍵決策考量 (Top 5 Factors)
@@ -442,8 +455,8 @@
                 <span class="font-medium">1. 醫師專業合格資歷與原廠操作認證</span>
                 <span class="font-en text-gold-deep font-semibold">88%</span>
               </div>
-              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
-                <div class="h-full bg-gold-deep transition-all duration-1000" style="width: 88%;"></div>
+              <div class="h-2 w-full bg-cream rounded-full overflow-hidden">
+                <div class="h-full bg-gold-deep rounded-full transition-all duration-1000" style="width: 88%;"></div>
               </div>
             </div>
             <!-- Item 2 -->
@@ -452,8 +465,8 @@
                 <span class="font-medium">2. 諮詢師專業度與同理傾聽態度（說明清楚、無強迫推銷感）</span>
                 <span class="font-en text-gold-deep font-semibold">82%</span>
               </div>
-              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
-                <div class="h-full bg-gold transition-all duration-1000" style="width: 82%;"></div>
+              <div class="h-2 w-full bg-cream rounded-full overflow-hidden">
+                <div class="h-full bg-gold rounded-full transition-all duration-1000" style="width: 82%;"></div>
               </div>
             </div>
             <!-- Item 3 -->
@@ -462,8 +475,8 @@
                 <span class="font-medium">3. 療程項目與價格透明度（原廠正貨防偽標籤驗證）</span>
                 <span class="font-en text-gold-deep font-semibold">76%</span>
               </div>
-              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
-                <div class="h-full bg-gold-deep transition-all duration-1000" style="width: 76%;"></div>
+              <div class="h-2 w-full bg-cream rounded-full overflow-hidden">
+                <div class="h-full bg-gold-deep rounded-full transition-all duration-1000" style="width: 76%;"></div>
               </div>
             </div>
             <!-- Item 4 -->
@@ -472,8 +485,8 @@
                 <span class="font-medium">4. 完善術後追蹤衛教與主動關懷安心機制</span>
                 <span class="font-en text-gold-deep font-semibold">71%</span>
               </div>
-              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
-                <div class="h-full bg-gold transition-all duration-1000" style="width: 71%;"></div>
+              <div class="h-2 w-full bg-cream rounded-full overflow-hidden">
+                <div class="h-full bg-gold rounded-full transition-all duration-1000" style="width: 71%;"></div>
               </div>
             </div>
             <!-- Item 5 -->
@@ -482,8 +495,8 @@
                 <span class="font-medium">5. 網路真實評價與素人口碑案例分享</span>
                 <span class="font-en text-gold-deep font-semibold">64%</span>
               </div>
-              <div class="h-2 w-full bg-cream rounded-none overflow-hidden">
-                <div class="h-full bg-taupe/60 transition-all duration-1000" style="width: 64%;"></div>
+              <div class="h-2 w-full bg-cream rounded-full overflow-hidden">
+                <div class="h-full bg-taupe/60 rounded-full transition-all duration-1000" style="width: 64%;"></div>
               </div>
             </div>
           </div>
@@ -491,21 +504,21 @@
 
         <!-- Strategic Takeaways for Aesthetic Consultants -->
         <div class="mt-8 grid sm:grid-cols-3 gap-6">
-          <div class="p-6 bg-ivory border border-gold/30">
+          <div class="p-6 sm:p-7 bg-white/85 backdrop-blur-sm rounded-2xl border border-gold/20 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:border-gold/45 hover:shadow-[0_8px_25px_-6px_rgba(176,150,114,0.12)] hover:-translate-y-1 transition-all duration-300">
             <span class="font-en-serif text-2xl font-medium text-gold-deep">01</span>
             <h4 class="font-tc-serif text-base font-medium text-charcoal mt-2">去推銷化，重塑諮詢安全感</h4>
             <p class="mt-2 text-xs text-charcoal/75 leading-relaxed font-tc">
               以傾聽顧客在意困擾為先，不過度推銷高價套裝，協助顧客在完全理解療程效果與適應症後安心決策。
             </p>
           </div>
-          <div class="p-6 bg-ivory border border-gold/30">
+          <div class="p-6 sm:p-7 bg-white/85 backdrop-blur-sm rounded-2xl border border-gold/20 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:border-gold/45 hover:shadow-[0_8px_25px_-6px_rgba(176,150,114,0.12)] hover:-translate-y-1 transition-all duration-300">
             <span class="font-en-serif text-2xl font-medium text-gold-deep">02</span>
             <h4 class="font-tc-serif text-base font-medium text-charcoal mt-2">透明說明與原廠防偽正貨</h4>
             <p class="mt-2 text-xs text-charcoal/75 leading-relaxed font-tc">
               清楚向顧客展示原廠外盒防偽標籤、探頭發數與未拆封針劑，以高度透明性破除假貨與水貨疑慮。
             </p>
           </div>
-          <div class="p-6 bg-ivory border border-gold/30">
+          <div class="p-6 sm:p-7 bg-white/85 backdrop-blur-sm rounded-2xl border border-gold/20 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] hover:border-gold/45 hover:shadow-[0_8px_25px_-6px_rgba(176,150,114,0.12)] hover:-translate-y-1 transition-all duration-300">
             <span class="font-en-serif text-2xl font-medium text-gold-deep">03</span>
             <h4 class="font-tc-serif text-base font-medium text-charcoal mt-2">術後黃金 72 小時關懷閉環</h4>
             <p class="mt-2 text-xs text-charcoal/75 leading-relaxed font-tc">
@@ -515,7 +528,7 @@
         </div>
 
         <!-- Authoritative Data Sources with Clickable Hyperlinks -->
-        <div class="mt-12 p-6 sm:p-8 bg-ivory border border-gold/50">
+        <div class="mt-10 p-6 sm:p-8 bg-white/75 backdrop-blur-sm rounded-2xl border border-gold/20 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.05)]">
           <div class="flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-link text-gold-deep"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
             <h4 class="font-tc-serif text-sm font-semibold tracking-wider text-charcoal">
@@ -578,6 +591,235 @@
               </div>
             </li>
           </ul>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 專案二：醫美診所商業經營損益兩平 (Break-Even) × 獲利敏感度動態試算機 -->
+        <!-- ============================================== -->
+        <div id="project-calculator" class="mt-20 pt-16 border-t border-gold/25">
+          
+          <!-- Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-gold/15">
+            <div>
+              <p class="eyebrow text-gold-deep">PROJECT SHOWCASE 02 · 財務決策與獲利模型</p>
+              <span class="mt-4 block h-0.5 w-12 bg-gold/70 rounded-full" aria-hidden="true"></span>
+              <h2 class="mt-6 font-tc-serif text-2xl font-medium leading-relaxed sm:text-3xl lg:text-4xl text-charcoal">
+                專案二：醫美診所商業經營損益兩平（Break-Even）× 獲利敏感度動態試算機
+              </h2>
+              <p class="mt-2 font-en text-xs tracking-[0.24em] text-taupe">
+                CLINICAL FINANCIAL DECISION & BREAK-EVEN SENSITIVITY CALCULATOR
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center rounded-full bg-gold/15 border border-gold/30 px-4 py-1.5 font-en text-[0.625rem] tracking-[0.24em] text-gold-deep font-medium">
+                企管財務分析 × 獲利動態模擬
+              </span>
+              <a href="./calculator.html" target="_blank" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold-deep text-white hover:bg-gold transition-all text-xs font-medium shadow-sm hover:shadow-md">
+                <span>開啟全螢幕獨立工具</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project Intro Narrative -->
+          <div class="mt-10 grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 text-[0.9375rem] leading-loose text-charcoal/85 space-y-4">
+              <p>
+                身為具備企業管理背景的醫美諮詢顧問，除了前線的傾聽溝通與衛教陪伴外，更需具備<strong>經營成本意識與商業獲利思維</strong>。
+                本專案模擬醫美診所真實門市營運情境（月固定租金、全職員工薪資與水電雜費共 <strong>NT$ 120,000</strong>；商品/療程體驗平均售價 <strong>NT$ 150</strong>；單位變動成本 <strong>NT$ 60</strong>）。
+                透過<strong>即時參數滑桿連動</strong>、<strong>三大財務 KPI 卡片</strong>、<strong>Chart.js 損益交叉圖表</strong>與<strong>智能企管經營處方箋</strong>，協助經營者與諮詢團隊快速掌握門診量能與獲利安全防線。
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-white/90 backdrop-blur-sm p-6 sm:p-7 rounded-2xl border border-gold/25 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.08)]">
+              <p class="font-en text-[0.625rem] tracking-[0.3em] text-gold-deep font-semibold uppercase">CORE HIGHLIGHTS</p>
+              <ul class="mt-3 space-y-2.5 text-xs font-tc-serif text-charcoal leading-relaxed">
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>4 維度即時參數雙向連動控制面板</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>三大核心 KPI 卡片與安全邊際率分析</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>Chart.js 總營收 vs 總成本動態交叉線</span></li>
+                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>情境壓力測試與智能經營白話處方箋</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3 Core KPI Cards + Safety Margin -->
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- KPI 1 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-gold">
+              <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">損益兩平銷售量</span>
+              <div class="mt-2">
+                <span id="p2-kpi-be-volume" class="font-en text-3xl font-semibold text-charcoal">1,334</span>
+                <span class="text-xs text-taupe ml-1">件 / 月</span>
+              </div>
+              <p class="mt-2 text-xs text-charcoal/60">達成損益平衡需施作之最低總量</p>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-gold-deep">
+              <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">損益兩平營業額</span>
+              <div class="mt-2">
+                <span class="text-xs font-en text-gold-deep font-semibold">NT$</span>
+                <span id="p2-kpi-be-revenue" class="font-en text-3xl font-semibold text-charcoal">200,000</span>
+              </div>
+              <p class="mt-2 text-xs text-charcoal/60">平衡點對應之每月門市基本營業額</p>
+            </div>
+
+            <!-- KPI 3 -->
+            <div id="p2-profit-card" class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-emerald-500">
+              <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">預估月淨利潤 / 虧損</span>
+              <div class="mt-2">
+                <span class="text-xs font-en font-semibold text-taupe">NT$</span>
+                <span id="p2-kpi-net-profit" class="font-en text-3xl font-semibold text-emerald-600">+60,000</span>
+              </div>
+              <p id="p2-profit-status" class="mt-2 text-xs text-emerald-700 font-medium">預估當月處於獲利狀態</p>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-taupe">
+              <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">安全邊際率</span>
+              <div class="mt-2">
+                <span id="p2-kpi-safety-margin" class="font-en text-3xl font-semibold text-charcoal">33.3%</span>
+              </div>
+              <div class="mt-2 w-full bg-cream rounded-full h-1.5 overflow-hidden">
+                <div id="p2-safety-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 33.3%;"></div>
+              </div>
+              <p id="p2-safety-desc" class="mt-2 text-xs text-charcoal/60">銷量可容許下滑安全緩衝比率</p>
+            </div>
+          </div>
+
+          <!-- Dynamic Smart Advice Banner -->
+          <div id="p2-advice-banner" class="mt-6 p-6 rounded-2xl border border-gold/25 bg-white/90 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-gold-deep">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold-deep flex-shrink-0 flex items-center justify-center text-lg mt-0.5">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-semibold tracking-wider text-charcoal uppercase font-tc">
+                    即時企管經營動態建議 (Executive Advisory)
+                  </h3>
+                  <span id="p2-advice-tag" class="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-700">
+                    營運健康
+                  </span>
+                </div>
+                <p id="p2-advice-text" class="mt-2 text-xs sm:text-sm text-charcoal/85 leading-relaxed font-tc">
+                  目前預估銷售量高於損益兩平點 33.3%，每售出一件可貢獻 NT$ 90 邊際毛利。建議可維持目前價格架構，並將部分獲利投入數位口碑宣傳以鞏固市佔。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls and Chart Workspace -->
+          <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Controls Panel -->
+            <div class="lg:col-span-5 bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/25 p-6 sm:p-8 shadow-[0_4px_24px_-6px_rgba(176,150,114,0.07)]">
+              <div class="flex items-center justify-between border-b border-gold/15 pb-4 mb-6">
+                <h3 class="font-tc-serif text-lg font-medium text-charcoal">即時參數控制面板</h3>
+                <span class="text-[11px] text-gold-deep font-en font-medium px-2.5 py-0.5 bg-gold/10 rounded-full">REAL-TIME</span>
+              </div>
+
+              <div class="space-y-5">
+                <!-- Param 1 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-baseline text-xs font-medium text-charcoal">
+                    <span>每月固定成本 (Fixed Cost)</span>
+                    <span class="font-en text-gold-deep font-semibold">NT$ <span id="p2-val-fixed">120,000</span></span>
+                  </div>
+                  <input type="range" id="p2-slider-fixed" min="10000" max="500000" step="5000" value="120000" class="w-full accent-gold-deep h-1.5 bg-cream rounded-full cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-taupe font-en">
+                    <span>NT$ 10k</span>
+                    <span>租金、全職員工薪資、水電</span>
+                    <span>NT$ 500k</span>
+                  </div>
+                </div>
+
+                <!-- Param 2 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-baseline text-xs font-medium text-charcoal">
+                    <span>平均商品/療程售價 (Price)</span>
+                    <span class="font-en text-gold-deep font-semibold">NT$ <span id="p2-val-price">150</span></span>
+                  </div>
+                  <input type="range" id="p2-slider-price" min="50" max="1000" step="10" value="150" class="w-full accent-gold-deep h-1.5 bg-cream rounded-full cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-taupe font-en">
+                    <span>NT$ 50</span>
+                    <span>每件商品或體驗項目單價</span>
+                    <span>NT$ 1,000</span>
+                  </div>
+                </div>
+
+                <!-- Param 3 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-baseline text-xs font-medium text-charcoal">
+                    <span>單位變動成本 (Variable Cost)</span>
+                    <span class="font-en text-gold-deep font-semibold">NT$ <span id="p2-val-vc">60</span></span>
+                  </div>
+                  <input type="range" id="p2-slider-vc" min="10" max="600" step="5" value="60" class="w-full accent-gold-deep h-1.5 bg-cream rounded-full cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-taupe font-en">
+                    <span>NT$ 10</span>
+                    <span>食材耗材包材、分攤運費</span>
+                    <span>NT$ 600</span>
+                  </div>
+                </div>
+
+                <!-- Param 4 -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-baseline text-xs font-medium text-charcoal">
+                    <span>預估月銷售量 (Volume)</span>
+                    <span class="font-en text-gold-deep font-semibold"><span id="p2-val-vol">2,000</span> 件</span>
+                  </div>
+                  <input type="range" id="p2-slider-vol" min="200" max="6000" step="50" value="2000" class="w-full accent-gold-deep h-1.5 bg-cream rounded-full cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-taupe font-en">
+                    <span>200 件</span>
+                    <span>預估每月成交件數</span>
+                    <span>6,000 件</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick stats -->
+              <div class="mt-6 pt-4 border-t border-gold/15 text-xs text-charcoal/75 space-y-2 bg-cream/30 p-3 rounded-xl font-tc">
+                <div class="flex justify-between">
+                  <span>單位邊際貢獻：</span>
+                  <span id="p2-stat-margin" class="font-en font-semibold text-gold-deep">NT$ 90</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>邊際貢獻率：</span>
+                  <span id="p2-stat-ratio" class="font-en font-semibold text-charcoal">60.0%</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>預估總營收：</span>
+                  <span id="p2-stat-rev" class="font-en font-semibold text-charcoal">NT$ 300,000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart Panel -->
+            <div class="lg:col-span-7 chart-card p-6 sm:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gold/15 pb-4 mb-4">
+                <div>
+                  <span class="font-en text-[0.625rem] font-semibold tracking-widest text-gold-deep uppercase">BREAK-EVEN CHART</span>
+                  <h3 class="font-tc-serif text-lg font-medium text-charcoal mt-0.5">總營收 vs 總成本互動交叉折線圖</h3>
+                </div>
+                <div class="flex items-center gap-3 text-xs">
+                  <span class="inline-flex items-center gap-1.5 text-charcoal font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-gold-deep"></span> 總營收
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-charcoal font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> 總成本
+                  </span>
+                </div>
+              </div>
+
+              <div class="relative w-full aspect-[16/10]">
+                <canvas id="breakEvenChartProject2"></canvas>
+              </div>
+
+              <p class="mt-4 text-[11px] text-taupe text-center">
+                ● 兩線交叉處為損益平衡點。點擊上方「開啟全螢幕獨立工具」可體驗敏感度情境壓力測試矩陣。
+              </p>
+            </div>
+
+          </div>
         </div>
 
       </div>
@@ -1342,6 +1584,222 @@
           }
         });
       }
+
+      // 3. Project 2: Break-Even Chart & Real-Time Reactivity
+      const p2Canvas = document.getElementById('breakEvenChartProject2');
+      if (p2Canvas) {
+        let p2Chart = null;
+        let p2State = {
+          fixedCost: 120000,
+          price: 150,
+          variableCost: 60,
+          volume: 2000
+        };
+
+        function p2Format(num) {
+          return Math.round(num).toLocaleString('zh-TW');
+        }
+
+        function updateProject2() {
+          const fixed = p2State.fixedCost;
+          const price = p2State.price;
+          const vc = p2State.variableCost;
+          const vol = p2State.volume;
+
+          document.getElementById('p2-val-fixed').textContent = p2Format(fixed);
+          document.getElementById('p2-val-price').textContent = p2Format(price);
+          document.getElementById('p2-val-vc').textContent = p2Format(vc);
+          document.getElementById('p2-val-vol').textContent = p2Format(vol);
+
+          const unitMargin = price - vc;
+          const marginRatio = price > 0 ? (unitMargin / price) * 100 : 0;
+          let beVol = unitMargin > 0 ? Math.ceil(fixed / unitMargin) : Infinity;
+          let beRev = beVol < Infinity ? beVol * price : Infinity;
+
+          const totalRev = vol * price;
+          const totalCost = fixed + (vol * vc);
+          const netProfit = totalRev - totalCost;
+
+          let safetyMargin = 0;
+          if (unitMargin > 0 && beVol < Infinity) {
+            safetyMargin = ((vol - beVol) / vol) * 100;
+          }
+
+          // Update KPI 1
+          const elBeVol = document.getElementById('p2-kpi-be-volume');
+          elBeVol.textContent = beVol < Infinity ? p2Format(beVol) : '無法損平';
+
+          // Update KPI 2
+          const elBeRev = document.getElementById('p2-kpi-be-revenue');
+          elBeRev.textContent = beRev < Infinity ? p2Format(beRev) : '單價低於成本';
+
+          // Update KPI 3 (Profit/Loss)
+          const elProfit = document.getElementById('p2-kpi-net-profit');
+          const elCard = document.getElementById('p2-profit-card');
+          const elStatus = document.getElementById('p2-profit-status');
+
+          if (netProfit >= 0) {
+            elProfit.textContent = `+${p2Format(netProfit)}`;
+            elProfit.className = 'font-en text-3xl font-semibold text-emerald-600';
+            elCard.className = 'bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-emerald-500';
+            elStatus.textContent = '預估當月處於獲利狀態';
+            elStatus.className = 'mt-2 text-xs text-emerald-700 font-medium';
+          } else {
+            elProfit.textContent = `-${p2Format(Math.abs(netProfit))}`;
+            elProfit.className = 'font-en text-3xl font-semibold text-rose-600';
+            elCard.className = 'bg-white/90 backdrop-blur-sm rounded-2xl border border-gold/20 p-6 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-rose-500';
+            elStatus.textContent = '預估當月處於虧損狀態';
+            elStatus.className = 'mt-2 text-xs text-rose-700 font-medium';
+          }
+
+          // Update KPI 4 (Safety Margin)
+          const elSafety = document.getElementById('p2-kpi-safety-margin');
+          const elBar = document.getElementById('p2-safety-bar');
+          const elDesc = document.getElementById('p2-safety-desc');
+
+          elSafety.textContent = `${safetyMargin.toFixed(1)}%`;
+          if (safetyMargin >= 0) {
+            elSafety.className = 'font-en text-3xl font-semibold text-charcoal';
+            elBar.className = 'bg-emerald-500 h-full rounded-full transition-all duration-300';
+            elBar.style.width = `${Math.min(safetyMargin, 100)}%`;
+            elDesc.textContent = '銷量可容許下滑安全緩衝比率';
+            elDesc.className = 'mt-2 text-xs text-charcoal/60';
+          } else {
+            elSafety.className = 'font-en text-3xl font-semibold text-rose-600';
+            elBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-300';
+            elBar.style.width = '100%';
+            elDesc.textContent = '⚠️ 銷售量未達損平門檻';
+            elDesc.className = 'mt-2 text-xs text-rose-600 font-medium';
+          }
+
+          // Quick stats
+          document.getElementById('p2-stat-margin').textContent = `NT$ ${p2Format(unitMargin)}`;
+          document.getElementById('p2-stat-ratio').textContent = `${marginRatio.toFixed(1)}%`;
+          document.getElementById('p2-stat-rev').textContent = `NT$ ${p2Format(totalRev)}`;
+
+          // Smart advice
+          const advTag = document.getElementById('p2-advice-tag');
+          const advText = document.getElementById('p2-advice-text');
+          const advBanner = document.getElementById('p2-advice-banner');
+
+          if (unitMargin <= 0) {
+            advBanner.className = 'mt-6 p-6 rounded-2xl border border-rose-300 bg-rose-50/60 shadow-[0_4px_20px_-4px_rgba(244,63,94,0.1)] border-l-4 border-l-rose-600';
+            advTag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-rose-100 text-rose-700';
+            advTag.textContent = '結構性虧損';
+            advText.innerHTML = `<strong>警訊：</strong>售價低於或等於單位變動成本，每售出一件均帶來虧損。建議立即重新審視包材耗材採購合約，或調整套裝定價策略。`;
+          } else if (netProfit < 0) {
+            const gap = beVol - vol;
+            advBanner.className = 'mt-6 p-6 rounded-2xl border border-amber-300 bg-amber-50/60 shadow-[0_4px_20px_-4px_rgba(245,158,11,0.1)] border-l-4 border-l-amber-500';
+            advTag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-700';
+            advTag.textContent = '未達損益兩平';
+            advText.innerHTML = `目前銷量距離損益兩平點尚有 <strong>${p2Format(gap)} 件</strong> 缺口。建議：① 推出輕醫美體驗方案引流；② 檢討非尖峰固定開銷；③ 加強高毛利保養品搭售提升單價。`;
+          } else if (safetyMargin >= 30) {
+            advBanner.className = 'mt-6 p-6 rounded-2xl border border-emerald-300 bg-emerald-50/50 shadow-[0_4px_20px_-4px_rgba(16,185,129,0.1)] border-l-4 border-l-emerald-500';
+            advTag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-700';
+            advTag.textContent = '營運穩健';
+            advText.innerHTML = `<strong>安全邊際率高達 ${safetyMargin.toFixed(1)}%</strong>，營運風險抗性強！每件貢獻 NT$ ${p2Format(unitMargin)} 邊際利益。即使淡季銷量回跌 20%，診所依舊能維持淨獲利。`;
+          } else {
+            advBanner.className = 'mt-6 p-6 rounded-2xl border border-gold/25 bg-white/90 shadow-[0_4px_20px_-4px_rgba(176,150,114,0.06)] border-l-4 border-l-gold-deep';
+            advTag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-gold/20 text-gold-deep';
+            advTag.textContent = '微幅獲利';
+            advText.innerHTML = `目前月淨利約 NT$ ${p2Format(netProfit)}，但安全邊際僅 ${safetyMargin.toFixed(1)}%。銷量輕微震盪易受波及，建議加強衛教關懷促進長期客次回訪，拉開安全間距。`;
+          }
+
+          // Chart data update
+          const maxQ = Math.max(vol * 1.5, beVol * 1.4, 3000);
+          const stepQ = Math.ceil(maxQ / 8);
+          const labels = [];
+          const revArr = [];
+          const costArr = [];
+
+          for (let q = 0; q <= maxQ; q += stepQ) {
+            labels.push(`${q}件`);
+            revArr.push(q * price);
+            costArr.push(fixed + (q * vc));
+          }
+
+          if (p2Chart) {
+            p2Chart.data.labels = labels;
+            p2Chart.data.datasets[0].data = revArr;
+            p2Chart.data.datasets[1].data = costArr;
+            p2Chart.update();
+          } else {
+            p2Chart = new Chart(p2Canvas.getContext('2d'), {
+              type: 'line',
+              data: {
+                labels: labels,
+                datasets: [
+                  {
+                    label: '總營收 (Total Revenue)',
+                    data: revArr,
+                    borderColor: '#B09672',
+                    backgroundColor: 'rgba(176, 150, 114, 0.12)',
+                    borderWidth: 2.5,
+                    fill: true,
+                    tension: 0.1
+                  },
+                  {
+                    label: '總成本 (Total Cost)',
+                    data: costArr,
+                    borderColor: '#F43F5E',
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    tension: 0.1
+                  }
+                ]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    callbacks: {
+                      label: function(c) {
+                        return ` ${c.dataset.label}: NT$ ${p2Format(c.parsed.y)}`;
+                      }
+                    }
+                  }
+                },
+                scales: {
+                  x: {
+                    grid: { color: 'rgba(197, 173, 139, 0.15)' },
+                    ticks: { color: '#8C817B', font: { size: 10 } }
+                  },
+                  y: {
+                    grid: { color: 'rgba(197, 173, 139, 0.15)' },
+                    ticks: {
+                      color: '#8C817B',
+                      font: { size: 10 },
+                      callback: function(v) { return 'NT$ ' + (v >= 1000 ? (v / 1000) + 'k' : v); }
+                    }
+                  }
+                }
+              }
+            });
+          }
+        }
+
+        // Bind sliders
+        document.getElementById('p2-slider-fixed').addEventListener('input', (e) => {
+          p2State.fixedCost = Number(e.target.value);
+          updateProject2();
+        });
+        document.getElementById('p2-slider-price').addEventListener('input', (e) => {
+          p2State.price = Number(e.target.value);
+          updateProject2();
+        });
+        document.getElementById('p2-slider-vc').addEventListener('input', (e) => {
+          p2State.variableCost = Number(e.target.value);
+          updateProject2();
+        });
+        document.getElementById('p2-slider-vol').addEventListener('input', (e) => {
+          p2State.volume = Number(e.target.value);
+          updateProject2();
+        });
+
+        updateProject2();
+      }
     });
 
     /* =========================================================
@@ -1476,11 +1934,37 @@
               中 如何聯絡你
             </button>
           </div>`
+      },
+
+      calculator: {
+        text: `🧮 <strong>【專案二：醫美診所損益兩平 (Break-Even) × 獲利敏感度動態試算機】</strong><br><br>` +
+              `身為企管系背景的醫美諮詢顧問，雅婷建立了此套純前端商業決策試算模組：<br><br>` +
+              `🏢 <strong>預設情境</strong>：月固定成本 NT$ 120,000、平均商品售價 NT$ 150、單位變動成本 NT$ 60。<br>` +
+              `⚖️ <strong>關鍵財務指標</strong>：<br>` +
+              `• 損益兩平銷售量：<strong>1,334 件 / 月</strong><br>` +
+              `• 損益兩平營業額：<strong>NT$ 200,000 / 月</strong><br>` +
+              `• 預估月淨利潤（銷售 2,000 件）：<strong>+NT$ 60,000</strong>（安全邊際率 33.3%）<br><br>` +
+              `💡 工具支援即時滑桿調節、Chart.js 動態損益交叉線、情境壓力測試與智能經營處方箋！`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-gold/30 grid grid-cols-2 gap-2">
+            <button onclick="scrollToSection('#project-calculator')" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-charcoal text-gold text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-sm">
+              <i class="fa-solid fa-calculator text-xs"></i>
+              <span>查看首頁試算機</span>
+            </button>
+            <a href="./calculator.html" target="_blank" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-cream text-charcoal border border-gold/50 text-xs font-semibold hover:bg-gold hover:text-white transition-all">
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              <span>開啟獨立工具 ↗</span>
+            </a>
+          </div>`
       }
     };
 
     function matchIntent(input) {
       const q = input.toLowerCase().trim();
+
+      if (q.includes('損益') || q.includes('試算') || q.includes('財務') || q.includes('獲利') || q.includes('成本') || q.includes('計算機') || q.includes('calculator') || q.includes('break-even') || q.includes('兩平')) {
+        return KNOWLEDGE_BASE.calculator;
+      }
 
       if (q.includes('自我介紹') || q.includes('自介') || q.includes('你是誰') || q.includes('是誰') || q.includes('背景') || q.includes('簡介') || q.includes('about') || q.includes('who') || q.includes('雅婷')) {
         return KNOWLEDGE_BASE.intro;

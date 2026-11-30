@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>醫美診所商業經營損益兩平 (Break-Even) × 獲利敏感度動態試算機｜張雅婷 YA TING CHANG</title>
+  <meta name="description" content="醫美診所商業經營損益兩平（Break-Even Point）與獲利敏感度動態試算工具。提供即時參數控制、KPI 指標計算、Chart.js 動態損益交叉圖表與智能企管建議。" />
+  <meta name="theme-color" content="#F8F6F2" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F6F2',
+            cream: '#F0EBE5',
+            gold: '#C5AD8B',
+            'gold-deep': '#B09672',
+            charcoal: '#252525',
+            taupe: '#8C817B',
+          },
+          fontFamily: {
+            'tc-serif': ['"Noto Serif TC"', 'serif'],
+            'en-serif': ['"Cormorant Garamond"', 'serif'],
+            'tc': ['"Noto Sans TC"', 'sans-serif'],
+            'en': ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js 4.4.1 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --ivory: #F8F6F2;
+      --cream: #F0EBE5;
+      --gold: #C5AD8B;
+      --gold-deep: #B09672;
+      --charcoal: #252525;
+      --taupe: #8C817B;
+    }
+    body {
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+    }
+    /* Custom Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: #E5DFD7;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #B09672;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37,37,37,0.25);
+      transition: all 0.2s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      background: #8E7453;
+      transform: scale(1.15);
+    }
+    input[type=range]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #B09672;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37,37,37,0.25);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(197, 173, 139, 0.25);
+      box-shadow: 0 10px 30px -8px rgba(176, 150, 114, 0.08);
+      border-radius: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(176, 150, 114, 0.45);
+      box-shadow: 0 14px 35px -8px rgba(176, 150, 114, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col selection:bg-gold/20 selection:text-charcoal">
+
+  <!-- Top Announcement Bar / Breadcrumb -->
+  <header class="sticky top-0 z-40 bg-ivory/85 backdrop-blur-md border-b border-gold/15 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="group flex items-center gap-2 text-xs font-en tracking-wider text-charcoal hover:text-gold-deep transition-colors">
+          <i class="fa-solid fa-arrow-left text-gold-deep group-hover:-translate-x-1 transition-transform"></i>
+          <span>返回個人履歷首頁</span>
+        </a>
+        <span class="text-gold/40">|</span>
+        <span class="text-xs font-medium text-taupe hidden sm:inline">專案成果二 · 財務企管決策模型</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-en font-medium bg-gold/15 text-gold-deep border border-gold/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          即時動態運算中
+        </span>
+        <a href="./index.html#contact" class="hidden md:inline-flex items-center justify-center px-4 py-1.5 text-xs font-en tracking-wider text-charcoal border border-gold-deep/50 hover:bg-gold-deep hover:text-ivory rounded-full transition-all">
+          聯絡諮詢顧問
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- Hero / Title Header -->
+    <div class="mb-10 text-center sm:text-left sm:flex sm:items-end sm:justify-between border-b border-gold/20 pb-8">
+      <div>
+        <p class="font-en text-xs tracking-[0.3em] font-semibold text-gold-deep uppercase">
+          FINANCIAL MANAGEMENT & PROFIT SENSITIVITY MODEL
+        </p>
+        <h1 class="mt-2 font-tc-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-charcoal">
+          醫美診所商業經營損益兩平 (Break-Even) × 獲利敏感度動態試算機
+        </h1>
+        <p class="mt-3 text-sm text-charcoal/70 max-w-3xl leading-relaxed">
+          立足於企業管理與行銷財務決策架構，結合醫學美容門市實際營運情境（固定門市租金、人員薪資、衛材耗材包材），
+          透過邊際貢獻（Contribution Margin）與安全邊際率分析，即時模擬不同定價策略與門診量能下的獲利交叉點。
+        </p>
+      </div>
+
+      <div class="mt-6 sm:mt-0 flex gap-2">
+        <button type="button" onclick="resetDefaults()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-charcoal bg-white/80 hover:bg-white border border-gold/30 hover:border-gold rounded-full shadow-xs transition-all">
+          <i class="fa-solid fa-rotate-left text-gold-deep"></i>
+          <span>重設預設值</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 Core KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+      
+      <!-- KPI 1: 損益兩平銷售量 -->
+      <div class="glass-card p-6 border-l-4 border-l-gold">
+        <div class="flex items-center justify-between">
+          <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">BREAK-EVEN VOLUME</span>
+          <span class="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center text-gold-deep text-xs">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </span>
+        </div>
+        <div class="mt-3">
+          <span id="kpi-be-volume" class="font-en text-3xl font-semibold text-charcoal tracking-tight">1,334</span>
+          <span class="text-xs text-taupe ml-1">件 / 月</span>
+        </div>
+        <p class="mt-2 text-xs text-charcoal/60">
+          門市達成損益平衡需施作之最低療程/套裝總量。
+        </p>
+      </div>
+
+      <!-- KPI 2: 損益兩平營業額 -->
+      <div class="glass-card p-6 border-l-4 border-l-gold-deep">
+        <div class="flex items-center justify-between">
+          <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">BREAK-EVEN REVENUE</span>
+          <span class="w-8 h-8 rounded-full bg-gold-deep/10 flex items-center justify-center text-gold-deep text-xs">
+            <i class="fa-solid fa-coins"></i>
+          </span>
+        </div>
+        <div class="mt-3">
+          <span class="text-xs font-en text-gold-deep font-semibold">NT$</span>
+          <span id="kpi-be-revenue" class="font-en text-3xl font-semibold text-charcoal tracking-tight">200,000</span>
+        </div>
+        <p class="mt-2 text-xs text-charcoal/60">
+          損益兩平點對應之每月門市基本營業額目標。
+        </p>
+      </div>
+
+      <!-- KPI 3: 預估月淨利潤 / 虧損 (動態變色) -->
+      <div class="glass-card p-6 border-l-4 border-l-emerald-500" id="kpi-profit-card">
+        <div class="flex items-center justify-between">
+          <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">NET PROFIT / LOSS</span>
+          <span id="kpi-profit-icon" class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+          </span>
+        </div>
+        <div class="mt-3">
+          <span class="text-xs font-en font-semibold text-taupe">NT$</span>
+          <span id="kpi-net-profit" class="font-en text-3xl font-semibold text-emerald-600 tracking-tight">+60,000</span>
+        </div>
+        <p id="kpi-profit-status" class="mt-2 text-xs text-emerald-700 font-medium">
+          預估當月處於獲利狀態
+        </p>
+      </div>
+
+      <!-- KPI 4: 安全邊際率 (Margin of Safety) -->
+      <div class="glass-card p-6 border-l-4 border-l-taupe">
+        <div class="flex items-center justify-between">
+          <span class="font-en text-[0.6875rem] font-semibold tracking-wider text-taupe uppercase">MARGIN OF SAFETY</span>
+          <span class="w-8 h-8 rounded-full bg-stone-100 text-taupe flex items-center justify-center text-xs">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+        </div>
+        <div class="mt-3">
+          <span id="kpi-safety-margin" class="font-en text-3xl font-semibold text-charcoal tracking-tight">33.3%</span>
+        </div>
+        <!-- Mini Progress Bar -->
+        <div class="mt-2 w-full bg-cream rounded-full h-1.5 overflow-hidden">
+          <div id="safety-margin-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-300" style="width: 33.3%;"></div>
+        </div>
+        <p id="kpi-safety-desc" class="mt-2 text-xs text-charcoal/60">
+          銷售量可容許下滑安全緩衝比率。
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Dynamic Smart Business Advice Box -->
+    <section class="mb-10">
+      <div id="smart-advice-banner" class="glass-card p-6 border-l-4 border-l-gold-deep bg-gradient-to-r from-white via-white to-gold/10">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-gold/20 text-gold-deep flex-shrink-0 flex items-center justify-center text-lg mt-0.5">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-semibold tracking-wider text-charcoal uppercase font-tc">
+                即時企管經營動態建議 (Executive Advisory)
+              </h2>
+              <span id="advice-tag" class="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-700">
+                營運健康
+              </span>
+            </div>
+            <p id="smart-advice-text" class="mt-2 text-sm text-charcoal/85 leading-relaxed font-tc">
+              目前預估銷售量高於損益兩平點 33.3%，每售出一件可貢獻 NT$ 90 邊際毛利。建議可維持目前價格架構，並將部分獲利投入數位口碑宣傳以鞏固市佔。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Left Controls (4 Sliders) & Right Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Left Panel: 4 Interactive Sliders & Inputs -->
+      <div class="lg:col-span-5 glass-card p-6 sm:p-8">
+        <div class="flex items-center justify-between border-b border-gold/20 pb-4 mb-6">
+          <div>
+            <h2 class="font-tc-serif text-lg font-medium text-charcoal">即時參數控制面板</h2>
+            <p class="text-xs text-taupe mt-0.5">調整各項營運因子，即時連動計算</p>
+          </div>
+          <span class="text-xs text-gold-deep font-en font-medium px-2.5 py-1 bg-gold/10 rounded-full">
+            REAL-TIME
+          </span>
+        </div>
+
+        <div class="space-y-6">
+          
+          <!-- Param 1: 每月固定成本 -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-baseline">
+              <label for="input-fixed-cost" class="text-xs font-medium text-charcoal flex items-center gap-1.5">
+                <i class="fa-solid fa-building text-gold-deep"></i>
+                <span>每月固定成本 (Fixed Cost)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-taupe font-en">NT$</span>
+                <input type="number" id="input-fixed-cost" min="10000" max="1000000" step="5000" value="120000" class="w-28 px-2 py-1 text-right text-sm font-semibold font-en text-charcoal bg-ivory border border-gold/30 rounded focus:border-gold-deep focus:outline-none" />
+              </div>
+            </div>
+            <input type="range" id="slider-fixed-cost" min="10000" max="500000" step="5000" value="120000" />
+            <div class="flex justify-between text-[10px] text-taupe font-en">
+              <span>NT$ 10,000</span>
+              <span class="text-charcoal/60">租金、全職員工薪水、水電雜費</span>
+              <span>NT$ 500,000</span>
+            </div>
+          </div>
+
+          <!-- Param 2: 產品/服務平均售價 -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-baseline">
+              <label for="input-price" class="text-xs font-medium text-charcoal flex items-center gap-1.5">
+                <i class="fa-solid fa-tag text-gold-deep"></i>
+                <span>平均商品/療程售價 (Price)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-taupe font-en">NT$</span>
+                <input type="number" id="input-price" min="20" max="5000" step="5" value="150" class="w-24 px-2 py-1 text-right text-sm font-semibold font-en text-charcoal bg-ivory border border-gold/30 rounded focus:border-gold-deep focus:outline-none" />
+              </div>
+            </div>
+            <input type="range" id="slider-price" min="50" max="1000" step="10" value="150" />
+            <div class="flex justify-between text-[10px] text-taupe font-en">
+              <span>NT$ 50</span>
+              <span class="text-charcoal/60">每件商品或體驗項目單價</span>
+              <span>NT$ 1,000</span>
+            </div>
+          </div>
+
+          <!-- Param 3: 單位變動成本 -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-baseline">
+              <label for="input-variable-cost" class="text-xs font-medium text-charcoal flex items-center gap-1.5">
+                <i class="fa-solid fa-boxes-packing text-gold-deep"></i>
+                <span>單位變動成本 (Variable Cost)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-taupe font-en">NT$</span>
+                <input type="number" id="input-variable-cost" min="5" max="3000" step="5" value="60" class="w-24 px-2 py-1 text-right text-sm font-semibold font-en text-charcoal bg-ivory border border-gold/30 rounded focus:border-gold-deep focus:outline-none" />
+              </div>
+            </div>
+            <input type="range" id="slider-variable-cost" min="10" max="600" step="5" value="60" />
+            <div class="flex justify-between text-[10px] text-taupe font-en">
+              <span>NT$ 10</span>
+              <span class="text-charcoal/60">耗材包材、進貨成本、配送運費</span>
+              <span>NT$ 600</span>
+            </div>
+          </div>
+
+          <!-- Param 4: 預估月銷售量 -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-baseline">
+              <label for="input-volume" class="text-xs font-medium text-charcoal flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-line text-gold-deep"></i>
+                <span>預估月銷售量 (Estimated Sales)</span>
+              </label>
+              <div class="flex items-center gap-1">
+                <input type="number" id="input-volume" min="50" max="20000" step="50" value="2000" class="w-24 px-2 py-1 text-right text-sm font-semibold font-en text-charcoal bg-ivory border border-gold/30 rounded focus:border-gold-deep focus:outline-none" />
+                <span class="text-xs text-taupe font-en">件</span>
+              </div>
+            </div>
+            <input type="range" id="slider-volume" min="200" max="6000" step="50" value="2000" />
+            <div class="flex justify-between text-[10px] text-taupe font-en">
+              <span>200 件</span>
+              <span class="text-charcoal/60">預期每月實際成交門診件數</span>
+              <span>6,000 件</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Financial Fundamentals Summary -->
+        <div class="mt-8 pt-6 border-t border-gold/20 bg-ivory/60 rounded-xl p-4 text-xs space-y-2.5">
+          <div class="flex justify-between text-charcoal/80">
+            <span>單位邊際貢獻 (售價 - 變動成本)：</span>
+            <span id="summary-unit-margin" class="font-en font-semibold text-gold-deep">NT$ 90</span>
+          </div>
+          <div class="flex justify-between text-charcoal/80">
+            <span>邊際貢獻率 (貢獻 / 售價)：</span>
+            <span id="summary-margin-ratio" class="font-en font-semibold text-charcoal">60.0%</span>
+          </div>
+          <div class="flex justify-between text-charcoal/80">
+            <span>預估月總營收 (銷量 × 售價)：</span>
+            <span id="summary-total-revenue" class="font-en font-semibold text-charcoal">NT$ 300,000</span>
+          </div>
+          <div class="flex justify-between text-charcoal/80">
+            <span>預估月總成本 (固定 + 變動)：</span>
+            <span id="summary-total-cost" class="font-en font-semibold text-charcoal">NT$ 240,000</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Interactive Chart.js Break-Even Graph -->
+      <div class="lg:col-span-7 glass-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gold/20 pb-4 mb-6">
+          <div>
+            <span class="font-en text-[0.625rem] font-semibold tracking-widest text-gold-deep uppercase">
+              INTERACTIVE VISUALIZATION
+            </span>
+            <h2 class="font-tc-serif text-lg font-medium text-charcoal mt-0.5">
+              動態損益交叉圖表（總營收 vs 總成本）
+            </h2>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-charcoal font-medium">
+              <span class="w-3 h-3 rounded-full bg-gold-deep"></span> 總營收線
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-charcoal font-medium">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span> 總成本線
+            </span>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full aspect-[16/10] sm:aspect-[16/9]">
+          <canvas id="breakEvenChart"></canvas>
+        </div>
+
+        <!-- Chart Footnote & Sensitivity Guide -->
+        <div class="mt-6 pt-4 border-t border-gold/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-taupe">
+          <p class="flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-info text-gold-deep"></i>
+            <span>兩線交叉點即為損益平衡點。高於交點為獲利區（綠色區間），低於為虧損區。</span>
+          </p>
+          <span class="font-en text-[11px] text-gold-deep font-semibold">Chart.js Engine 4.4</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sensitivity Matrix Table (獲利敏感度動態情境模擬) -->
+    <section class="mt-12 glass-card p-6 sm:p-8">
+      <div class="border-b border-gold/20 pb-4 mb-6">
+        <span class="font-en text-[0.625rem] font-semibold tracking-widest text-gold-deep uppercase">SENSITIVITY ANALYSIS</span>
+        <h2 class="font-tc-serif text-xl font-medium text-charcoal mt-1">
+          銷量變動獲利敏感度矩陣（Scenario Stress Test）
+        </h2>
+        <p class="text-xs text-taupe mt-1">
+          評估門診銷售量在不同波動幅度（-30% ~ +30%）下對每月營收與淨利潤之衝擊，輔助經營者建立財務安全儲備防線。
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs font-tc">
+          <thead class="bg-cream/60 text-charcoal font-semibold border-b border-gold/25">
+            <tr>
+              <th class="py-3 px-4">營運情境</th>
+              <th class="py-3 px-4">銷售量 (件/月)</th>
+              <th class="py-3 px-4">預估總營收</th>
+              <th class="py-3 px-4">總變動成本</th>
+              <th class="py-3 px-4">固定成本</th>
+              <th class="py-3 px-4">預估月淨利潤</th>
+              <th class="py-3 px-4">營運狀態</th>
+            </tr>
+          </thead>
+          <tbody id="sensitivity-tbody" class="divide-y divide-gold/15">
+            <!-- Dynamically populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Page Footer -->
+  <footer class="mt-16 border-t border-gold/20 bg-ivory py-8 text-center text-xs text-taupe">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p class="font-en tracking-widest text-charcoal font-semibold">YA TING CHANG · MEDICAL AESTHETICS CONSULTANT</p>
+      <p>企業財務損益兩平 (Break-Even) × 獲利敏感度動態試算模組 · 純前端 Vanilla JS + Chart.js</p>
+      <p>© 2026 張雅婷. All Rights Reserved. Fully Compatible with GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- Core Financial Logic & Chart.js Reactivity -->
+  <script>
+    // State variables with strict defaults
+    const defaults = {
+      fixedCost: 120000,
+      price: 150,
+      variableCost: 60,
+      volume: 2000
+    };
+
+    let state = { ...defaults };
+    let chartInstance = null;
+
+    // Helper: format NT$ currency with comma separation
+    function formatCurrency(num) {
+      return Math.round(num).toLocaleString('zh-TW');
+    }
+
+    // Reset Defaults
+    function resetDefaults() {
+      state = { ...defaults };
+      syncInputs();
+      calculateAndUpdate();
+    }
+
+    // Sync state values back to HTML inputs & sliders
+    function syncInputs() {
+      document.getElementById('input-fixed-cost').value = state.fixedCost;
+      document.getElementById('slider-fixed-cost').value = Math.min(state.fixedCost, 500000);
+
+      document.getElementById('input-price').value = state.price;
+      document.getElementById('slider-price').value = Math.min(state.price, 1000);
+
+      document.getElementById('input-variable-cost').value = state.variableCost;
+      document.getElementById('slider-variable-cost').value = Math.min(state.variableCost, 600);
+
+      document.getElementById('input-volume').value = state.volume;
+      document.getElementById('slider-volume').value = Math.min(state.volume, 6000);
+    }
+
+    // Core Calculation and UI Re-render
+    function calculateAndUpdate() {
+      const fixed = state.fixedCost;
+      const price = state.price;
+      const varCost = state.variableCost;
+      const volume = state.volume;
+
+      // 1. Unit Contribution Margin (邊際貢獻)
+      const unitMargin = price - varCost;
+      const marginRatio = price > 0 ? (unitMargin / price) * 100 : 0;
+
+      // 2. Break-Even Quantity (損益兩平銷售量)
+      let beVolume = 0;
+      let beRevenue = 0;
+      if (unitMargin > 0) {
+        beVolume = Math.ceil(fixed / unitMargin);
+        beRevenue = beVolume * price;
+      } else {
+        beVolume = Infinity;
+        beRevenue = Infinity;
+      }
+
+      // 3. Estimated Actuals
+      const totalRevenue = volume * price;
+      const totalVariableCost = volume * varCost;
+      const totalCost = fixed + totalVariableCost;
+      const netProfit = totalRevenue - totalCost;
+
+      // 4. Safety Margin % (安全邊際率)
+      let safetyMargin = 0;
+      if (unitMargin > 0 && beVolume < Infinity) {
+        safetyMargin = ((volume - beVolume) / volume) * 100;
+      }
+
+      // Update KPI 1: Break-Even Volume
+      const elBeVol = document.getElementById('kpi-be-volume');
+      if (unitMargin <= 0) {
+        elBeVol.textContent = '無法損平';
+        elBeVol.classList.add('text-rose-600');
+      } else {
+        elBeVol.textContent = formatCurrency(beVolume);
+        elBeVol.classList.remove('text-rose-600');
+      }
+
+      // Update KPI 2: Break-Even Revenue
+      const elBeRev = document.getElementById('kpi-be-revenue');
+      if (unitMargin <= 0) {
+        elBeRev.textContent = '單價小於成本';
+        elBeRev.classList.add('text-rose-600');
+      } else {
+        elBeRev.textContent = formatCurrency(beRevenue);
+        elBeRev.classList.remove('text-rose-600');
+      }
+
+      // Update KPI 3: Net Profit / Loss
+      const elProfit = document.getElementById('kpi-net-profit');
+      const elProfitCard = document.getElementById('kpi-profit-card');
+      const elProfitIcon = document.getElementById('kpi-profit-icon');
+      const elProfitStatus = document.getElementById('kpi-profit-status');
+
+      if (netProfit >= 0) {
+        elProfit.textContent = `+${formatCurrency(netProfit)}`;
+        elProfit.className = 'font-en text-3xl font-semibold text-emerald-600 tracking-tight';
+        elProfitCard.className = 'glass-card p-6 border-l-4 border-l-emerald-500';
+        elProfitIcon.className = 'w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs';
+        elProfitIcon.innerHTML = '<i class="fa-solid fa-arrow-trend-up"></i>';
+        elProfitStatus.textContent = '預估當月處於獲利狀態';
+        elProfitStatus.className = 'mt-2 text-xs text-emerald-700 font-medium';
+      } else {
+        elProfit.textContent = `-${formatCurrency(Math.abs(netProfit))}`;
+        elProfit.className = 'font-en text-3xl font-semibold text-rose-600 tracking-tight';
+        elProfitCard.className = 'glass-card p-6 border-l-4 border-l-rose-500';
+        elProfitIcon.className = 'w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-xs';
+        elProfitIcon.innerHTML = '<i class="fa-solid fa-arrow-trend-down"></i>';
+        elProfitStatus.textContent = '預估當月處於虧損狀態';
+        elProfitStatus.className = 'mt-2 text-xs text-rose-700 font-medium';
+      }
+
+      // Update KPI 4: Safety Margin
+      const elSafety = document.getElementById('kpi-safety-margin');
+      const elSafetyBar = document.getElementById('safety-margin-bar');
+      const elSafetyDesc = document.getElementById('kpi-safety-desc');
+
+      if (unitMargin <= 0 || safetyMargin < 0) {
+        const neg = Math.max(safetyMargin, -100);
+        elSafety.textContent = `${safetyMargin.toFixed(1)}%`;
+        elSafety.className = 'font-en text-3xl font-semibold text-rose-600 tracking-tight';
+        elSafetyBar.className = 'bg-rose-500 h-full rounded-full transition-all duration-300';
+        elSafetyBar.style.width = '100%';
+        elSafetyDesc.textContent = '⚠️ 銷售量低於損益平衡點，存在營運赤字風險。';
+        elSafetyDesc.className = 'mt-2 text-xs text-rose-600 font-medium';
+      } else {
+        elSafety.textContent = `${safetyMargin.toFixed(1)}%`;
+        elSafety.className = 'font-en text-3xl font-semibold text-charcoal tracking-tight';
+        elSafetyBar.className = 'bg-emerald-500 h-full rounded-full transition-all duration-300';
+        elSafetyBar.style.width = `${Math.min(safetyMargin, 100)}%`;
+        elSafetyDesc.textContent = '銷售量可容許下滑安全緩衝比率。';
+        elSafetyDesc.className = 'mt-2 text-xs text-charcoal/60';
+      }
+
+      // Update Summary Values
+      document.getElementById('summary-unit-margin').textContent = `NT$ ${formatCurrency(unitMargin)}`;
+      document.getElementById('summary-margin-ratio').textContent = `${marginRatio.toFixed(1)}%`;
+      document.getElementById('summary-total-revenue').textContent = `NT$ ${formatCurrency(totalRevenue)}`;
+      document.getElementById('summary-total-cost').textContent = `NT$ ${formatCurrency(totalCost)}`;
+
+      // Update Dynamic Smart Advice
+      updateSmartAdvice(unitMargin, marginRatio, safetyMargin, netProfit, beVolume);
+
+      // Update Sensitivity Table
+      updateSensitivityTable(volume, price, varCost, fixed);
+
+      // Update Chart.js
+      updateChart(fixed, price, varCost, volume, beVolume);
+    }
+
+    // Dynamic Smart Business Advice Generator
+    function updateSmartAdvice(unitMargin, marginRatio, safetyMargin, netProfit, beVolume) {
+      const banner = document.getElementById('smart-advice-banner');
+      const tag = document.getElementById('advice-tag');
+      const text = document.getElementById('smart-advice-text');
+
+      if (unitMargin <= 0) {
+        banner.className = 'glass-card p-6 border-l-4 border-l-rose-600 bg-rose-50/50';
+        tag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-rose-100 text-rose-700';
+        tag.textContent = '結構性虧損警訊';
+        text.innerHTML = `<strong>嚴重警訊：</strong>目前單位售價 (NT$ ${formatCurrency(state.price)}) 小於或等於單位變動成本 (NT$ ${formatCurrency(state.variableCost)})，邊際貢獻為負值！意味著「賣得越多、虧損越大」。建議立即重新審視耗材進貨合約、調升客單價或重新設計套裝包裝。`;
+      } else if (netProfit < 0) {
+        const gap = beVolume - state.volume;
+        banner.className = 'glass-card p-6 border-l-4 border-l-amber-500 bg-amber-50/50';
+        tag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-700';
+        tag.textContent = '未達損益兩平';
+        text.innerHTML = `目前每月預估銷售量為 ${formatCurrency(state.volume)} 件，距損益兩平點 (${formatCurrency(beVolume)} 件) 尚有 <strong>${formatCurrency(gap)} 件</strong> 缺口。建議採取：① 規劃初次到店輕醫美體驗專案提高成交率；② 檢視門市固定開銷（如非尖峰時段人力或租金分攤）；③ 搭配高毛利精華液或保養套裝提升客單價。`;
+      } else if (safetyMargin >= 30) {
+        banner.className = 'glass-card p-6 border-l-4 border-l-emerald-500 bg-emerald-50/40';
+        tag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-100 text-emerald-700';
+        tag.textContent = '營運穩健 · 安全防禦強';
+        text.innerHTML = `目前<strong>安全邊際率高達 ${safetyMargin.toFixed(1)}%</strong>，營運體質極為健康！每件可帶來 NT$ ${formatCurrency(unitMargin)} 實質邊際收益（邊際貢獻率 ${marginRatio.toFixed(1)}%）。即使市場面臨淡季銷量回檔 25%，門市依然能維持盈餘。建議可將盈餘穩健投入「顧客術後追蹤管理系統」與「回購回訪機制」，深化顧客終身價值。`;
+      } else {
+        banner.className = 'glass-card p-6 border-l-4 border-l-gold-deep bg-gold/10';
+        tag.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-gold/20 text-gold-deep';
+        tag.textContent = '微幅獲利 · 需注意波動';
+        text.innerHTML = `目前門市處於微幅獲利狀態（月淨利約 NT$ ${formatCurrency(netProfit)}），但安全邊際僅為 <strong>${safetyMargin.toFixed(1)}%</strong>。一旦遇到天候、連續假期或檔期競爭，銷量輕微下滑即可能陷入赤字。建議諮詢師可加強「跨品項整合衛教（例如光電雷射搭配保濕修護）」，藉此提高平均客單價，快速拉開獲利安全間距。`;
+      }
+    }
+
+    // Dynamic Sensitivity Stress Test Table
+    function updateSensitivityTable(baseVol, price, varCost, fixed) {
+      const tbody = document.getElementById('sensitivity-tbody');
+      tbody.innerHTML = '';
+
+      const scenarios = [
+        { label: '嚴峻衰退 (-30%)', mult: 0.70 },
+        { label: '保守評估 (-15%)', mult: 0.85 },
+        { label: '基準現況 (Current)', mult: 1.00, current: true },
+        { label: '溫和成長 (+15%)', mult: 1.15 },
+        { label: '樂觀擴張 (+30%)', mult: 1.30 },
+      ];
+
+      scenarios.forEach(s => {
+        const vol = Math.round(baseVol * s.mult);
+        const rev = vol * price;
+        const vc = vol * varCost;
+        const profit = rev - (fixed + vc);
+
+        const tr = document.createElement('tr');
+        if (s.current) {
+          tr.className = 'bg-gold/15 font-medium border-l-4 border-l-gold-deep';
+        } else {
+          tr.className = 'hover:bg-ivory/80 transition-colors';
+        }
+
+        const profitColor = profit >= 0 ? 'text-emerald-600 font-semibold' : 'text-rose-600 font-semibold';
+        const badge = profit >= 0 
+          ? '<span class="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-700">盈餘</span>'
+          : '<span class="px-2 py-0.5 rounded text-[10px] bg-rose-100 text-rose-700">虧損</span>';
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 flex items-center gap-1.5">
+            ${s.current ? '<span class="w-1.5 h-1.5 rounded-full bg-gold-deep"></span>' : ''}
+            <span>${s.label}</span>
+          </td>
+          <td class="py-3 px-4 font-en">${formatCurrency(vol)} 件</td>
+          <td class="py-3 px-4 font-en">NT$ ${formatCurrency(rev)}</td>
+          <td class="py-3 px-4 font-en">NT$ ${formatCurrency(vc)}</td>
+          <td class="py-3 px-4 font-en">NT$ ${formatCurrency(fixed)}</td>
+          <td class="py-3 px-4 font-en ${profitColor}">${profit >= 0 ? '+' : ''}${formatCurrency(profit)}</td>
+          <td class="py-3 px-4">${badge}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Chart.js Line Chart Rendering
+    function updateChart(fixed, price, varCost, currentVolume, beVolume) {
+      const maxUnits = Math.max(currentVolume * 1.6, beVolume * 1.5, 3000);
+      const step = Math.ceil(maxUnits / 8);
+
+      const labels = [];
+      const revenueData = [];
+      const costData = [];
+      const fixedData = [];
+
+      for (let q = 0; q <= maxUnits; q += step) {
+        labels.push(`${q} 件`);
+        revenueData.push(q * price);
+        costData.push(fixed + (q * varCost));
+        fixedData.push(fixed);
+      }
+
+      if (chartInstance) {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = revenueData;
+        chartInstance.data.datasets[1].data = costData;
+        chartInstance.data.datasets[2].data = fixedData;
+        chartInstance.update();
+        return;
+      }
+
+      const ctx = document.getElementById('breakEvenChart').getContext('2d');
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: '總營收 (Total Revenue)',
+              data: revenueData,
+              borderColor: '#B09672',
+              backgroundColor: 'rgba(176, 150, 114, 0.12)',
+              borderWidth: 3,
+              tension: 0.1,
+              fill: true,
+              pointBackgroundColor: '#B09672',
+              pointHoverRadius: 6,
+            },
+            {
+              label: '總成本 (Total Cost)',
+              data: costData,
+              borderColor: '#F43F5E',
+              backgroundColor: 'transparent',
+              borderWidth: 2.5,
+              tension: 0.1,
+              pointBackgroundColor: '#F43F5E',
+              pointHoverRadius: 6,
+            },
+            {
+              label: '固定成本底線 (Fixed Cost)',
+              data: fixedData,
+              borderColor: '#8C817B',
+              borderDash: [5, 5],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          plugins: {
+            legend: {
+              display: false, // Handled by custom UI buttons
+            },
+            tooltip: {
+              backgroundColor: '#252525',
+              titleFont: { family: 'Inter', size: 12 },
+              bodyFont: { family: 'Inter', size: 12 },
+              padding: 12,
+              cornerRadius: 8,
+              callbacks: {
+                label: function(context) {
+                  return ` ${context.dataset.label}: NT$ ${formatCurrency(context.parsed.y)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(197, 173, 139, 0.15)' },
+              ticks: { font: { family: 'Inter', size: 11 }, color: '#8C817B' }
+            },
+            y: {
+              grid: { color: 'rgba(197, 173, 139, 0.15)' },
+              ticks: {
+                font: { family: 'Inter', size: 11 },
+                color: '#8C817B',
+                callback: function(value) {
+                  return 'NT$ ' + (value >= 1000 ? (value / 1000) + 'k' : value);
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Event Listeners for Two-Way Synchronized Inputs
+    function bindInputSlider(inputId, sliderId, stateKey) {
+      const input = document.getElementById(inputId);
+      const slider = document.getElementById(sliderId);
+
+      input.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state[stateKey] = val;
+        slider.value = Math.min(val, Number(slider.max));
+        calculateAndUpdate();
+      });
+
+      slider.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        state[stateKey] = val;
+        input.value = val;
+        calculateAndUpdate();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindInputSlider('input-fixed-cost', 'slider-fixed-cost', 'fixedCost');
+      bindInputSlider('input-price', 'slider-price', 'price');
+      bindInputSlider('input-variable-cost', 'slider-variable-cost', 'variableCost');
+      bindInputSlider('input-volume', 'slider-volume', 'volume');
+
+      calculateAndUpdate();
+    });
+  </script>
+</body>
+</html>
