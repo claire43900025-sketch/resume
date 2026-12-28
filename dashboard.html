@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>企業財報與營運多維度戰情室 (Web BI Dashboard)｜寶雅* (5904) × 張雅婷</title>
+  <meta name="description" content="以台灣美妝生活百貨龍頭寶雅國際 (5904) 近 8 季公開財報為範例之互動式企業財報與營運多維度戰情室，支援年度/季度動態切片器、KPI 即時重算與 CSV/Excel 自訂資料匯入。" />
+  <meta name="theme-color" content="#F8F6F2" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" />
+
+  <!-- FontAwesome 6.4.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F6F2',
+            cream: '#F0EBE5',
+            gold: '#C5AD8B',
+            'gold-deep': '#B09672',
+            rose: '#D9BCBA',
+            taupe: '#8C817B',
+            charcoal: '#252525',
+          },
+          fontFamily: {
+            'tc': ['"Noto Sans TC"', 'sans-serif'],
+            'tc-serif': ['"Noto Serif TC"', 'serif'],
+            'en': ['Inter', 'sans-serif'],
+            'en-serif': ['"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js & SheetJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <style>
+    body {
+      background-color: #F8F6F2;
+      color: #252525;
+      font-family: "Noto Sans TC", "Inter", sans-serif;
+    }
+
+    .lux-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(197, 173, 139, 0.28);
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px -10px rgba(37, 37, 37, 0.08);
+      transition: all 0.25s ease;
+    }
+    .lux-card:hover {
+      border-color: rgba(176, 150, 114, 0.55);
+      box-shadow: 0 14px 36px -10px rgba(176, 150, 114, 0.16);
+    }
+
+    .slicer-btn {
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8125rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(197, 173, 139, 0.45);
+      background-color: #FFFFFF;
+      color: #252525;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .slicer-btn:hover {
+      border-color: #B09672;
+      background-color: #F0EBE5;
+    }
+    .slicer-btn.active {
+      background-color: #252525;
+      color: #C5AD8B;
+      border-color: #252525;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(37, 37, 37, 0.16);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .lux-card {
+        box-shadow: none !important;
+        border: 1px solid #C5AD8B !important;
+        break-inside: avoid;
+      }
+      #print-source-footer {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Top Navigation Header -->
+  <header class="no-print sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-gold/25">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full border border-gold/50 bg-white text-charcoal hover:bg-charcoal hover:text-gold transition-all whitespace-nowrap">
+          <i class="fa-solid fa-house text-[11px]"></i>
+          <span>返回個人履歷</span>
+        </a>
+        <div class="hidden sm:block h-5 w-px bg-gold/30"></div>
+        <div class="hidden sm:flex items-baseline gap-2 truncate">
+          <span class="font-en-serif text-lg font-semibold tracking-widest text-charcoal">BI DASHBOARD</span>
+          <span class="text-xs text-taupe truncate">張雅婷｜萬能科技大學 企業管理系</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="./calculator.html" class="hidden md:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-gold/40 bg-cream/60 text-charcoal hover:bg-gold hover:text-white transition-all whitespace-nowrap">
+          <i class="fa-solid fa-calculator text-[11px]"></i>
+          <span>損益兩平試算機</span>
+        </a>
+        <a href="./pitch.html" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-charcoal text-gold border border-gold hover:bg-gold-deep hover:text-white transition-all whitespace-nowrap">
+          <i class="fa-solid fa-display text-[11px]"></i>
+          <span>策略提案簡報</span>
+        </a>
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-gold/50 bg-white text-charcoal hover:bg-cream transition-all whitespace-nowrap">
+          <i class="fa-solid fa-print text-[11px]"></i>
+          <span>列印 / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- (1) 頂部：資料來源與商業應用聲明橫幅（智慧狀態切換） -->
+    <div id="source-banner" class="rounded-2xl border border-gold/45 bg-gradient-to-r from-charcoal to-[#332E29] text-ivory px-5 py-4 shadow-md transition-all">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm leading-relaxed" id="source-banner-text">
+          📊 本戰情室目前採用 <strong class="text-gold">寶雅* (5904) 公開財報資訊</strong> 作為商業分析與作品集展示範例（引用來源：
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline decoration-gold text-gold hover:text-white transition-colors">公開資訊觀測站</a> ｜
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="underline decoration-gold text-gold hover:text-white transition-colors">Goodinfo 財報明細</a> ｜
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="underline decoration-gold text-gold hover:text-white transition-colors">財報狗</a>）。
+          本系統採資料與介面分離設計，未來應用於自家公司時，僅需點擊『匯入本公司資料』替換為內部 CSV/Excel，即可 3 秒轉換為專屬營運看板！
+        </div>
+        <span id="data-mode-badge" class="inline-flex items-center gap-1.5 self-start lg:self-center px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold text-[11px] font-semibold tracking-wider whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          公開財報示範模式
+        </span>
+      </div>
+    </div>
+
+    <!-- Title & Data Import Controls -->
+    <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
+      <div>
+        <p class="font-en text-[11px] font-semibold tracking-[0.28em] text-gold-deep uppercase">EXECUTIVE FINANCIAL WAR ROOM</p>
+        <h1 class="mt-1.5 font-tc-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-charcoal tracking-wide">
+          企業財報與營運多維度戰情室
+        </h1>
+        <p class="mt-2 text-sm text-taupe max-w-3xl leading-relaxed" id="dashboard-subtitle">
+          示範標的：<strong class="text-charcoal">寶雅國際股份有限公司（寶雅* 5904）</strong>｜台灣美妝生活百貨零售龍頭，資料涵蓋 2024 Q4 ～ 2026 Q3（共 8 季），金額單位：<strong class="text-charcoal">新台幣百萬元</strong>。
+        </p>
+      </div>
+
+      <!-- SheetJS Data Replacement Module -->
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        <button onclick="downloadTemplateCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gold/60 bg-white text-charcoal text-xs sm:text-sm font-medium hover:bg-cream transition-all shadow-sm">
+          <span>📥</span>
+          <span>下載標準資料範本 (.csv)</span>
+        </button>
+
+        <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-charcoal text-gold border border-gold text-xs sm:text-sm font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-sm cursor-pointer">
+          <span>📂</span>
+          <span>匯入本公司資料 (.csv / .xlsx)</span>
+          <input type="file" id="file-upload" accept=".csv,.xlsx,.xls" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+
+        <button onclick="resetToDemoData()" id="btn-reset-demo" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gold/50 bg-cream text-charcoal text-xs sm:text-sm font-medium hover:bg-gold hover:text-white transition-all shadow-sm">
+          <span>🔄</span>
+          <span>切回上市櫃示範財報</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Upload Feedback Toast -->
+    <div id="status-alert" class="hidden rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3"></div>
+
+    <!-- Interactive Slicers Bar -->
+    <section class="no-print lux-card px-5 py-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="year-slicers">
+          <span class="text-xs font-semibold tracking-wider text-gold-deep mr-1 flex items-center gap-1.5">
+            <i class="fa-regular fa-calendar"></i> 年度篩選：
+          </span>
+          <!-- Dynamically generated -->
+        </div>
+
+        <div class="h-px md:h-6 md:w-px bg-gold/25"></div>
+
+        <div class="flex flex-wrap items-center gap-2" id="quarter-slicers">
+          <span class="text-xs font-semibold tracking-wider text-gold-deep mr-1 flex items-center gap-1.5">
+            <i class="fa-solid fa-filter"></i> 季度篩選：
+          </span>
+          <button class="slicer-btn active" data-quarter="ALL" onclick="selectQuarter('ALL')">全部季度</button>
+          <button class="slicer-btn" data-quarter="Q1" onclick="selectQuarter('Q1')">Q1</button>
+          <button class="slicer-btn" data-quarter="Q2" onclick="selectQuarter('Q2')">Q2</button>
+          <button class="slicer-btn" data-quarter="Q3" onclick="selectQuarter('Q3')">Q3</button>
+          <button class="slicer-btn" data-quarter="Q4" onclick="selectQuarter('Q4')">Q4</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 頂部 4 張動態財務 KPI 卡片 -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+      <!-- KPI 1 -->
+      <div class="lux-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <span class="text-xs font-semibold tracking-wider text-taupe uppercase">累計營業收入</span>
+          <span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold-deep">
+            <i class="fa-solid fa-sack-dollar"></i>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span id="kpi-revenue" class="font-en text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">--</span>
+          <span class="text-xs text-taupe" id="kpi-unit-1">百萬元</span>
+        </div>
+        <div class="mt-2.5 flex items-center gap-2 text-xs">
+          <span id="kpi-revenue-growth" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold">--</span>
+          <span class="text-taupe" id="kpi-revenue-note">較前期表現</span>
+        </div>
+      </div>
+
+      <!-- KPI 2 -->
+      <div class="lux-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <span class="text-xs font-semibold tracking-wider text-taupe uppercase">累計營業毛利</span>
+          <span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold-deep">
+            <i class="fa-solid fa-coins"></i>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span id="kpi-gross" class="font-en text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">--</span>
+          <span class="text-xs text-taupe" id="kpi-unit-2">百萬元</span>
+        </div>
+        <div class="mt-2.5 flex items-center gap-2 text-xs">
+          <span id="kpi-gross-growth" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold">--</span>
+          <span class="text-taupe">較前期表現</span>
+        </div>
+      </div>
+
+      <!-- KPI 3 -->
+      <div class="lux-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <span class="text-xs font-semibold tracking-wider text-taupe uppercase">平均毛利率 (%)</span>
+          <span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold-deep">
+            <i class="fa-solid fa-percent"></i>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span id="kpi-margin" class="font-en text-2xl sm:text-3xl font-bold text-gold-deep tracking-tight">--</span>
+          <span class="text-xs text-taupe">%</span>
+        </div>
+        <div class="mt-2.5 flex items-center gap-2 text-xs">
+          <span id="kpi-margin-diff" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold">--</span>
+          <span class="text-taupe">平均營益率 <strong id="kpi-op-margin" class="text-charcoal">--%</strong></span>
+        </div>
+      </div>
+
+      <!-- KPI 4 -->
+      <div class="lux-card p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-2">
+          <span class="text-xs font-semibold tracking-wider text-taupe uppercase">累計稅後淨利</span>
+          <span class="w-9 h-9 rounded-full bg-cream flex items-center justify-center text-gold-deep">
+            <i class="fa-solid fa-chart-line"></i>
+          </span>
+        </div>
+        <div class="mt-3 flex items-baseline gap-1.5">
+          <span id="kpi-net" class="font-en text-2xl sm:text-3xl font-bold text-emerald-700 tracking-tight">--</span>
+          <span class="text-xs text-taupe" id="kpi-unit-4">百萬元</span>
+        </div>
+        <div class="mt-2.5 flex items-center gap-2 text-xs">
+          <span id="kpi-net-growth" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold">--</span>
+          <span class="text-taupe">平均淨利率 <strong id="kpi-net-margin" class="text-charcoal">--%</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 兩張聯動互動圖表 (Chart.js) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- 圖表 A -->
+      <div class="lux-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gold/20">
+          <div>
+            <span class="font-en text-[10px] font-semibold tracking-[0.25em] text-gold-deep uppercase">CHART A · DUAL AXIS</span>
+            <h2 class="font-tc-serif text-lg font-semibold text-charcoal mt-0.5">季度營業收入 vs. 稅後淨利</h2>
+          </div>
+          <span class="text-[11px] text-taupe bg-cream/80 px-2.5 py-1 rounded-full self-start sm:self-center">長條圖＋折線圖雙軸複合</span>
+        </div>
+        <div class="relative w-full h-[300px] sm:h-[320px] mt-4">
+          <canvas id="chartRevenueNet"></canvas>
+        </div>
+      </div>
+
+      <!-- 圖表 B -->
+      <div class="lux-card p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-gold/20">
+          <div>
+            <span class="font-en text-[10px] font-semibold tracking-[0.25em] text-gold-deep uppercase">CHART B · PROFITABILITY</span>
+            <h2 class="font-tc-serif text-lg font-semibold text-charcoal mt-0.5">毛利率 (%) 與營益率 (%) 趨勢</h2>
+          </div>
+          <span class="text-[11px] text-taupe bg-cream/80 px-2.5 py-1 rounded-full self-start sm:self-center">獲利能力追蹤折線圖</span>
+        </div>
+        <div class="relative w-full h-[300px] sm:h-[320px] mt-4">
+          <canvas id="chartMargins"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 動態季度財務樞紐對照表 -->
+    <section class="lux-card overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 border-b border-gold/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-cream/40">
+        <div>
+          <span class="font-en text-[10px] font-semibold tracking-[0.25em] text-gold-deep uppercase">PIVOT SUMMARY TABLE</span>
+          <h2 class="font-tc-serif text-lg font-semibold text-charcoal mt-0.5">動態季度財務樞紐對照表（含年度小計）</h2>
+        </div>
+        <span id="table-row-count" class="text-xs text-taupe font-medium">共顯示 8 季資料</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-charcoal text-ivory font-medium">
+              <th class="py-3.5 px-4 whitespace-nowrap">年度</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">季度</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">營業收入</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">營收佔比</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">營業毛利</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">毛利率</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">營業利益</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">營益率</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">稅後淨利</th>
+              <th class="py-3.5 px-4 text-right whitespace-nowrap">淨利佔比</th>
+            </tr>
+          </thead>
+          <tbody id="pivot-tbody" class="divide-y divide-gold/15">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- (2) 財務樞紐對照表正下方「表格註記」 -->
+      <div id="table-source-note" class="px-5 sm:px-6 py-3.5 bg-cream/50 border-t border-gold/25 text-xs text-charcoal/80 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <strong>表格註記：</strong>
+          <span id="table-note-period">資料期間 2024 Q4 ～ 2026 Q3（近 8 季），金額單位：新台幣百萬元。</span>
+          毛利率＝營業毛利÷營業收入；營益率＝營業利益÷營業收入；佔比係以當前篩選總計為分母計算。
+        </div>
+        <div id="table-note-links" class="flex flex-wrap items-center gap-2 whitespace-nowrap">
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">公開資訊觀測站 ↗</a>
+          <span class="text-taupe">｜</span>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">Goodinfo 財報明細 ↗</a>
+          <span class="text-taupe">｜</span>
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">財報狗 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- (3) 網頁頁尾「完整參考與引用出處區塊」（列印 PDF 時亦完整顯示） -->
+    <footer id="print-source-footer" class="lux-card p-5 sm:p-6 bg-white/95 border-t-4 border-gold">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
+        <div class="space-y-2 max-w-3xl">
+          <h3 class="font-tc-serif text-base font-semibold text-charcoal flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark text-gold-deep"></i>
+            完整參考與引用出處區塊（Reference &amp; Disclaimer）
+          </h3>
+          <p class="text-xs text-charcoal/80 leading-relaxed">
+            本系統示範數據引用自 <strong id="footer-company-label">寶雅國際股份有限公司（股票代號：5904）</strong> 公開公告之季度財務報表（2024 Q4 ～ 2026 Q3），僅作為萬能科技大學企業管理系學術專題、商業分析練習與個人作品集展示範例，不構成任何證券投資建議。實際數字請以台灣證券交易所與證券櫃檯買賣中心最新公告為準。
+          </p>
+          <ul class="pt-1 space-y-1.5 text-xs">
+            <li class="flex flex-wrap items-center gap-1.5">
+              <span class="text-gold-deep font-semibold">• 公開資訊觀測站 (MOPS)：</span>
+              <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-charcoal underline decoration-gold hover:text-gold-deep break-all">https://mops.twse.com.tw/</a>
+            </li>
+            <li class="flex flex-wrap items-center gap-1.5">
+              <span class="text-gold-deep font-semibold">• Goodinfo! 台灣股市資訊網：</span>
+              <a id="footer-goodinfo" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-charcoal underline decoration-gold hover:text-gold-deep break-all">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=5904</a>
+            </li>
+            <li class="flex flex-wrap items-center gap-1.5">
+              <span class="text-gold-deep font-semibold">• 財報狗財務分析：</span>
+              <a id="footer-statementdog" href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-charcoal underline decoration-gold hover:text-gold-deep break-all">https://statementdog.com/analysis/5904</a>
+            </li>
+          </ul>
+        </div>
+        <div class="text-xs text-taupe space-y-1 md:text-right shrink-0">
+          <p class="font-semibold text-charcoal">製作者：張雅婷 YA TING CHANG</p>
+          <p>萬能科技大學 企業管理系</p>
+          <p>純前端架構：Chart.js + SheetJS</p>
+          <p class="pt-1">
+            <a href="./pitch.html" class="text-gold-deep font-semibold hover:underline">前往策略提案簡報 →</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. 寶雅* (5904) 近 8 季真實公開財報數據 (單位：新台幣百萬元)
+    //    資料來源：公開資訊觀測站 / 財報公告 (2024 Q4 ~ 2026 Q3)
+    // =========================================================
+    const DEMO_COMPANY = {
+      name: '寶雅*',
+      fullName: '寶雅國際股份有限公司',
+      code: '5904',
+      unit: '百萬元'
+    };
+
+    const DEMO_DATA = [
+      { year: 2024, quarter: 'Q4', revenue: 6002, grossProfit: 2780, operatingIncome: 917,  netIncome: 751 },
+      { year: 2025, quarter: 'Q1', revenue: 6296, grossProfit: 2799, operatingIncome: 963,  netIncome: 785 },
+      { year: 2025, quarter: 'Q2', revenue: 6044, grossProfit: 2577, operatingIncome: 731,  netIncome: 594 },
+      { year: 2025, quarter: 'Q3', revenue: 6401, grossProfit: 2938, operatingIncome: 1002, netIncome: 808 },
+      { year: 2025, quarter: 'Q4', revenue: 6579, grossProfit: 3133, operatingIncome: 1179, netIncome: 956 },
+      { year: 2026, quarter: 'Q1', revenue: 7095, grossProfit: 3202, operatingIncome: 1231, netIncome: 990 },
+      { year: 2026, quarter: 'Q2', revenue: 6932, grossProfit: 3115, operatingIncome: 1068, netIncome: 868 },
+      { year: 2026, quarter: 'Q3', revenue: 7359, grossProfit: 3433, operatingIncome: 1289, netIncome: 1016 }
+    ];
+
+    let activeData = [...DEMO_DATA];
+    let isCustomData = false;
+    let selectedYear = 'ALL';
+    let selectedQuarter = 'ALL';
+    let chartRevNet = null;
+    let chartMarginTrend = null;
+
+    // Formatting helpers
+    const fmtNum = (n) => Number(n).toLocaleString('zh-TW', { maximumFractionDigits: 0 });
+    const fmtPct = (n) => (isFinite(n) ? Number(n).toFixed(2) + '%' : '--');
+    const qOrder = { Q1: 1, Q2: 2, Q3: 3, Q4: 4 };
+
+    function sortRecords(rows) {
+      return [...rows].sort((a, b) => {
+        if (a.year !== b.year) return a.year - b.year;
+        return (qOrder[a.quarter] || 9) - (qOrder[b.quarter] || 9);
+      });
+    }
+
+    function enrichRecord(r) {
+      const revenue = Number(r.revenue) || 0;
+      const grossProfit = Number(r.grossProfit) || 0;
+      const operatingIncome = Number(r.operatingIncome) || 0;
+      const netIncome = Number(r.netIncome) || 0;
+      return {
+        year: Number(r.year),
+        quarter: String(r.quarter).toUpperCase().trim(),
+        revenue,
+        grossProfit,
+        operatingIncome,
+        netIncome,
+        grossMargin: revenue > 0 ? (grossProfit / revenue) * 100 : 0,
+        opMargin: revenue > 0 ? (operatingIncome / revenue) * 100 : 0,
+        netMargin: revenue > 0 ? (netIncome / revenue) * 100 : 0
+      };
+    }
+
+    // Build dynamic year slicer buttons
+    function renderYearSlicers() {
+      const container = document.getElementById('year-slicers');
+      const years = [...new Set(activeData.map(d => d.year))].sort((a, b) => a - b);
+      let html = `
+        <span class="text-xs font-semibold tracking-wider text-gold-deep mr-1 flex items-center gap-1.5">
+          <i class="fa-regular fa-calendar"></i> 年度篩選：
+        </span>
+        <button class="slicer-btn ${selectedYear === 'ALL' ? 'active' : ''}" onclick="selectYear('ALL')">全部年度</button>
+      `;
+      years.forEach(y => {
+        html += `<button class="slicer-btn ${String(selectedYear) === String(y) ? 'active' : ''}" onclick="selectYear(${y})">${y} 年</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectYear(yr) {
+      selectedYear = yr;
+      renderYearSlicers();
+      updateDashboard();
+    }
+
+    function selectQuarter(q) {
+      selectedQuarter = q;
+      document.querySelectorAll('#quarter-slicers .slicer-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.quarter === q);
+      });
+      updateDashboard();
+    }
+
+    function getFilteredData() {
+      return sortRecords(activeData)
+        .map(enrichRecord)
+        .filter(d => (selectedYear === 'ALL' || d.year === Number(selectedYear)))
+        .filter(d => (selectedQuarter === 'ALL' || d.quarter === selectedQuarter));
+    }
+
+    function setBadgeGrowth(elId, pct, isPointDiff = false) {
+      const el = document.getElementById(elId);
+      if (pct === null || !isFinite(pct)) {
+        el.textContent = '基準期';
+        el.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-cream text-taupe';
+        return;
+      }
+      const sign = pct > 0 ? '+' : '';
+      const suffix = isPointDiff ? ' pts' : '%';
+      const arrow = pct > 0 ? '▲' : (pct < 0 ? '▼' : '—');
+      el.textContent = `${arrow} ${sign}${pct.toFixed(1)}${suffix}`;
+      if (pct > 0) {
+        el.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700';
+      } else if (pct < 0) {
+        el.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-rose-100 text-rose-700';
+      } else {
+        el.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-cream text-taupe';
+      }
+    }
+
+    // Core Update
+    function updateDashboard() {
+      const rows = getFilteredData();
+      const totalRev = rows.reduce((s, r) => s + r.revenue, 0);
+      const totalGross = rows.reduce((s, r) => s + r.grossProfit, 0);
+      const totalOp = rows.reduce((s, r) => s + r.operatingIncome, 0);
+      const totalNet = rows.reduce((s, r) => s + r.netIncome, 0);
+
+      const avgGrossMargin = totalRev > 0 ? (totalGross / totalRev) * 100 : 0;
+      const avgOpMargin = totalRev > 0 ? (totalOp / totalRev) * 100 : 0;
+      const avgNetMargin = totalRev > 0 ? (totalNet / totalRev) * 100 : 0;
+
+      // Update KPI numbers
+      document.getElementById('kpi-revenue').textContent = fmtNum(totalRev);
+      document.getElementById('kpi-gross').textContent = fmtNum(totalGross);
+      document.getElementById('kpi-margin').textContent = avgGrossMargin.toFixed(2);
+      document.getElementById('kpi-op-margin').textContent = avgOpMargin.toFixed(2) + '%';
+      document.getElementById('kpi-net').textContent = fmtNum(totalNet);
+      document.getElementById('kpi-net-margin').textContent = avgNetMargin.toFixed(2) + '%';
+
+      // Growth comparison: compare latest period vs previous period inside filtered set (if >= 2)
+      if (rows.length >= 2) {
+        const last = rows[rows.length - 1];
+        const prev = rows[rows.length - 2];
+        const revG = prev.revenue > 0 ? ((last.revenue - prev.revenue) / prev.revenue) * 100 : null;
+        const grossG = prev.grossProfit > 0 ? ((last.grossProfit - prev.grossProfit) / prev.grossProfit) * 100 : null;
+        const netG = prev.netIncome > 0 ? ((last.netIncome - prev.netIncome) / prev.netIncome) * 100 : null;
+        const marginDiff = last.grossMargin - prev.grossMargin;
+
+        setBadgeGrowth('kpi-revenue-growth', revG);
+        setBadgeGrowth('kpi-gross-growth', grossG);
+        setBadgeGrowth('kpi-margin-diff', marginDiff, true);
+        setBadgeGrowth('kpi-net-growth', netG);
+        document.getElementById('kpi-revenue-note').textContent = `${last.year} ${last.quarter} 較 ${prev.year} ${prev.quarter}`;
+      } else {
+        setBadgeGrowth('kpi-revenue-growth', null);
+        setBadgeGrowth('kpi-gross-growth', null);
+        setBadgeGrowth('kpi-margin-diff', null);
+        setBadgeGrowth('kpi-net-growth', null);
+        document.getElementById('kpi-revenue-note').textContent = '單一期間';
+      }
+
+      // Render Table
+      renderPivotTable(rows, totalRev, totalNet);
+
+      // Render Charts
+      renderCharts(rows);
+    }
+
+    function renderPivotTable(rows, totalRev, totalNet) {
+      const tbody = document.getElementById('pivot-tbody');
+      document.getElementById('table-row-count').textContent = `共顯示 ${rows.length} 季資料`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-taupe">目前篩選條件無資料，請切換年度或季度。</td></tr>`;
+        return;
+      }
+
+      // Group by year for annual subtotals
+      const byYear = {};
+      rows.forEach(r => {
+        if (!byYear[r.year]) byYear[r.year] = [];
+        byYear[r.year].push(r);
+      });
+
+      let html = '';
+      Object.keys(byYear).sort().forEach(yr => {
+        const group = byYear[yr];
+        let yRev = 0, yGross = 0, yOp = 0, yNet = 0;
+
+        group.forEach(r => {
+          yRev += r.revenue;
+          yGross += r.grossProfit;
+          yOp += r.operatingIncome;
+          yNet += r.netIncome;
+          const revShare = totalRev > 0 ? (r.revenue / totalRev) * 100 : 0;
+          const netShare = totalNet > 0 ? (r.netIncome / totalNet) * 100 : 0;
+          html += `
+            <tr class="hover:bg-cream/50 transition-colors">
+              <td class="py-3 px-4 font-en font-medium text-charcoal">${r.year}</td>
+              <td class="py-3 px-4 font-en font-semibold text-gold-deep">${r.quarter}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums">${fmtNum(r.revenue)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums text-taupe">${fmtPct(revShare)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums">${fmtNum(r.grossProfit)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums font-medium text-gold-deep">${fmtPct(r.grossMargin)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums">${fmtNum(r.operatingIncome)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums">${fmtPct(r.opMargin)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums font-semibold text-emerald-700">${fmtNum(r.netIncome)}</td>
+              <td class="py-3 px-4 text-right font-en tabular-nums text-taupe">${fmtPct(netShare)}</td>
+            </tr>
+          `;
+        });
+
+        // Annual Subtotal row
+        const yGM = yRev > 0 ? (yGross / yRev) * 100 : 0;
+        const yOM = yRev > 0 ? (yOp / yRev) * 100 : 0;
+        const yRevShare = totalRev > 0 ? (yRev / totalRev) * 100 : 0;
+        const yNetShare = totalNet > 0 ? (yNet / totalNet) * 100 : 0;
+        html += `
+          <tr class="bg-cream/80 font-semibold border-t border-b border-gold/40">
+            <td class="py-3 px-4 font-en text-charcoal" colspan="2">${yr} 年度小計（${group.length} 季）</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-charcoal">${fmtNum(yRev)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-charcoal">${fmtPct(yRevShare)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-charcoal">${fmtNum(yGross)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-gold-deep">${fmtPct(yGM)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-charcoal">${fmtNum(yOp)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-charcoal">${fmtPct(yOM)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-emerald-800">${fmtNum(yNet)}</td>
+            <td class="py-3 px-4 text-right font-en tabular-nums text-charcoal">${fmtPct(yNetShare)}</td>
+          </tr>
+        `;
+      });
+
+      // Grand Total Row
+      const gGM = totalRev > 0 ? (rows.reduce((s, r) => s + r.grossProfit, 0) / totalRev) * 100 : 0;
+      const gOM = totalRev > 0 ? (rows.reduce((s, r) => s + r.operatingIncome, 0) / totalRev) * 100 : 0;
+      const gGross = rows.reduce((s, r) => s + r.grossProfit, 0);
+      const gOp = rows.reduce((s, r) => s + r.operatingIncome, 0);
+      html += `
+        <tr class="bg-charcoal/5 font-bold border-t-2 border-charcoal/40">
+          <td class="py-3.5 px-4 text-charcoal" colspan="2">篩選總計（${rows.length} 季）</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums">${fmtNum(totalRev)}</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums">100.00%</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums">${fmtNum(gGross)}</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums text-gold-deep">${fmtPct(gGM)}</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums">${fmtNum(gOp)}</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums">${fmtPct(gOM)}</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums text-emerald-800">${fmtNum(totalNet)}</td>
+          <td class="py-3.5 px-4 text-right font-en tabular-nums">100.00%</td>
+        </tr>
+      `;
+      tbody.innerHTML = html;
+
+      // Update period note dynamically
+      if (rows.length > 0) {
+        const first = rows[0];
+        const last = rows[rows.length - 1];
+        const unitLabel = isCustomData ? '依匯入檔案單位' : '新台幣百萬元';
+        document.getElementById('table-note-period').textContent =
+          `資料期間 ${first.year} ${first.quarter} ～ ${last.year} ${last.quarter}（共 ${rows.length} 季），金額單位：${unitLabel}。`;
+      }
+    }
+
+    function renderCharts(rows) {
+      const labels = rows.map(r => `${r.year} ${r.quarter}`);
+      const revenues = rows.map(r => r.revenue);
+      const netIncomes = rows.map(r => r.netIncome);
+      const grossMargins = rows.map(r => Number(r.grossMargin.toFixed(2)));
+      const opMargins = rows.map(r => Number(r.opMargin.toFixed(2)));
+
+      // Chart A: Dual Axis Bar + Line
+      const ctxA = document.getElementById('chartRevenueNet').getContext('2d');
+      if (chartRevNet) chartRevNet.destroy();
+      chartRevNet = new Chart(ctxA, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '營業收入',
+              data: revenues,
+              backgroundColor: 'rgba(197, 173, 139, 0.78)',
+              hoverBackgroundColor: '#B09672',
+              borderRadius: 6,
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: '稅後淨利',
+              data: netIncomes,
+              type: 'line',
+              borderColor: '#252525',
+              backgroundColor: '#252525',
+              borderWidth: 2.5,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#252525',
+              pointBorderWidth: 2,
+              tension: 0.3,
+              yAxisID: 'y1',
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { family: '"Noto Sans TC", Inter, sans-serif', size: 12 }, color: '#252525' }
+            },
+            tooltip: {
+              backgroundColor: '#252525',
+              titleColor: '#C5AD8B',
+              padding: 12,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)} ${isCustomData ? '' : '百萬元'}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#8C817B', font: { size: 11 } }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              title: { display: true, text: isCustomData ? '營業收入' : '營業收入 (百萬元)', color: '#8C817B', font: { size: 11 } },
+              grid: { color: 'rgba(197, 173, 139, 0.16)' },
+              ticks: { color: '#8C817B' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              title: { display: true, text: isCustomData ? '稅後淨利' : '稅後淨利 (百萬元)', color: '#252525', font: { size: 11 } },
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#252525' }
+            }
+          }
+        }
+      });
+
+      // Chart B: Profitability Margins Line Chart
+      const ctxB = document.getElementById('chartMargins').getContext('2d');
+      if (chartMarginTrend) chartMarginTrend.destroy();
+      chartMarginTrend = new Chart(ctxB, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '毛利率 (%)',
+              data: grossMargins,
+              borderColor: '#B09672',
+              backgroundColor: 'rgba(176, 150, 114, 0.14)',
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              pointBackgroundColor: '#B09672'
+            },
+            {
+              label: '營益率 (%)',
+              data: opMargins,
+              borderColor: '#252525',
+              backgroundColor: 'rgba(37, 37, 37, 0.06)',
+              borderWidth: 2.5,
+              borderDash: [5, 4],
+              fill: false,
+              tension: 0.35,
+              pointRadius: 4.5,
+              pointHoverRadius: 6.5,
+              pointBackgroundColor: '#252525'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { family: '"Noto Sans TC", Inter, sans-serif', size: 12 }, color: '#252525' }
+            },
+            tooltip: {
+              backgroundColor: '#252525',
+              titleColor: '#C5AD8B',
+              padding: 12,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#8C817B', font: { size: 11 } }
+            },
+            y: {
+              title: { display: true, text: '比率 (%)', color: '#8C817B', font: { size: 11 } },
+              grid: { color: 'rgba(197, 173, 139, 0.16)' },
+              ticks: {
+                color: '#8C817B',
+                callback: (v) => v + '%'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================
+    // 2. SheetJS CSV / Excel 範本下載與資料匯入模組
+    // =========================================================
+    function showAlert(msg, type = 'success') {
+      const el = document.getElementById('status-alert');
+      el.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-800', 'bg-rose-50', 'border-rose-300', 'text-rose-800');
+      if (type === 'success') {
+        el.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+      } else {
+        el.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-800');
+      }
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.classList.add('hidden')" class="text-xs opacity-70 hover:opacity-100">✕</button>`;
+    }
+
+    function updateSourceBanner() {
+      const bannerText = document.getElementById('source-banner-text');
+      const badge = document.getElementById('data-mode-badge');
+      const subtitle = document.getElementById('dashboard-subtitle');
+      if (isCustomData) {
+        bannerText.innerHTML = `🏢 目前顯示：<strong class="text-gold">使用者自行匯入之企業內部營運資料</strong>（點擊『切回上市櫃示範財報』可還原寶雅* 5904 公開範例）`;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> 企業自訂資料模式`;
+        subtitle.innerHTML = `目前正在檢視您自行上傳的 CSV / Excel 營運報表。所有 KPI、圖表與樞紐對照表均已在瀏覽器端即時重新計算（資料不會上傳至任何伺服器）。`;
+      } else {
+        bannerText.innerHTML = `📊 本戰情室目前採用 <strong class="text-gold">寶雅* (5904) 公開財報資訊</strong> 作為商業分析與作品集展示範例（引用來源：
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline decoration-gold text-gold hover:text-white transition-colors">公開資訊觀測站</a> ｜
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="underline decoration-gold text-gold hover:text-white transition-colors">Goodinfo 財報明細</a> ｜
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="underline decoration-gold text-gold hover:text-white transition-colors">財報狗</a>）。
+          本系統採資料與介面分離設計，未來應用於自家公司時，僅需點擊『匯入本公司資料』替換為內部 CSV/Excel，即可 3 秒轉換為專屬營運看板！`;
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> 公開財報示範模式`;
+        subtitle.innerHTML = `示範標的：<strong class="text-charcoal">寶雅國際股份有限公司（寶雅* 5904）</strong>｜台灣美妝生活百貨零售龍頭，資料涵蓋 2024 Q4 ～ 2026 Q3（共 8 季），金額單位：<strong class="text-charcoal">新台幣百萬元</strong>。`;
+      }
+    }
+
+    function downloadTemplateCSV() {
+      const headers = ['年度', '季度', '營業收入', '營業毛利', '營業利益', '稅後淨利'];
+      const sampleRows = DEMO_DATA.map(d => [d.year, d.quarter, d.revenue, d.grossProfit, d.operatingIncome, d.netIncome]);
+      const csvContent = '\uFEFF' + [headers, ...sampleRows].map(e => e.join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'company_financial_template.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAlert('✅ 已下載標準資料範本 company_financial_template.csv，填妥後即可直接匯入！', 'success');
+    }
+
+    function parseImportedRows(jsonRows) {
+      const cleanNum = (v) => {
+        if (typeof v === 'number') return v;
+        return Number(String(v || '0').replace(/,/g, '').trim()) || 0;
+      };
+      return jsonRows.map(row => {
+        const year = row['年度'] ?? row['Year'] ?? row['year'];
+        const quarter = row['季度'] ?? row['Quarter'] ?? row['quarter'];
+        const revenue = row['營業收入'] ?? row['營收'] ?? row['Revenue'] ?? row['revenue'];
+        const grossProfit = row['營業毛利'] ?? row['毛利'] ?? row['GrossProfit'] ?? row['grossProfit'];
+        const operatingIncome = row['營業利益'] ?? row['營利'] ?? row['OperatingIncome'] ?? row['operatingIncome'];
+        const netIncome = row['稅後淨利'] ?? row['淨利'] ?? row['NetIncome'] ?? row['netIncome'];
+        return {
+          year: Number(String(year || '').trim()),
+          quarter: String(quarter || '').toUpperCase().trim(),
+          revenue: cleanNum(revenue),
+          grossProfit: cleanNum(grossProfit),
+          operatingIncome: cleanNum(operatingIncome),
+          netIncome: cleanNum(netIncome)
+        };
+      }).filter(r => r.year > 0 && r.quarter);
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+          const parsed = parseImportedRows(json);
+          if (parsed.length === 0) {
+            showAlert('⚠️ 檔案格式無法辨識，請確認欄位名稱包含：年度、季度、營業收入、營業毛利、營業利益、稅後淨利。', 'error');
+            return;
+          }
+          activeData = parsed;
+          isCustomData = true;
+          selectedYear = 'ALL';
+          selectedQuarter = 'ALL';
+          document.querySelectorAll('#quarter-slicers .slicer-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.quarter === 'ALL');
+          });
+          updateSourceBanner();
+          renderYearSlicers();
+          updateDashboard();
+          showAlert(`✅ 成功匯入「${file.name}」（共 ${parsed.length} 筆季度資料），已即時更新所有圖表與樞紐表！`, 'success');
+        } catch (err) {
+          showAlert('⚠️ 解析檔案時發生錯誤，請確認為有效的 .csv 或 .xlsx 檔案。', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      event.target.value = '';
+    }
+
+    function resetToDemoData() {
+      activeData = [...DEMO_DATA];
+      isCustomData = false;
+      selectedYear = 'ALL';
+      selectedQuarter = 'ALL';
+      document.querySelectorAll('#quarter-slicers .slicer-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.quarter === 'ALL');
+      });
+      updateSourceBanner();
+      renderYearSlicers();
+      updateDashboard();
+      showAlert('🔄 已切回上市櫃示範財報：寶雅* (5904) 2024 Q4 ～ 2026 Q3 公開財報資料。', 'success');
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderYearSlicers();
+      updateDashboard();
+    });
+  </script>
+</body>
+</html>

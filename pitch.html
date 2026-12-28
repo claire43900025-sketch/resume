@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>互動式商務策略提案網頁簡報 (Web Pitch Deck)｜寶雅* (5904) × 張雅婷</title>
+  <meta name="description" content="以寶雅國際 (5904) 公開財報數據為分析標的之 6 頁全螢幕互動式管理顧問策略提案簡報。由萬能科技大學企業管理系張雅婷製作。" />
+  <meta name="theme-color" content="#252525" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" />
+
+  <!-- FontAwesome 6.4.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F6F2',
+            cream: '#F0EBE5',
+            gold: '#C5AD8B',
+            'gold-deep': '#B09672',
+            rose: '#D9BCBA',
+            taupe: '#8C817B',
+            charcoal: '#252525',
+            'charcoal-deep': '#1A1816',
+          },
+          fontFamily: {
+            'tc': ['"Noto Sans TC"', 'sans-serif'],
+            'tc-serif': ['"Noto Serif TC"', 'serif'],
+            'en': ['Inter', 'sans-serif'],
+            'en-serif': ['"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #1A1816;
+      color: #252525;
+      font-family: "Noto Sans TC", "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      min-height: calc(100vh - 64px);
+      animation: slideFade 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: rgba(197, 173, 139, 0.35);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .dot-btn.active {
+      width: 28px;
+      background: #C5AD8B;
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+      html, body {
+        height: auto !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+      .no-print { display: none !important; }
+      .slide {
+        display: flex !important;
+        min-height: 180mm !important;
+        page-break-after: always;
+        break-after: page;
+        border: 1px solid #C5AD8B;
+        margin-bottom: 10px;
+      }
+      .slide:last-of-type {
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col">
+
+  <!-- Top Progress Bar -->
+  <div class="no-print fixed top-0 left-0 right-0 h-1 bg-white/10 z-50">
+    <div id="progress-bar" class="h-full bg-gradient-to-r from-gold-deep via-gold to-[#E5D3B3] transition-all duration-300" style="width: 16.66%;"></div>
+  </div>
+
+  <!-- Top Player Toolbar -->
+  <header class="no-print sticky top-0 z-40 h-16 bg-charcoal-deep/95 backdrop-blur-md border-b border-gold/25 px-4 sm:px-6 flex items-center justify-between gap-2 text-ivory">
+    <div class="flex items-center gap-3 min-w-0">
+      <span class="font-en text-xs font-semibold tracking-[0.22em] text-gold whitespace-nowrap">WEB PITCH DECK</span>
+      <span class="hidden md:inline text-white/20">|</span>
+      <span id="slide-counter-top" class="font-en text-xs font-medium bg-white/10 px-2.5 py-1 rounded-full text-gold whitespace-nowrap">1 / 6</span>
+      <span class="hidden lg:inline text-xs text-ivory/70 truncate">寶雅國際 (5904) × 美妝零售成長策略提案</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="./index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/45 bg-white/5 text-ivory text-xs hover:bg-gold hover:text-charcoal transition-all whitespace-nowrap">
+        <span>🏠</span>
+        <span class="hidden sm:inline">返回個人首頁</span>
+      </a>
+      <a href="./dashboard.html" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/30 bg-white/5 text-gold text-xs hover:bg-gold/20 transition-all whitespace-nowrap">
+        <i class="fa-solid fa-chart-column text-[11px]"></i>
+        <span>財報戰情室</span>
+      </a>
+      <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/45 bg-white/5 text-ivory text-xs hover:bg-gold hover:text-charcoal transition-all whitespace-nowrap">
+        <span>⛶</span>
+        <span class="hidden sm:inline">全螢幕播放</span>
+      </button>
+      <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold text-charcoal text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all whitespace-nowrap">
+        <span>📄</span>
+        <span class="hidden sm:inline">列印 / 匯出 PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slides Container -->
+  <main class="flex-1 relative">
+
+    <!-- ====================================================== -->
+    <!-- SLIDE 1: 封面頁 (Cover Slide) -->
+    <!-- ====================================================== -->
+    <section class="slide active flex-col justify-between bg-gradient-to-br from-charcoal-deep via-charcoal to-[#352E28] text-ivory px-6 sm:px-12 lg:px-20 py-12 lg:py-16 relative overflow-hidden" data-slide="1">
+      <!-- Decorative Gold Accents -->
+      <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-gold/20"></div>
+      <div class="pointer-events-none absolute right-12 bottom-12 w-48 h-48 rounded-full border border-gold/15 hidden lg:block"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 relative z-10">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/50 bg-gold/10 text-gold text-xs tracking-[0.2em] font-en uppercase">
+          <i class="fa-solid fa-crown text-[10px]"></i> EXECUTIVE STRATEGY PROPOSAL
+        </span>
+        <span class="font-en text-xs tracking-[0.2em] text-ivory/60">2026.12 ｜ TAIWAN RETAIL &amp; BEAUTY</span>
+      </div>
+
+      <div class="my-auto py-10 max-w-4xl relative z-10">
+        <div class="w-16 h-0.5 bg-gold mb-6"></div>
+        <h1 class="font-tc-serif text-3xl sm:text-5xl lg:text-6xl font-semibold leading-tight tracking-wide text-ivory">
+          寶雅國際 <span class="text-gold">(5904)</span><br />
+          美妝零售高毛利成長策略提案
+        </h1>
+        <p class="mt-5 text-base sm:text-xl text-ivory/80 leading-relaxed max-w-2xl">
+          從近 8 季公開財報洞察出發，結合 Poya Beauty 小型店型與醫美級諮詢服務思維，打造兼顧坪效、毛利率與顧客回購率的下一階段增長藍圖。
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6 text-sm">
+          <div class="border-l-2 border-gold pl-4">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-en">PRESENTED BY</p>
+            <p class="mt-0.5 font-semibold text-ivory text-base">張雅婷 YA TING CHANG</p>
+            <p class="text-xs text-ivory/70">萬能科技大學 企業管理系</p>
+          </div>
+          <div class="border-l-2 border-gold/40 pl-4">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-en">DATA SCOPE</p>
+            <p class="mt-0.5 font-medium text-ivory">2024 Q4 ～ 2026 Q3（8 季財報）</p>
+            <p class="text-xs text-ivory/70">單季營收、三率趨勢與策略診斷</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 pt-5 border-t border-white/10">
+        <div class="inline-flex items-start gap-2.5 px-4 py-2.5 rounded-xl bg-white/5 border border-gold/30 text-xs text-ivory/85 leading-relaxed max-w-4xl">
+          <span>📌</span>
+          <span>本提案簡報以 <strong>寶雅* (5904)</strong> 公開財報資訊作為商業分析與作品集展示範例；採模組化架構設計，未來應用於自家企業提案時，僅需替換資料即可快速套用。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SLIDE 2: 結論先行 (Executive Summary) -->
+    <!-- ====================================================== -->
+    <section class="slide flex-col justify-between bg-ivory text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="2">
+      <div>
+        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+          <div>
+            <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">01 · EXECUTIVE SUMMARY</span>
+            <h2 class="font-tc-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-charcoal mt-1">
+              結論先行：營收與毛利雙引擎同步創高
+            </h2>
+          </div>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold/70 font-semibold hidden sm:block">02</span>
+        </div>
+
+        <p class="mt-5 text-sm sm:text-base text-charcoal/80 max-w-4xl leading-relaxed">
+          核心論點：寶雅* (5904) 透過 <strong>「美妝高毛利店型 (Poya Beauty) 擴張」</strong> 與 <strong>「數位會員＋自助結帳降費」</strong> 雙軸驅動，在 2026 Q3 交出單季營收、營業利益與稅後淨利全面創高的成績單，展現強大的零售定價權與營運槓桿。
+        </p>
+
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- KPI Card 1 -->
+          <div class="bg-white border border-gold/35 rounded-2xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gold"></div>
+            <p class="text-xs font-semibold tracking-wider text-taupe uppercase">2026 Q3 單季營收</p>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="font-en text-4xl sm:text-5xl font-bold text-charcoal">73.59</span>
+              <span class="text-sm text-taupe">億元</span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">
+              ▲ YoY +14.97% ｜ QoQ +6.16%
+            </div>
+            <p class="mt-4 text-xs text-charcoal/75 leading-relaxed">
+              較 2025 Q3 的 64.01 億元顯著成長近 9.6 億元，改寫單季歷史新高，展店與美妝占比拉升效應明確。
+            </p>
+          </div>
+
+          <!-- KPI Card 2 -->
+          <div class="bg-white border border-gold/35 rounded-2xl p-6 sm:p-7 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gold-deep"></div>
+            <p class="text-xs font-semibold tracking-wider text-taupe uppercase">2026 Q3 毛利率 / 營益率</p>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="font-en text-4xl sm:text-5xl font-bold text-gold-deep">46.65%</span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">
+              營益率 17.51%（年增 +1.85 pts）
+            </div>
+            <p class="mt-4 text-xs text-charcoal/75 leading-relaxed">
+              高毛利美妝與自有品牌比重提高，帶動營業毛利單季達 34.33 億元；自助收銀有效控制門市費用率至 29.13%。
+            </p>
+          </div>
+
+          <!-- KPI Card 3 -->
+          <div class="bg-charcoal text-ivory border border-gold/60 rounded-2xl p-6 sm:p-7 shadow-md relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gold"></div>
+            <p class="text-xs font-semibold tracking-wider text-gold uppercase">2026 Q3 稅後淨利</p>
+            <div class="mt-4 flex items-baseline gap-2">
+              <span class="font-en text-4xl sm:text-5xl font-bold text-ivory">10.16</span>
+              <span class="text-sm text-ivory/70">億元</span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/25 text-gold text-xs font-semibold">
+              ▲ YoY +25.65%（單季首破十億）
+            </div>
+            <p class="mt-4 text-xs text-ivory/80 leading-relaxed">
+              獲利年增幅度遠超營收成長（25.65% vs. 14.97%），證明營運規模經濟與成本結構優化已進入收成期。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Source Bar -->
+      <div class="pt-4 mt-6 border-t border-gold/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+        <span>資料來源（單位：新台幣億元／百萬元）：</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">公開資訊觀測站 (MOPS) ↗</a>
+          <span>｜</span>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">Goodinfo 財報明細 (5904) ↗</a>
+          <span>｜</span>
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">財報狗財務分析 (5904) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SLIDE 3: 財務表現與趨勢洞察 (Chart.js) -->
+    <!-- ====================================================== -->
+    <section class="slide flex-col justify-between bg-cream/60 text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="3">
+      <div class="flex-1 flex flex-col">
+        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+          <div>
+            <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">02 · FINANCIAL PERFORMANCE</span>
+            <h2 class="font-tc-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-1">
+              近 8 季財務趨勢：規模放大與毛利韌性並存
+            </h2>
+          </div>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold/70 font-semibold hidden sm:block">03</span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-stretch">
+          <!-- Interactive Chart -->
+          <div class="lg:col-span-8 bg-white border border-gold/30 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-semibold text-charcoal">2024 Q4 ～ 2026 Q3 營業收入 (百萬元) vs. 毛利率 (%)</span>
+              <span class="text-[11px] text-taupe bg-cream px-2.5 py-0.5 rounded-full">滑鼠懸停可檢視數值</span>
+            </div>
+            <div class="relative flex-1 min-h-[280px]">
+              <canvas id="pitchTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 3 Key Insights -->
+          <div class="lg:col-span-4 flex flex-col gap-4 justify-center">
+            <div class="bg-white border-l-4 border-gold rounded-xl p-4 sm:p-5 shadow-sm">
+              <p class="text-xs font-en font-semibold text-gold-deep tracking-wider">INSIGHT 01</p>
+              <h3 class="font-semibold text-charcoal mt-1 text-sm sm:text-base">Q2 淡季墊高、Q4 與 Q3 旺季衝刺</h3>
+              <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">
+                雖具零售季節性波動（如 2025 Q2 毛利率 42.64%），但 2026 Q2 營收已躍升至 69.32 億元、毛利率回升至 44.94%，淡季底部顯著抬升。
+              </p>
+            </div>
+
+            <div class="bg-white border-l-4 border-charcoal rounded-xl p-4 sm:p-5 shadow-sm">
+              <p class="text-xs font-en font-semibold text-gold-deep tracking-wider">INSIGHT 02</p>
+              <h3 class="font-semibold text-charcoal mt-1 text-sm sm:text-base">毛利率長期站穩 45%+ 高檔</h3>
+              <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">
+                近 8 季平均毛利率維持在 45.45% 高水準，2025 Q4 更創 47.62% 高峰，顯著優於一般日用品量販通路。
+              </p>
+            </div>
+
+            <div class="bg-white border-l-4 border-emerald-600 rounded-xl p-4 sm:p-5 shadow-sm">
+              <p class="text-xs font-en font-semibold text-emerald-700 tracking-wider">INSIGHT 03</p>
+              <h3 class="font-semibold text-charcoal mt-1 text-sm sm:text-base">營運槓桿推升獲利增速</h3>
+              <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">
+                單季營業利益從 2024 Q4 的 9.17 億元提升至 2026 Q3 的 12.89 億元（成長 +40.6%），費用控管成效顯著。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Source Bar -->
+      <div class="pt-4 mt-6 border-t border-gold/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+        <span>資料期間：2024 Q4 ～ 2026 Q3｜單位：新台幣百萬元</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">公開資訊觀測站 (MOPS) ↗</a>
+          <span>｜</span>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">Goodinfo 財報明細 (5904) ↗</a>
+          <span>｜</span>
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">財報狗財務分析 (5904) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SLIDE 4: SWOT / 商業機會診斷 -->
+    <!-- ====================================================== -->
+    <section class="slide flex-col justify-between bg-ivory text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="4">
+      <div>
+        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+          <div>
+            <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">03 · SWOT DIAGNOSTIC</span>
+            <h2 class="font-tc-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-1">
+              SWOT 商業機會診斷矩陣
+            </h2>
+          </div>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold/70 font-semibold hidden sm:block">04</span>
+        </div>
+
+        <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Strengths -->
+          <div class="bg-white border border-emerald-200 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-en font-bold flex items-center justify-center text-lg">S</span>
+              <div>
+                <h3 class="font-semibold text-charcoal text-base">內部優勢 Strengths</h3>
+                <p class="text-[11px] text-taupe">高護城河與通路規模</p>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+              <li>• 全台近 500 家門市網路與一站式品類齊全，女性客群黏著度極高。</li>
+              <li>• 45%~47% 高毛利率結構，搭配自有品牌與 Poya Beauty 店型拉高坪效。</li>
+              <li>• POYA Pay 與 App 會員體系成熟，掌握第一手美妝消費偏好數據。</li>
+            </ul>
+          </div>
+
+          <!-- Weaknesses -->
+          <div class="bg-white border border-amber-200 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 font-en font-bold flex items-center justify-center text-lg">W</span>
+              <div>
+                <h3 class="font-semibold text-charcoal text-base">內部劣勢 Weaknesses</h3>
+                <p class="text-[11px] text-taupe">體驗與專業諮詢缺口</p>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+              <li>• 開架陳列為主，缺乏如專櫃或醫美診所之個人化膚質評估與諮詢體驗。</li>
+              <li>• 傳統大型門市租金與人力成本剛性高，部分品類受季節性淡旺季影響明顯。</li>
+              <li>• 線上電商營收占比相較實體仍具提升空間，OMO 導流轉換可再深化。</li>
+            </ul>
+          </div>
+
+          <!-- Opportunities -->
+          <div class="bg-white border border-gold/50 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-gold/20 text-gold-deep font-en font-bold flex items-center justify-center text-lg">O</span>
+              <div>
+                <h3 class="font-semibold text-charcoal text-base">外部機會 Opportunities</h3>
+                <p class="text-[11px] text-taupe">醫美保養與輕齡市場爆發</p>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+              <li>• 輕醫美普及帶動「術後修護保養、低敏保濕、防曬」等高毛利品類需求激增。</li>
+              <li>• 小型美妝專門店可深入百貨與社區商圈，台灣總展店潛力上看 800 家。</li>
+              <li>• 結合 AI 肌膚檢測與精準推播，可有效提升平均客單價與跨品類回購率。</li>
+            </ul>
+          </div>
+
+          <!-- Threats -->
+          <div class="bg-white border border-rose-200 rounded-2xl p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 font-en font-bold flex items-center justify-center text-lg">T</span>
+              <div>
+                <h3 class="font-semibold text-charcoal text-base">外部威脅 Threats</h3>
+                <p class="text-[11px] text-taupe">競爭加劇與人力缺口</p>
+              </div>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm text-charcoal/85 leading-relaxed">
+              <li>• 藥妝雙雄（屈臣氏、康是美）與跨境電商價格戰競爭日趨激烈。</li>
+              <li>• 基本工資與零售服務業缺工問題，推升門市營運與招募成本。</li>
+              <li>• 消費者對資訊透明與「無壓力購物」要求提升，傳統促銷邊際效益遞減。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Source Bar -->
+      <div class="pt-4 mt-6 border-t border-gold/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+        <span>分析基礎：寶雅* (5904) 公開財報與美妝零售產業觀察</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">公開資訊觀測站 (MOPS) ↗</a>
+          <span>｜</span>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">Goodinfo 財報明細 (5904) ↗</a>
+          <span>｜</span>
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">財報狗財務分析 (5904) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SLIDE 5: 具體策略行動方案 (3 階段時間軸) -->
+    <!-- ====================================================== -->
+    <section class="slide flex-col justify-between bg-cream/60 text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="5">
+      <div>
+        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+          <div>
+            <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">04 · STRATEGIC ROADMAP</span>
+            <h2 class="font-tc-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-1">
+              具體策略行動方案：三階段落地藍圖與 KPI
+            </h2>
+          </div>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold/70 font-semibold hidden sm:block">05</span>
+        </div>
+
+        <p class="mt-4 text-sm text-charcoal/80 max-w-4xl">
+          結合企管數據思維與美容諮詢現場經驗，提出 <strong>Q1 ➔ Q2-Q3 ➔ Q4</strong> 三階段可量化執行計畫，聚焦拉升毛利率、降低費用率並強化會員終身價值 (LTV)。
+        </p>
+
+        <!-- Timeline Cards -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+          <!-- Stage 1 -->
+          <div class="bg-white border border-gold/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-charcoal text-gold font-en text-xs font-bold tracking-wider">PHASE 1 · Q1</span>
+                <i class="fa-solid fa-wand-magic-sparkles text-gold-deep text-lg"></i>
+              </div>
+              <h3 class="mt-4 font-tc-serif text-lg font-semibold text-charcoal">
+                設立「醫美修護選品專區」與去推銷化諮詢
+              </h3>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                <li>• 於重點 Poya Beauty 門市規劃術後修護／敏感肌專區，強化專業形象。</li>
+                <li>• 培訓門市美容顧問導入「同理傾聽三步驟」，提升高毛利保養品成交率。</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gold/20 bg-cream/50 -mx-6 -mb-6 px-6 py-4 rounded-b-2xl">
+              <p class="text-[11px] font-semibold text-gold-deep uppercase tracking-wider">關鍵衡量 KPI</p>
+              <p class="mt-1 text-sm font-bold text-charcoal">美妝保養品類占比提升至 &ge; 52%</p>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="bg-white border border-gold/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-gold-deep text-white font-en text-xs font-bold tracking-wider">PHASE 2 · Q2–Q3</span>
+                <i class="fa-solid fa-mobile-screen-button text-gold-deep text-lg"></i>
+              </div>
+              <h3 class="mt-4 font-tc-serif text-lg font-semibold text-charcoal">
+                OMO 個人化回購與淡季促銷節奏優化
+              </h3>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                <li>• 串聯 App 會員購買週期，針對保養品消耗第 45 天自動發送回購禮遇。</li>
+                <li>• 針對 Q2 傳統淡季推出「換季防曬＋聯名加價購」組合，穩固毛利表現。</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gold/20 bg-cream/50 -mx-6 -mb-6 px-6 py-4 rounded-b-2xl">
+              <p class="text-[11px] font-semibold text-gold-deep uppercase tracking-wider">關鍵衡量 KPI</p>
+              <p class="mt-1 text-sm font-bold text-charcoal">Q2 淡季毛利率穩定站上 &ge; 45.5%</p>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="bg-white border border-gold/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-emerald-700 text-white font-en text-xs font-bold tracking-wider">PHASE 3 · Q4</span>
+                <i class="fa-solid fa-chart-pie text-emerald-700 text-lg"></i>
+              </div>
+              <h3 class="mt-4 font-tc-serif text-lg font-semibold text-charcoal">
+                擴張高坪效自助服務與自有品牌矩陣
+              </h3>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                <li>• 全面擴大自助結帳覆蓋率，將省下的人力工時轉投入顧客諮詢與體驗。</li>
+                <li>• 搶攻年末旺季檔期，深化 7 大自有品牌組合包銷售以拉大淨利空間。</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gold/20 bg-cream/50 -mx-6 -mb-6 px-6 py-4 rounded-b-2xl">
+              <p class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">關鍵衡量 KPI</p>
+              <p class="mt-1 text-sm font-bold text-charcoal">營業費用率壓低至 &le; 28.5%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Source Bar -->
+      <div class="pt-4 mt-6 border-t border-gold/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-taupe">
+        <span>策略指標以寶雅* (5904) 2026 Q3 基準值設定（費用率 29.13%、毛利率 46.65%）</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">公開資訊觀測站 (MOPS) ↗</a>
+          <span>｜</span>
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">Goodinfo 財報明細 (5904) ↗</a>
+          <span>｜</span>
+          <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-gold-deep hover:underline font-medium">財報狗財務分析 (5904) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- SLIDE 6: 總結與參考資料出處 -->
+    <!-- ====================================================== -->
+    <section class="slide flex-col justify-between bg-gradient-to-br from-charcoal-deep via-charcoal to-[#352E28] text-ivory px-6 sm:px-12 lg:px-20 py-12 lg:py-16" data-slide="6">
+      <div>
+        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+          <div>
+            <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold uppercase">05 · CONCLUSION &amp; REFERENCES</span>
+            <h2 class="font-tc-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-ivory mt-1">
+              總結與參考資料出處
+            </h2>
+          </div>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold/60 font-semibold hidden sm:block">06</span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Value Summary -->
+          <div class="lg:col-span-6 space-y-5">
+            <h3 class="font-tc-serif text-xl text-gold font-medium">核心價值總結</h3>
+            <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">
+              透過本次財報與策略分析，我將 <strong>美容科專業背景、第一線服務同理心</strong> 與 <strong>企業管理數據分析能力</strong> 完整整合：
+            </p>
+            <ul class="space-y-3 text-sm text-ivory/85">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-gold mt-1"></i>
+                <span><strong>看得懂數字：</strong>能透過損益兩平試算與季度財報戰情室，快速辨識營收與毛利關鍵動能。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-gold mt-1"></i>
+                <span><strong>說得出策略：</strong>將冰冷財報轉化為可執行的門市體驗與會員經營方案。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-gold mt-1"></i>
+                <span><strong>做得好服務：</strong>以顧客角度出發，實現高滿意度與高留存率的雙贏。</span>
+              </li>
+            </ul>
+
+            <div class="no-print pt-3 flex flex-wrap gap-3">
+              <a href="./dashboard.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-charcoal text-xs sm:text-sm font-semibold hover:bg-gold-deep hover:text-white transition-all">
+                <i class="fa-solid fa-chart-column"></i> 前往企業財報戰情室
+              </a>
+              <a href="./index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/60 text-ivory text-xs sm:text-sm hover:bg-white/10 transition-all">
+                <i class="fa-solid fa-house"></i> 返回個人履歷首頁
+              </a>
+            </div>
+          </div>
+
+          <!-- References Box -->
+          <div class="lg:col-span-6 bg-white/5 border border-gold/35 rounded-2xl p-6 space-y-4">
+            <h3 class="font-tc-serif text-lg text-gold font-medium flex items-center gap-2">
+              <i class="fa-solid fa-link text-sm"></i>
+              完整參考資料與查核超連結
+            </h3>
+            <ul class="space-y-3 text-xs sm:text-sm">
+              <li class="pb-3 border-b border-white/10">
+                <p class="font-semibold text-ivory">台灣證券交易所 公開資訊觀測站 (MOPS)</p>
+                <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-gold underline decoration-gold/60 hover:text-white break-all">
+                  https://mops.twse.com.tw/ ↗
+                </a>
+              </li>
+              <li class="pb-3 border-b border-white/10">
+                <p class="font-semibold text-ivory">Goodinfo! 台灣股市資訊網（寶雅* 5904 季損益明細）</p>
+                <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5904" target="_blank" rel="noopener noreferrer" class="text-gold underline decoration-gold/60 hover:text-white break-all">
+                  https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=5904 ↗
+                </a>
+              </li>
+              <li>
+                <p class="font-semibold text-ivory">財報狗財務分析（寶雅* 5904）</p>
+                <a href="https://statementdog.com/analysis/5904" target="_blank" rel="noopener noreferrer" class="text-gold underline decoration-gold/60 hover:text-white break-all">
+                  https://statementdog.com/analysis/5904 ↗
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5 mt-8 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ivory/75">
+        <span>📌 本提案簡報以 <strong>寶雅* (5904)</strong> 公開財報資訊作為商業分析與作品集展示範例；採模組化架構設計，未來應用於自家企業提案時，僅需替換資料即可快速套用。</span>
+        <span class="whitespace-nowrap text-gold font-medium">張雅婷 YA TING CHANG｜萬能科大企管系</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Slide Controls -->
+  <footer class="no-print sticky bottom-0 z-40 h-14 bg-charcoal-deep/95 backdrop-blur-md border-t border-gold/25 px-4 sm:px-6 flex items-center justify-between text-ivory">
+    <button onclick="prevSlide()" id="btn-prev" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 text-xs font-medium hover:bg-gold hover:text-charcoal transition-all disabled:opacity-35 disabled:pointer-events-none">
+      <i class="fa-solid fa-chevron-left"></i>
+      <span>上一頁</span>
+    </button>
+
+    <div class="flex items-center gap-2" id="slide-dots">
+      <button class="dot-btn active" onclick="goToSlide(1)" aria-label="第 1 頁"></button>
+      <button class="dot-btn" onclick="goToSlide(2)" aria-label="第 2 頁"></button>
+      <button class="dot-btn" onclick="goToSlide(3)" aria-label="第 3 頁"></button>
+      <button class="dot-btn" onclick="goToSlide(4)" aria-label="第 4 頁"></button>
+      <button class="dot-btn" onclick="goToSlide(5)" aria-label="第 5 頁"></button>
+      <button class="dot-btn" onclick="goToSlide(6)" aria-label="第 6 頁"></button>
+    </div>
+
+    <button onclick="nextSlide()" id="btn-next" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold text-charcoal text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all disabled:opacity-35 disabled:pointer-events-none">
+      <span>下一頁</span>
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </footer>
+
+  <script>
+    const TOTAL_SLIDES = 6;
+    let currentSlide = 1;
+    let trendChartInstance = null;
+
+    function updateSlideUI() {
+      document.querySelectorAll('.slide').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.slide) === currentSlide);
+      });
+
+      document.querySelectorAll('#slide-dots .dot-btn').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx + 1 === currentSlide);
+      });
+
+      document.getElementById('slide-counter-top').textContent = `${currentSlide} / ${TOTAL_SLIDES}`;
+      document.getElementById('progress-bar').style.width = `${(currentSlide / TOTAL_SLIDES) * 100}%`;
+      document.getElementById('btn-prev').disabled = currentSlide === 1;
+      document.getElementById('btn-next').disabled = currentSlide === TOTAL_SLIDES;
+
+      if (currentSlide === 3) {
+        setTimeout(initTrendChart, 50);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > TOTAL_SLIDES) return;
+      currentSlide = n;
+      updateSlideUI();
+    }
+
+    function nextSlide() {
+      if (currentSlide < TOTAL_SLIDES) {
+        currentSlide++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlideUI();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard Navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        goToSlide(1);
+      } else if (e.key === 'End') {
+        goToSlide(TOTAL_SLIDES);
+      }
+    });
+
+    // Slide 3 Chart.js (寶雅* 5904 近 8 季營收與毛利率)
+    function initTrendChart() {
+      const canvas = document.getElementById('pitchTrendChart');
+      if (!canvas) return;
+      if (trendChartInstance) {
+        trendChartInstance.resize();
+        return;
+      }
+      const ctx = canvas.getContext('2d');
+      trendChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['2024 Q4', '2025 Q1', '2025 Q2', '2025 Q3', '2025 Q4', '2026 Q1', '2026 Q2', '2026 Q3'],
+          datasets: [
+            {
+              label: '營業收入 (百萬元)',
+              data: [6002, 6296, 6044, 6401, 6579, 7095, 6932, 7359],
+              backgroundColor: 'rgba(197, 173, 139, 0.8)',
+              hoverBackgroundColor: '#B09672',
+              borderRadius: 6,
+              yAxisID: 'y',
+              order: 2
+            },
+            {
+              label: '毛利率 (%)',
+              data: [46.31, 44.45, 42.64, 45.90, 47.62, 45.13, 44.94, 46.65],
+              type: 'line',
+              borderColor: '#252525',
+              backgroundColor: '#252525',
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 5,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#252525',
+              pointBorderWidth: 2,
+              yAxisID: 'y1',
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: '#252525', font: { size: 12, family: '"Noto Sans TC", Inter, sans-serif' } }
+            },
+            tooltip: {
+              backgroundColor: '#252525',
+              titleColor: '#C5AD8B',
+              padding: 12,
+              callbacks: {
+                label: (ctx) => ctx.datasetIndex === 0
+                  ? `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()} 百萬元`
+                  : `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#8C817B', font: { size: 11 } }
+            },
+            y: {
+              type: 'linear',
+              position: 'left',
+              min: 5000,
+              max: 8000,
+              title: { display: true, text: '營業收入 (百萬元)', color: '#8C817B', font: { size: 11 } },
+              grid: { color: 'rgba(197, 173, 139, 0.16)' },
+              ticks: { color: '#8C817B' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 40,
+              max: 50,
+              title: { display: true, text: '毛利率 (%)', color: '#252525', font: { size: 11 } },
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#252525', callback: (v) => v + '%' }
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize chart on print as well
+    window.addEventListener('beforeprint', () => {
+      initTrendChart();
+    });
+
+    updateSlideUI();
+  </script>
+</body>
+</html>

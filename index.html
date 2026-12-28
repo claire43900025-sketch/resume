@@ -184,6 +184,8 @@
         <a href="#home" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">HOME</a>
         <a href="#about" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">ABOUT</a>
         <a href="#projects" onclick="toggleMobileMenu(false)" class="text-gold-deep font-semibold py-2 transition-colors">PROJECTS (醫美產業分析)</a>
+        <a href="./dashboard.html" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1.5 pl-3 text-xs transition-colors">↳ 企業財報戰情室 (BI)</a>
+        <a href="./pitch.html" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-1.5 pl-3 text-xs transition-colors">↳ 策略提案網頁簡報 (Pitch)</a>
         <a href="#experience" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">EXPERIENCE</a>
         <a href="#education" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">EDUCATION</a>
         <a href="#strengths" onclick="toggleMobileMenu(false)" class="text-charcoal hover:text-gold-deep py-2 transition-colors">STRENGTHS</a>
@@ -822,6 +824,82 @@
           </div>
         </div>
 
+        <!-- ============================================== -->
+        <!-- Project 3 & Project 4: 企業財報戰情室 & 互動式策略提案簡報 -->
+        <!-- ============================================== -->
+        <div class="mt-16 pt-12 border-t border-gold/25">
+          <div class="mb-8">
+            <p class="eyebrow text-gold-deep">PROJECT 03 &amp; 04 · BI DASHBOARD &amp; WEB PITCH DECK</p>
+            <h3 class="mt-3 font-tc-serif text-xl font-medium text-charcoal sm:text-2xl lg:text-3xl">
+              企業財報戰情室與互動式策略提案簡報
+            </h3>
+            <p class="mt-2 text-sm text-taupe font-tc">
+              以台灣美妝生活百貨龍頭 <strong class="text-charcoal">寶雅* (5904)</strong> 近 8 季公開財報（2024 Q4 ～ 2026 Q3）作為商業分析展示範例，整合數據視覺化與管理顧問簡報能力。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            <!-- Project 3: dashboard.html -->
+            <div class="chart-card p-7 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-gold/40 text-gold-deep text-[11px] font-semibold tracking-wider font-en uppercase">
+                    PROJECT 03 · WEB BI
+                  </span>
+                  <i class="fa-solid fa-chart-column text-gold-deep text-xl"></i>
+                </div>
+                <h4 class="font-tc-serif text-xl font-medium text-charcoal">
+                  📊 企業財報與營運多維度戰情室
+                </h4>
+                <p class="mt-3 text-sm text-charcoal/80 leading-relaxed font-tc">
+                  搭載年度／季度互動切片器、4 大動態財務 KPI 卡片、含年度小計之樞紐對照表，以及 Chart.js 雙軸複合圖與獲利趨勢折線圖。內建 SheetJS 模組，可一鍵下載範本並匯入企業自訂 CSV / Excel 報表。
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px] text-taupe">
+                  <span class="px-2.5 py-1 bg-ivory border border-gold/30 rounded-full">Chart.js 雙軸圖表</span>
+                  <span class="px-2.5 py-1 bg-ivory border border-gold/30 rounded-full">SheetJS CSV/Excel 匯入</span>
+                  <span class="px-2.5 py-1 bg-ivory border border-gold/30 rounded-full">MOPS 公開財報查核</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-5 border-t border-gold/15 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-taupe">示範標的：寶雅* (5904)</span>
+                <a href="./dashboard.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-cream text-charcoal border border-gold/60 rounded-full text-xs font-semibold tracking-wider hover:bg-charcoal hover:text-gold hover:border-charcoal transition-all shadow-sm">
+                  <span>開啟財報戰情室</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Project 4: pitch.html -->
+            <div class="chart-card p-7 sm:p-8 flex flex-col justify-between !bg-charcoal !border-gold/60 text-ivory">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold text-[11px] font-semibold tracking-wider font-en uppercase">
+                    PROJECT 04 · PITCH DECK
+                  </span>
+                  <i class="fa-solid fa-display text-gold text-xl"></i>
+                </div>
+                <h4 class="font-tc-serif text-xl font-medium text-ivory">
+                  🎨 互動式商務策略提案網頁簡報 (Web Pitch Deck)
+                </h4>
+                <p class="mt-3 text-sm text-ivory/80 leading-relaxed font-tc">
+                  延續寶雅* (5904) 財報戰情室數據，以麥肯錫／BCG 顧問結構打造 6 頁全螢幕簡報：涵蓋結論先行 KPI、8 季趨勢圖表、SWOT 四象限診斷與三階段行動藍圖，支援鍵盤翻頁、全螢幕播放與一鍵匯出 PDF。
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px] text-gold/90">
+                  <span class="px-2.5 py-1 bg-white/10 border border-gold/30 rounded-full">6 頁互動投影片</span>
+                  <span class="px-2.5 py-1 bg-white/10 border border-gold/30 rounded-full">鍵盤 ← / → 切換</span>
+                  <span class="px-2.5 py-1 bg-white/10 border border-gold/30 rounded-full">全螢幕 &amp; PDF 列印</span>
+                </div>
+              </div>
+              <div class="mt-6 pt-5 border-t border-gold/25 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-ivory/70">模組化簡報架構</span>
+                <a href="./pitch.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-gold text-charcoal rounded-full text-xs font-bold tracking-wider hover:bg-gold-deep hover:text-white transition-all shadow-md">
+                  <span>▶ 進入全螢幕簡報</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1416,6 +1494,12 @@
       <button onclick="handleChipClick('你的醫美核心專長')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
         <i class="fa-solid fa-sparkles text-[10px]"></i><span>你的醫美核心專長</span>
       </button>
+      <button onclick="handleChipClick('📊 寶雅財報戰情室')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <span>📊</span><span>財報戰情室</span>
+      </button>
+      <button onclick="handleChipClick('🎨 策略提案網頁簡報')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
+        <span>🎨</span><span>策略提案簡報</span>
+      </button>
       <button onclick="handleChipClick('中 如何聯絡你')" class="text-xs px-2.5 py-1.5 bg-ivory border border-gold/60 text-charcoal hover:bg-gold-deep hover:text-white hover:border-gold-deep font-medium transition-all shadow-xs flex-shrink-0 flex items-center gap-1">
         <span>中</span><span>如何聯絡你</span>
       </button>
@@ -1956,11 +2040,58 @@
               <span>開啟獨立工具 ↗</span>
             </a>
           </div>`
+      },
+
+      dashboard: {
+        text: `📊 <strong>【專案三：企業財報與營運多維度戰情室 (Web BI Dashboard)】</strong><br><br>` +
+              `以台灣美妝生活百貨龍頭 <strong>寶雅* (5904)</strong> 近 8 季公開財報（2024 Q4 ～ 2026 Q3）作為商業分析範例：<br><br>` +
+              `• <strong>2026 Q3 亮點</strong>：營收 <strong>73.59 億元</strong>（年增 14.97%）、毛利率 <strong>46.65%</strong>、稅後淨利 <strong>10.16 億元</strong>（年增 25.65%）。<br>` +
+              `• <strong>核心功能</strong>：年度／季度互動切片器、4 大 KPI 卡片、含年度小計之樞紐表、Chart.js 雙軸圖表，以及 SheetJS CSV/Excel 自訂資料匯入！`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-gold/30 grid grid-cols-2 gap-2">
+            <a href="./dashboard.html" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-charcoal text-gold text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-sm">
+              <i class="fa-solid fa-chart-column text-xs"></i>
+              <span>開啟財報戰情室</span>
+            </a>
+            <a href="./pitch.html" class="flex items-center justify-center gap-1.5 px-3 py-2 bg-cream text-charcoal border border-gold/50 text-xs font-semibold hover:bg-gold hover:text-white transition-all">
+              <i class="fa-solid fa-display text-xs"></i>
+              <span>看策略提案簡報</span>
+            </a>
+          </div>`
+      },
+
+      pitch: {
+        text: `🎨 <strong>【專案四：互動式商務策略提案網頁簡報 (Web Pitch Deck)】</strong><br><br>` +
+              `延續寶雅* (5904) 財報戰情室數據，採麥肯錫／BCG 顧問風格打造 <strong>6 頁全螢幕互動網頁簡報</strong>：<br><br>` +
+              `• Slide 1：封面與範例聲明<br>` +
+              `• Slide 2：結論先行（3 張核心 KPI 卡片）<br>` +
+              `• Slide 3：近 8 季財務趨勢圖表 (Chart.js)<br>` +
+              `• Slide 4：SWOT 四象限商業診斷<br>` +
+              `• Slide 5：Q1 ～ Q4 三階段策略行動藍圖與 KPI<br>` +
+              `• Slide 6：總結與 MOPS / Goodinfo / 財報狗引用出處`,
+        actionHtml: `
+          <div class="mt-3 pt-3 border-t border-gold/30">
+            <a href="./pitch.html" class="w-full flex items-center justify-between px-4 py-2.5 bg-charcoal text-gold text-xs font-semibold hover:bg-gold-deep hover:text-white transition-all shadow-md group border border-gold">
+              <span class="flex items-center gap-2">
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>▶ 進入全螢幕簡報 (pitch.html)</span>
+              </span>
+              <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+            </a>
+          </div>`
       }
     };
 
     function matchIntent(input) {
       const q = input.toLowerCase().trim();
+
+      if (q.includes('簡報') || q.includes('提案') || q.includes('pitch') || q.includes('slide') || q.includes('swot') || q.includes('策略')) {
+        return KNOWLEDGE_BASE.pitch;
+      }
+
+      if (q.includes('財報') || q.includes('戰情室') || q.includes('dashboard') || q.includes('寶雅') || q.includes('5904') || q.includes('樞紐') || q.includes('切片器')) {
+        return KNOWLEDGE_BASE.dashboard;
+      }
 
       if (q.includes('損益') || q.includes('試算') || q.includes('財務') || q.includes('獲利') || q.includes('成本') || q.includes('計算機') || q.includes('calculator') || q.includes('break-even') || q.includes('兩平')) {
         return KNOWLEDGE_BASE.calculator;
