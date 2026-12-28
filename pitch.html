@@ -281,24 +281,24 @@
     <!-- ====================================================== -->
     <!-- SLIDE 3: 財務表現與趨勢洞察 (Chart.js) -->
     <!-- ====================================================== -->
-    <section class="slide flex-col justify-between bg-cream/60 text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="3">
+    <section class="slide flex-col justify-between bg-cream text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="3">
       <div class="flex-1 flex flex-col">
-        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+        <div class="flex items-center justify-between border-b border-gold/35 pb-4">
           <div>
             <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">02 · FINANCIAL PERFORMANCE</span>
             <h2 class="font-tc-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-1">
               近 8 季財務趨勢：規模放大與毛利韌性並存
             </h2>
           </div>
-          <span class="font-en-serif text-3xl sm:text-4xl text-gold/70 font-semibold hidden sm:block">03</span>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold-deep/70 font-semibold hidden sm:block">03</span>
         </div>
 
         <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-stretch">
           <!-- Interactive Chart -->
           <div class="lg:col-span-8 bg-white border border-gold/30 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-semibold text-charcoal">2024 Q4 ～ 2026 Q3 營業收入 (百萬元) vs. 毛利率 (%)</span>
-              <span class="text-[11px] text-taupe bg-cream px-2.5 py-0.5 rounded-full">滑鼠懸停可檢視數值</span>
+              <span class="text-[11px] text-taupe bg-cream px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0">滑鼠懸停可檢視數值</span>
             </div>
             <div class="relative flex-1 min-h-[280px]">
               <canvas id="pitchTrendChart"></canvas>
@@ -307,7 +307,7 @@
 
           <!-- 3 Key Insights -->
           <div class="lg:col-span-4 flex flex-col gap-4 justify-center">
-            <div class="bg-white border-l-4 border-gold rounded-xl p-4 sm:p-5 shadow-sm">
+            <div class="bg-white border border-gold/25 border-l-4 border-l-gold rounded-r-xl rounded-l-sm p-4 sm:p-5 shadow-sm">
               <p class="text-xs font-en font-semibold text-gold-deep tracking-wider">INSIGHT 01</p>
               <h3 class="font-semibold text-charcoal mt-1 text-sm sm:text-base">Q2 淡季墊高、Q4 與 Q3 旺季衝刺</h3>
               <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">
@@ -315,7 +315,7 @@
               </p>
             </div>
 
-            <div class="bg-white border-l-4 border-charcoal rounded-xl p-4 sm:p-5 shadow-sm">
+            <div class="bg-white border border-gold/25 border-l-4 border-l-charcoal rounded-r-xl rounded-l-sm p-4 sm:p-5 shadow-sm">
               <p class="text-xs font-en font-semibold text-gold-deep tracking-wider">INSIGHT 02</p>
               <h3 class="font-semibold text-charcoal mt-1 text-sm sm:text-base">毛利率長期站穩 45%+ 高檔</h3>
               <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">
@@ -323,7 +323,7 @@
               </p>
             </div>
 
-            <div class="bg-white border-l-4 border-emerald-600 rounded-xl p-4 sm:p-5 shadow-sm">
+            <div class="bg-white border border-gold/25 border-l-4 border-l-emerald-600 rounded-r-xl rounded-l-sm p-4 sm:p-5 shadow-sm">
               <p class="text-xs font-en font-semibold text-emerald-700 tracking-wider">INSIGHT 03</p>
               <h3 class="font-semibold text-charcoal mt-1 text-sm sm:text-base">營運槓桿推升獲利增速</h3>
               <p class="mt-1.5 text-xs text-charcoal/75 leading-relaxed">
@@ -445,16 +445,16 @@
     <!-- ====================================================== -->
     <!-- SLIDE 5: 具體策略行動方案 (3 階段時間軸) -->
     <!-- ====================================================== -->
-    <section class="slide flex-col justify-between bg-cream/60 text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="5">
+    <section class="slide flex-col justify-between bg-cream text-charcoal px-6 sm:px-12 lg:px-20 py-10 lg:py-14" data-slide="5">
       <div>
-        <div class="flex items-center justify-between border-b border-gold/30 pb-4">
+        <div class="flex items-center justify-between border-b border-gold/35 pb-4">
           <div>
             <span class="font-en text-xs font-semibold tracking-[0.25em] text-gold-deep uppercase">04 · STRATEGIC ROADMAP</span>
             <h2 class="font-tc-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-1">
               具體策略行動方案：三階段落地藍圖與 KPI
             </h2>
           </div>
-          <span class="font-en-serif text-3xl sm:text-4xl text-gold/70 font-semibold hidden sm:block">05</span>
+          <span class="font-en-serif text-3xl sm:text-4xl text-gold-deep/70 font-semibold hidden sm:block">05</span>
         </div>
 
         <p class="mt-4 text-sm text-charcoal/80 max-w-4xl">
@@ -763,7 +763,8 @@
           plugins: {
             legend: {
               position: 'top',
-              labels: { color: '#252525', font: { size: 12, family: '"Noto Sans TC", Inter, sans-serif' } }
+              align: 'center',
+              labels: { color: '#252525', padding: 18, boxWidth: 14, font: { size: 12, family: '"Noto Sans TC", Inter, sans-serif' } }
             },
             tooltip: {
               backgroundColor: '#252525',

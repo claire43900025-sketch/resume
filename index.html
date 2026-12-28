@@ -16,6 +16,33 @@
   <!-- FontAwesome 6.4.0 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
+  <!-- Tailwind CSS CDN (ensures all utility, border, animation & RWD classes render accurately) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F8F6F2',
+            cream: '#F0EBE5',
+            gold: '#C5AD8B',
+            'gold-deep': '#B09672',
+            rose: '#D9BCBA',
+            taupe: '#8C817B',
+            charcoal: '#252525',
+            white: '#FFFFFF',
+          },
+          fontFamily: {
+            'tc': ['"Noto Sans TC"', 'sans-serif'],
+            'tc-serif': ['"Noto Serif TC"', 'serif'],
+            'en': ['Inter', 'sans-serif'],
+            'en-serif': ['"Cormorant Garamond"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
   <!-- Chart.js 4.4.1 for Medical Aesthetics Data Visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -126,49 +153,62 @@
       transform: translateY(-2px);
     }
 
-    /* Fallback and utility guarantees for gold borders (prevents falling back to black/charcoal) */
-    .border-gold { border-color: #C5AD8B !important; }
-    .border-gold\/10 { border-color: rgba(197, 173, 139, 0.10) !important; }
-    .border-gold\/15 { border-color: rgba(197, 173, 139, 0.15) !important; }
-    .border-gold\/20 { border-color: rgba(197, 173, 139, 0.20) !important; }
-    .border-gold\/25 { border-color: rgba(197, 173, 139, 0.25) !important; }
-    .border-gold\/30 { border-color: rgba(197, 173, 139, 0.30) !important; }
-    .border-gold\/40 { border-color: rgba(197, 173, 139, 0.40) !important; }
-    .border-gold\/50 { border-color: rgba(197, 173, 139, 0.50) !important; }
-    .border-gold\/60 { border-color: rgba(197, 173, 139, 0.60) !important; }
+    /* Toast hidden state guarantee (prevents flashing or sticking over navbar) */
+    #toast {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-1.5rem);
+    }
+    #toast.opacity-100 {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: translateY(0) !important;
+    }
+
+    /* Fallback and utility guarantees for gold borders */
+    .border-gold { border-color: #C5AD8B; }
+    .border-gold\/10 { border-color: rgba(197, 173, 139, 0.10); }
+    .border-gold\/15 { border-color: rgba(197, 173, 139, 0.15); }
+    .border-gold\/20 { border-color: rgba(197, 173, 139, 0.20); }
+    .border-gold\/25 { border-color: rgba(197, 173, 139, 0.25); }
+    .border-gold\/30 { border-color: rgba(197, 173, 139, 0.30); }
+    .border-gold\/40 { border-color: rgba(197, 173, 139, 0.40); }
+    .border-gold\/50 { border-color: rgba(197, 173, 139, 0.50); }
+    .border-gold\/60 { border-color: rgba(197, 173, 139, 0.60); }
   </style>
 </head>
 <body>
 
-  <!-- Notification Toast (Top Right) -->
-  <div id="toast" class="screen-only fixed top-6 right-6 z-50 transform -translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-xl border border-gold/40 shadow-2xl flex items-center gap-3 text-xs tracking-wider font-en">
+  <!-- Notification Toast (pops below navbar only when triggered) -->
+  <div id="toast" class="screen-only fixed top-20 right-4 sm:right-6 z-[60] transform -translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal text-ivory px-5 py-3 rounded-xl border border-gold/40 shadow-2xl flex items-center gap-3 text-xs tracking-wider font-en">
     <i class="fa-solid fa-check text-gold"></i>
     <span id="toast-text">已複製到剪貼簿</span>
   </div>
 
   <!-- Main Navigation Header -->
-  <header class="screen-only fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-ivory/80 backdrop-blur-md shadow-[0_2px_15px_-4px_rgba(37,37,37,0.03)] border-b border-gold/10">
-    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-10 lg:px-16">
-      <a href="#home" class="group flex items-baseline gap-3" aria-label="回到頁首">
-        <span class="font-en-serif text-2xl font-semibold tracking-[0.18em] text-charcoal">YT</span>
-        <span class="hidden font-en text-[0.625rem] font-medium tracking-[0.32em] text-taupe whitespace-nowrap sm:inline">YA TING CHANG</span>
+  <header class="screen-only fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-ivory/90 backdrop-blur-md shadow-[0_2px_15px_-4px_rgba(37,37,37,0.03)] border-b border-gold/15">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <a href="#home" class="group flex items-baseline gap-2.5 shrink-0" aria-label="回到頁首">
+        <span class="font-en-serif text-2xl font-semibold tracking-[0.16em] text-charcoal">YT</span>
+        <span class="hidden font-en text-[0.625rem] font-medium tracking-[0.24em] text-taupe whitespace-nowrap xl:inline">YA TING CHANG</span>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden items-center gap-4 xl:gap-6 lg:flex" aria-label="主選單">
-        <a href="#home" class="nav-link whitespace-nowrap">HOME</a>
-        <a href="#about" class="nav-link whitespace-nowrap">ABOUT</a>
-        <a href="#projects" class="nav-link text-gold-deep font-semibold whitespace-nowrap">PROJECTS ✦</a>
-        <a href="#experience" class="nav-link whitespace-nowrap">EXPERIENCE</a>
-        <a href="#education" class="nav-link whitespace-nowrap">EDUCATION</a>
-        <a href="#strengths" class="nav-link whitespace-nowrap">STRENGTHS</a>
-        <a href="#skills" class="nav-link whitespace-nowrap">SKILLS</a>
-        <a href="#motivation" class="nav-link whitespace-nowrap">MOTIVATION</a>
-        <a href="#contact" class="nav-link whitespace-nowrap">CONTACT</a>
+      <nav class="hidden items-center gap-3.5 xl:gap-5 lg:flex" aria-label="主選單">
+        <a href="#home" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">HOME</a>
+        <a href="#about" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">ABOUT</a>
+        <a href="#projects" class="nav-link !text-[0.65rem] !tracking-[0.16em] text-gold-deep font-semibold whitespace-nowrap">PROJECTS ✦</a>
+        <a href="#experience" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">EXPERIENCE</a>
+        <a href="#education" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">EDUCATION</a>
+        <a href="#strengths" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">STRENGTHS</a>
+        <a href="#skills" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">SKILLS</a>
+        <a href="#motivation" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">MOTIVATION</a>
+        <a href="#contact" class="nav-link !text-[0.65rem] !tracking-[0.16em] whitespace-nowrap">CONTACT</a>
       </nav>
 
-      <div class="flex items-center gap-4">
-        <a href="#contact" class="hidden border border-gold-deep/60 px-5 py-1.5 rounded-full font-en text-[0.625rem] font-medium tracking-[0.28em] text-charcoal transition-all duration-300 hover:bg-gold-deep hover:text-ivory hover:border-gold-deep lg:inline-block whitespace-nowrap">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#contact" class="hidden border border-gold-deep/60 px-4 py-1.5 rounded-full font-en text-[0.625rem] font-medium tracking-[0.2em] text-charcoal transition-all duration-300 hover:bg-gold-deep hover:text-ivory hover:border-gold-deep lg:inline-block whitespace-nowrap">
           CONTACT ME
         </a>
         <!-- Mobile Menu Hamburger Button -->
@@ -250,9 +290,6 @@
             <div class="hero-photo-frame hero-photo-shadow relative overflow-hidden">
               <img src="./images/personal-photo.jpg" alt="張雅婷個人形象照：深色長直髮，身穿米白色長袖上衣，手持相機，在溫暖明亮的咖啡空間中回望鏡頭" class="h-full w-full object-cover object-[50%_22%]" />
             </div>
-            <p class="absolute -right-3 top-6 hidden -rotate-90 font-en text-[0.625rem] tracking-[0.4em] text-taupe sm:block" aria-hidden="true">
-              BEAUTY · EMPATHY · CONNECTION
-            </p>
           </div>
         </div>
       </div>
